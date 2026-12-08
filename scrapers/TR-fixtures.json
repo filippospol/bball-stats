@@ -480,49 +480,49 @@
   "away": "BEŞİKTAŞ FUZUL"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963899",
   "date": "2026-12-11",
   "home": "GLİNT ÇAYIROVA BELEDİYESİ",
   "away": "ALİAĞA PETKİM SPOR"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963900",
   "date": "2026-12-12",
   "home": "PİZZABULLS BORDO BANDIRMA",
   "away": "FENERBAHÇE TARFİN"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963901",
   "date": "2026-12-12",
   "home": "BAHÇEŞEHİR KOLEJİ",
   "away": "TOFAŞ"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963902",
   "date": "2026-12-12",
   "home": "KARŞIYAKA",
   "away": "BİOTEKNO KÖRFEZ BASKET"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963903",
   "date": "2026-12-12",
   "home": "GALATASARAY MCT TECHNIC",
   "away": "ANADOLU EFES"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963904",
   "date": "2026-12-13",
   "home": "TÜRK TELEKOM",
   "away": "TRABZONSPOR"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963905",
   "date": "2026-12-13",
   "home": "BURSASPOR BASKETBOL",
   "away": "ESENLER EROKSPOR"
  },
  {
-  "geniusId": "",
+  "geniusId": "2963906",
   "date": "2026-12-13",
   "home": "BEŞİKTAŞ FUZUL",
   "away": "YUKATEL DENİZLİ BASKET"
@@ -577,9 +577,15 @@
  },
  {
   "geniusId": "",
-  "date": "2026-12-26",
+  "date": "2026-12-25",
   "home": "BAHÇEŞEHİR KOLEJİ",
   "away": "TRABZONSPOR"
+ },
+ {
+  "geniusId": "",
+  "date": "2026-12-26",
+  "home": "YUKATEL DENİZLİ BASKET",
+  "away": "FENERBAHÇE TARFİN"
  },
  {
   "geniusId": "",
@@ -590,78 +596,36 @@
  {
   "geniusId": "",
   "date": "2026-12-26",
-  "home": "GLİNT ÇAYIROVA BELEDİYESİ",
-  "away": "ANADOLU EFES"
- },
- {
-  "geniusId": "",
-  "date": "2026-12-26",
-  "home": "KARŞIYAKA",
-  "away": "TOFAŞ"
- },
- {
-  "geniusId": "",
-  "date": "2026-12-26",
-  "home": "BURSASPOR BASKETBOL",
-  "away": "ALİAĞA PETKİM SPOR"
- },
- {
-  "geniusId": "",
-  "date": "2026-12-26",
   "home": "BEŞİKTAŞ FUZUL",
   "away": "BİOTEKNO KÖRFEZ BASKET"
  },
  {
   "geniusId": "",
   "date": "2026-12-26",
+  "home": "GLİNT ÇAYIROVA BELEDİYESİ",
+  "away": "ANADOLU EFES"
+ },
+ {
+  "geniusId": "",
+  "date": "2026-12-27",
+  "home": "KARŞIYAKA",
+  "away": "TOFAŞ"
+ },
+ {
+  "geniusId": "",
+  "date": "2026-12-27",
   "home": "PİZZABULLS BORDO BANDIRMA",
   "away": "ESENLER EROKSPOR"
  },
  {
   "geniusId": "",
-  "date": "2026-12-26",
-  "home": "YUKATEL DENİZLİ BASKET",
-  "away": "FENERBAHÇE TARFİN"
+  "date": "2026-12-28",
+  "home": "BURSASPOR BASKETBOL",
+  "away": "ALİAĞA PETKİM SPOR"
  },
  {
   "geniusId": "",
-  "date": "2027-01-02",
-  "home": "TÜRK TELEKOM",
-  "away": "BAHÇEŞEHİR KOLEJİ"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
-  "home": "FENERBAHÇE TARFİN",
-  "away": "GALATASARAY MCT TECHNIC"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
-  "home": "TRABZONSPOR",
-  "away": "GLİNT ÇAYIROVA BELEDİYESİ"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
-  "home": "ANADOLU EFES",
-  "away": "KARŞIYAKA"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
-  "home": "TOFAŞ",
-  "away": "BURSASPOR BASKETBOL"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
-  "home": "ALİAĞA PETKİM SPOR",
-  "away": "BEŞİKTAŞ FUZUL"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-02",
+  "date": "2027-01-01",
   "home": "BİOTEKNO KÖRFEZ BASKET",
   "away": "PİZZABULLS BORDO BANDIRMA"
  },
@@ -673,15 +637,45 @@
  },
  {
   "geniusId": "",
-  "date": "2027-01-09",
-  "home": "BAHÇEŞEHİR KOLEJİ",
+  "date": "2027-01-02",
+  "home": "FENERBAHÇE TARFİN",
   "away": "GALATASARAY MCT TECHNIC"
  },
  {
   "geniusId": "",
+  "date": "2027-01-02",
+  "home": "TÜRK TELEKOM",
+  "away": "BAHÇEŞEHİR KOLEJİ"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-02",
+  "home": "TOFAŞ",
+  "away": "BURSASPOR BASKETBOL"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-03",
+  "home": "ALİAĞA PETKİM SPOR",
+  "away": "BEŞİKTAŞ FUZUL"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-03",
+  "home": "ANADOLU EFES",
+  "away": "KARŞIYAKA"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-03",
+  "home": "TRABZONSPOR",
+  "away": "GLİNT ÇAYIROVA BELEDİYESİ"
+ },
+ {
+  "geniusId": "",
   "date": "2027-01-09",
-  "home": "GLİNT ÇAYIROVA BELEDİYESİ",
-  "away": "TÜRK TELEKOM"
+  "home": "BAHÇEŞEHİR KOLEJİ",
+  "away": "GALATASARAY MCT TECHNIC"
  },
  {
   "geniusId": "",
@@ -692,32 +686,38 @@
  {
   "geniusId": "",
   "date": "2027-01-09",
-  "home": "BURSASPOR BASKETBOL",
-  "away": "ANADOLU EFES"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-09",
   "home": "BEŞİKTAŞ FUZUL",
   "away": "TOFAŞ"
  },
  {
   "geniusId": "",
   "date": "2027-01-09",
-  "home": "PİZZABULLS BORDO BANDIRMA",
-  "away": "ALİAĞA PETKİM SPOR"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-09",
-  "home": "YUKATEL DENİZLİ BASKET",
-  "away": "BİOTEKNO KÖRFEZ BASKET"
+  "home": "BURSASPOR BASKETBOL",
+  "away": "ANADOLU EFES"
  },
  {
   "geniusId": "",
   "date": "2027-01-09",
   "home": "ESENLER EROKSPOR",
   "away": "FENERBAHÇE TARFİN"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-10",
+  "home": "GLİNT ÇAYIROVA BELEDİYESİ",
+  "away": "TÜRK TELEKOM"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-10",
+  "home": "YUKATEL DENİZLİ BASKET",
+  "away": "BİOTEKNO KÖRFEZ BASKET"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-10",
+  "home": "PİZZABULLS BORDO BANDIRMA",
+  "away": "ALİAĞA PETKİM SPOR"
  },
  {
   "geniusId": "",
