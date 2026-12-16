@@ -36,7 +36,8 @@ players_cols = c("GAME_ID","SEASON","LEAGUE","PLAYER","TEAM","MATCHUP", stat_col
 teams_cols   = c("TEAM","CODE","MATCHUP", tstat_cols)
 
 # File prefixes -> LEAGUE labels used by the Trend/Leaders filters:
-leagues = c(EL="Euroleague", EC="Eurocup", ES="ACB", GR="GBL", IT="Serie A",
+leagues = c(EL="Euroleague", EC="Eurocup", BCL="Basketball Champions League",
+            ES="ACB", GR="GBL", IT="Serie A",
             FR="Pro A", DE="BBL", TR="TBSL", BR="NBB", NBA="NBA", WNBA="WNBA")
 teamlog = leagues[!names(leagues) %in% c("NBA","WNBA")]   # NBA/WNBA team files are season averages
 
