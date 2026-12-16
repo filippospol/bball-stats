@@ -1,0 +1,770 @@
+[
+ {
+  "gameId": "136223",
+  "date": "2026-10-06",
+  "home": "Rytas Vilnius",
+  "away": "Sabah BC",
+  "homeCode": "VILN",
+  "awayCode": "SAB"
+ },
+ {
+  "gameId": "136235",
+  "date": "2026-10-06",
+  "home": "Cibona",
+  "away": "Galatasaray MCT Technic",
+  "homeCode": "CIB",
+  "awayCode": "GSM"
+ },
+ {
+  "gameId": "136236",
+  "date": "2026-10-06",
+  "home": "SIG Strasbourg",
+  "away": "Legia Warszawa",
+  "homeCode": "SIG",
+  "awayCode": "WARS"
+ },
+ {
+  "gameId": "136259",
+  "date": "2026-10-06",
+  "home": "Peristeri Betsson",
+  "away": "BMA365 Bamberg Baskets",
+  "homeCode": "PERI",
+  "awayCode": "BAM"
+ },
+ {
+  "gameId": "136271",
+  "date": "2026-10-06",
+  "home": "Pallacanestro Reggiana",
+  "away": "BK KVIS Pardubice",
+  "homeCode": "REG",
+  "awayCode": "PCE"
+ },
+ {
+  "gameId": "136283",
+  "date": "2026-10-06",
+  "home": "Hapoel Maoz Daniel Holon",
+  "away": "Cholet Basket",
+  "homeCode": "HOLO",
+  "awayCode": "CHO"
+ },
+ {
+  "gameId": "136295",
+  "date": "2026-10-06",
+  "home": "Igokea m:tel",
+  "away": "Surne Bilbao",
+  "homeCode": "IGO",
+  "awayCode": "SBB"
+ },
+ {
+  "gameId": "136307",
+  "date": "2026-10-06",
+  "home": "Asisa Joventut",
+  "away": "Bnei Penlink Herzliya",
+  "homeCode": "AJB",
+  "awayCode": "HERZ"
+ },
+ {
+  "gameId": "136224",
+  "date": "2026-10-07",
+  "home": "Trabzonspor",
+  "away": "Nanterre 92",
+  "homeCode": "TS",
+  "awayCode": "NTR"
+ },
+ {
+  "gameId": "136247",
+  "date": "2026-10-07",
+  "home": "AEK BC",
+  "away": "Salon Vilpas",
+  "homeCode": "AEK",
+  "awayCode": "VIL"
+ },
+ {
+  "gameId": "136248",
+  "date": "2026-10-07",
+  "home": "Windrose Giants Antwerp",
+  "away": "Falco-Vulcano Szombathely",
+  "homeCode": "WGA",
+  "awayCode": "FAL"
+ },
+ {
+  "gameId": "136260",
+  "date": "2026-10-07",
+  "home": "UCAM Murcia",
+  "away": "Itelyum Varese",
+  "homeCode": "UCAM",
+  "awayCode": "VAR"
+ },
+ {
+  "gameId": "136272",
+  "date": "2026-10-07",
+  "home": "BC Juventus Utena",
+  "away": "Unicaja",
+  "homeCode": "JUVE",
+  "awayCode": "UNI"
+ },
+ {
+  "gameId": "136284",
+  "date": "2026-10-07",
+  "home": "Spartak Office Shoes",
+  "away": "RASTA Vechta",
+  "homeCode": "SPAR",
+  "awayCode": "VEC"
+ },
+ {
+  "gameId": "136296",
+  "date": "2026-10-07",
+  "home": "SK Slavia Praha ERA NBK",
+  "away": "ALBA BERLIN",
+  "homeCode": "SKS",
+  "awayCode": "ALBA"
+ },
+ {
+  "gameId": "136308",
+  "date": "2026-10-07",
+  "home": "Telekom Baskets Bonn",
+  "away": "FC Porto",
+  "homeCode": "BONN",
+  "awayCode": "FCP"
+ },
+ {
+  "gameId": "136225",
+  "date": "2026-10-13",
+  "home": "Nanterre 92",
+  "away": "Rytas Vilnius",
+  "homeCode": "NTR",
+  "awayCode": "VILN"
+ },
+ {
+  "gameId": "136261",
+  "date": "2026-10-13",
+  "home": "Itelyum Varese",
+  "away": "Peristeri Betsson",
+  "homeCode": "VAR",
+  "awayCode": "PERI"
+ },
+ {
+  "gameId": "136297",
+  "date": "2026-10-13",
+  "home": "ALBA BERLIN",
+  "away": "Igokea m:tel",
+  "homeCode": "ALBA",
+  "awayCode": "IGO"
+ },
+ {
+  "gameId": "136226",
+  "date": "2026-10-14",
+  "home": "Trabzonspor",
+  "away": "Sabah BC",
+  "homeCode": "TS",
+  "awayCode": "SAB"
+ },
+ {
+  "gameId": "136262",
+  "date": "2026-10-14",
+  "home": "BMA365 Bamberg Baskets",
+  "away": "UCAM Murcia",
+  "homeCode": "BAM",
+  "awayCode": "UCAM"
+ },
+ {
+  "gameId": "136285",
+  "date": "2026-10-14",
+  "home": "Cholet Basket",
+  "away": "RASTA Vechta",
+  "homeCode": "CHO",
+  "awayCode": "VEC"
+ },
+ {
+  "gameId": "136286",
+  "date": "2026-10-14",
+  "home": "Spartak Office Shoes",
+  "away": "Hapoel Maoz Daniel Holon",
+  "homeCode": "SPAR",
+  "awayCode": "HOLO"
+ },
+ {
+  "gameId": "136298",
+  "date": "2026-10-14",
+  "home": "Surne Bilbao",
+  "away": "SK Slavia Praha ERA NBK",
+  "homeCode": "SBB",
+  "awayCode": "SKS"
+ },
+ {
+  "gameId": "136237",
+  "date": "2026-10-20",
+  "home": "Galatasaray MCT Technic",
+  "away": "SIG Strasbourg",
+  "homeCode": "GSM",
+  "awayCode": "SIG"
+ },
+ {
+  "gameId": "136238",
+  "date": "2026-10-20",
+  "home": "Cibona",
+  "away": "Legia Warszawa",
+  "homeCode": "CIB",
+  "awayCode": "WARS"
+ },
+ {
+  "gameId": "136249",
+  "date": "2026-10-20",
+  "home": "Falco-Vulcano Szombathely",
+  "away": "Salon Vilpas",
+  "homeCode": "FAL",
+  "awayCode": "VIL"
+ },
+ {
+  "gameId": "136273",
+  "date": "2026-10-20",
+  "home": "BK KVIS Pardubice",
+  "away": "Unicaja",
+  "homeCode": "PCE",
+  "awayCode": "UNI"
+ },
+ {
+  "gameId": "136250",
+  "date": "2026-10-21",
+  "home": "AEK BC",
+  "away": "Windrose Giants Antwerp",
+  "homeCode": "AEK",
+  "awayCode": "WGA"
+ },
+ {
+  "gameId": "136274",
+  "date": "2026-10-21",
+  "home": "Pallacanestro Reggiana",
+  "away": "BC Juventus Utena",
+  "homeCode": "REG",
+  "awayCode": "JUVE"
+ },
+ {
+  "gameId": "136309",
+  "date": "2026-10-21",
+  "home": "Bnei Penlink Herzliya",
+  "away": "FC Porto",
+  "homeCode": "HERZ",
+  "awayCode": "FCP"
+ },
+ {
+  "gameId": "136310",
+  "date": "2026-10-21",
+  "home": "Asisa Joventut",
+  "away": "Telekom Baskets Bonn",
+  "homeCode": "AJB",
+  "awayCode": "BONN"
+ },
+ {
+  "gameId": "136227",
+  "date": "2026-10-27",
+  "home": "Sabah BC",
+  "away": "Nanterre 92",
+  "homeCode": "SAB",
+  "awayCode": "NTR"
+ },
+ {
+  "gameId": "136263",
+  "date": "2026-10-27",
+  "home": "BMA365 Bamberg Baskets",
+  "away": "Itelyum Varese",
+  "homeCode": "BAM",
+  "awayCode": "VAR"
+ },
+ {
+  "gameId": "136264",
+  "date": "2026-10-27",
+  "home": "UCAM Murcia",
+  "away": "Peristeri Betsson",
+  "homeCode": "UCAM",
+  "awayCode": "PERI"
+ },
+ {
+  "gameId": "136299",
+  "date": "2026-10-27",
+  "home": "Igokea m:tel",
+  "away": "SK Slavia Praha ERA NBK",
+  "homeCode": "IGO",
+  "awayCode": "SKS"
+ },
+ {
+  "gameId": "136228",
+  "date": "2026-10-28",
+  "home": "Rytas Vilnius",
+  "away": "Trabzonspor",
+  "homeCode": "VILN",
+  "awayCode": "TS"
+ },
+ {
+  "gameId": "136287",
+  "date": "2026-10-28",
+  "home": "Cholet Basket",
+  "away": "Spartak Office Shoes",
+  "homeCode": "CHO",
+  "awayCode": "SPAR"
+ },
+ {
+  "gameId": "136288",
+  "date": "2026-10-28",
+  "home": "RASTA Vechta",
+  "away": "Hapoel Maoz Daniel Holon",
+  "homeCode": "VEC",
+  "awayCode": "HOLO"
+ },
+ {
+  "gameId": "136300",
+  "date": "2026-10-28",
+  "home": "ALBA BERLIN",
+  "away": "Surne Bilbao",
+  "homeCode": "ALBA",
+  "awayCode": "SBB"
+ },
+ {
+  "gameId": "136239",
+  "date": "2026-11-03",
+  "home": "SIG Strasbourg",
+  "away": "Cibona",
+  "homeCode": "SIG",
+  "awayCode": "CIB"
+ },
+ {
+  "gameId": "136251",
+  "date": "2026-11-03",
+  "home": "Salon Vilpas",
+  "away": "Windrose Giants Antwerp",
+  "homeCode": "VIL",
+  "awayCode": "WGA"
+ },
+ {
+  "gameId": "136275",
+  "date": "2026-11-03",
+  "home": "BC Juventus Utena",
+  "away": "BK KVIS Pardubice",
+  "homeCode": "JUVE",
+  "awayCode": "PCE"
+ },
+ {
+  "gameId": "136276",
+  "date": "2026-11-03",
+  "home": "Unicaja",
+  "away": "Pallacanestro Reggiana",
+  "homeCode": "UNI",
+  "awayCode": "REG"
+ },
+ {
+  "gameId": "136312",
+  "date": "2026-11-03",
+  "home": "FC Porto",
+  "away": "Asisa Joventut",
+  "homeCode": "FCP",
+  "awayCode": "AJB"
+ },
+ {
+  "gameId": "136240",
+  "date": "2026-11-04",
+  "home": "Legia Warszawa",
+  "away": "Galatasaray MCT Technic",
+  "homeCode": "WARS",
+  "awayCode": "GSM"
+ },
+ {
+  "gameId": "136252",
+  "date": "2026-11-04",
+  "home": "Falco-Vulcano Szombathely",
+  "away": "AEK BC",
+  "homeCode": "FAL",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "136311",
+  "date": "2026-11-04",
+  "home": "Telekom Baskets Bonn",
+  "away": "Bnei Penlink Herzliya",
+  "homeCode": "BONN",
+  "awayCode": "HERZ"
+ },
+ {
+  "gameId": "136229",
+  "date": "2026-11-10",
+  "home": "Sabah BC",
+  "away": "Trabzonspor",
+  "homeCode": "SAB",
+  "awayCode": "TS"
+ },
+ {
+  "gameId": "136289",
+  "date": "2026-11-10",
+  "home": "Hapoel Maoz Daniel Holon",
+  "away": "RASTA Vechta",
+  "homeCode": "HOLO",
+  "awayCode": "VEC"
+ },
+ {
+  "gameId": "136290",
+  "date": "2026-11-10",
+  "home": "Spartak Office Shoes",
+  "away": "Cholet Basket",
+  "homeCode": "SPAR",
+  "awayCode": "CHO"
+ },
+ {
+  "gameId": "136301",
+  "date": "2026-11-10",
+  "home": "Surne Bilbao",
+  "away": "ALBA BERLIN",
+  "homeCode": "SBB",
+  "awayCode": "ALBA"
+ },
+ {
+  "gameId": "136230",
+  "date": "2026-11-11",
+  "home": "Rytas Vilnius",
+  "away": "Nanterre 92",
+  "homeCode": "VILN",
+  "awayCode": "NTR"
+ },
+ {
+  "gameId": "136265",
+  "date": "2026-11-11",
+  "home": "Peristeri Betsson",
+  "away": "Itelyum Varese",
+  "homeCode": "PERI",
+  "awayCode": "VAR"
+ },
+ {
+  "gameId": "136266",
+  "date": "2026-11-11",
+  "home": "UCAM Murcia",
+  "away": "BMA365 Bamberg Baskets",
+  "homeCode": "UCAM",
+  "awayCode": "BAM"
+ },
+ {
+  "gameId": "136302",
+  "date": "2026-11-11",
+  "home": "SK Slavia Praha ERA NBK",
+  "away": "Igokea m:tel",
+  "homeCode": "SKS",
+  "awayCode": "IGO"
+ },
+ {
+  "gameId": "136253",
+  "date": "2026-11-17",
+  "home": "Windrose Giants Antwerp",
+  "away": "Salon Vilpas",
+  "homeCode": "WGA",
+  "awayCode": "VIL"
+ },
+ {
+  "gameId": "136277",
+  "date": "2026-11-17",
+  "home": "BC Juventus Utena",
+  "away": "Pallacanestro Reggiana",
+  "homeCode": "JUVE",
+  "awayCode": "REG"
+ },
+ {
+  "gameId": "136313",
+  "date": "2026-11-17",
+  "home": "Bnei Penlink Herzliya",
+  "away": "Telekom Baskets Bonn",
+  "homeCode": "HERZ",
+  "awayCode": "BONN"
+ },
+ {
+  "gameId": "136314",
+  "date": "2026-11-17",
+  "home": "Asisa Joventut",
+  "away": "FC Porto",
+  "homeCode": "AJB",
+  "awayCode": "FCP"
+ },
+ {
+  "gameId": "136241",
+  "date": "2026-11-18",
+  "home": "Galatasaray MCT Technic",
+  "away": "Legia Warszawa",
+  "homeCode": "GSM",
+  "awayCode": "WARS"
+ },
+ {
+  "gameId": "136242",
+  "date": "2026-11-18",
+  "home": "Cibona",
+  "away": "SIG Strasbourg",
+  "homeCode": "CIB",
+  "awayCode": "SIG"
+ },
+ {
+  "gameId": "136254",
+  "date": "2026-11-18",
+  "home": "AEK BC",
+  "away": "Falco-Vulcano Szombathely",
+  "homeCode": "AEK",
+  "awayCode": "FAL"
+ },
+ {
+  "gameId": "136278",
+  "date": "2026-11-18",
+  "home": "Unicaja",
+  "away": "BK KVIS Pardubice",
+  "homeCode": "UNI",
+  "awayCode": "PCE"
+ },
+ {
+  "gameId": "136267",
+  "date": "2026-12-08",
+  "home": "Peristeri Betsson",
+  "away": "UCAM Murcia",
+  "homeCode": "PERI",
+  "awayCode": "UCAM"
+ },
+ {
+  "gameId": "136291",
+  "date": "2026-12-08",
+  "home": "RASTA Vechta",
+  "away": "Cholet Basket",
+  "homeCode": "VEC",
+  "awayCode": "CHO"
+ },
+ {
+  "gameId": "136303",
+  "date": "2026-12-08",
+  "home": "SK Slavia Praha ERA NBK",
+  "away": "Surne Bilbao",
+  "homeCode": "SKS",
+  "awayCode": "SBB"
+ },
+ {
+  "gameId": "136304",
+  "date": "2026-12-08",
+  "home": "Igokea m:tel",
+  "away": "ALBA BERLIN",
+  "homeCode": "IGO",
+  "awayCode": "ALBA"
+ },
+ {
+  "gameId": "136231",
+  "date": "2026-12-09",
+  "home": "Trabzonspor",
+  "away": "Rytas Vilnius",
+  "homeCode": "TS",
+  "awayCode": "VILN"
+ },
+ {
+  "gameId": "136232",
+  "date": "2026-12-09",
+  "home": "Nanterre 92",
+  "away": "Sabah BC",
+  "homeCode": "NTR",
+  "awayCode": "SAB"
+ },
+ {
+  "gameId": "136268",
+  "date": "2026-12-09",
+  "home": "Itelyum Varese",
+  "away": "BMA365 Bamberg Baskets",
+  "homeCode": "VAR",
+  "awayCode": "BAM"
+ },
+ {
+  "gameId": "136292",
+  "date": "2026-12-09",
+  "home": "Hapoel Maoz Daniel Holon",
+  "away": "Spartak Office Shoes",
+  "homeCode": "HOLO",
+  "awayCode": "SPAR"
+ },
+ {
+  "gameId": "136243",
+  "date": "2026-12-15",
+  "home": "Legia Warszawa",
+  "away": "Cibona",
+  "homeCode": "WARS",
+  "awayCode": "CIB"
+ },
+ {
+  "gameId": "136244",
+  "date": "2026-12-15",
+  "home": "SIG Strasbourg",
+  "away": "Galatasaray MCT Technic",
+  "homeCode": "SIG",
+  "awayCode": "GSM"
+ },
+ {
+  "gameId": "136255",
+  "date": "2026-12-15",
+  "home": "Salon Vilpas",
+  "away": "AEK BC",
+  "homeCode": "VIL",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "136279",
+  "date": "2026-12-15",
+  "home": "Pallacanestro Reggiana",
+  "away": "Unicaja",
+  "homeCode": "REG",
+  "awayCode": "UNI"
+ },
+ {
+  "gameId": "136256",
+  "date": "2026-12-16",
+  "home": "Falco-Vulcano Szombathely",
+  "away": "Windrose Giants Antwerp",
+  "homeCode": "FAL",
+  "awayCode": "WGA"
+ },
+ {
+  "gameId": "136280",
+  "date": "2026-12-16",
+  "home": "BK KVIS Pardubice",
+  "away": "BC Juventus Utena",
+  "homeCode": "PCE",
+  "awayCode": "JUVE"
+ },
+ {
+  "gameId": "136315",
+  "date": "2026-12-16",
+  "home": "Telekom Baskets Bonn",
+  "away": "Asisa Joventut",
+  "homeCode": "BONN",
+  "awayCode": "AJB"
+ },
+ {
+  "gameId": "136316",
+  "date": "2026-12-16",
+  "home": "FC Porto",
+  "away": "Bnei Penlink Herzliya",
+  "homeCode": "FCP",
+  "awayCode": "HERZ"
+ },
+ {
+  "gameId": "136233",
+  "date": "2026-12-22",
+  "home": "Nanterre 92",
+  "away": "Trabzonspor",
+  "homeCode": "NTR",
+  "awayCode": "TS"
+ },
+ {
+  "gameId": "136234",
+  "date": "2026-12-22",
+  "home": "Sabah BC",
+  "away": "Rytas Vilnius",
+  "homeCode": "SAB",
+  "awayCode": "VILN"
+ },
+ {
+  "gameId": "136257",
+  "date": "2026-12-22",
+  "home": "Windrose Giants Antwerp",
+  "away": "AEK BC",
+  "homeCode": "WGA",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "136258",
+  "date": "2026-12-22",
+  "home": "Salon Vilpas",
+  "away": "Falco-Vulcano Szombathely",
+  "homeCode": "VIL",
+  "awayCode": "FAL"
+ },
+ {
+  "gameId": "136269",
+  "date": "2026-12-22",
+  "home": "BMA365 Bamberg Baskets",
+  "away": "Peristeri Betsson",
+  "homeCode": "BAM",
+  "awayCode": "PERI"
+ },
+ {
+  "gameId": "136270",
+  "date": "2026-12-22",
+  "home": "Itelyum Varese",
+  "away": "UCAM Murcia",
+  "homeCode": "VAR",
+  "awayCode": "UCAM"
+ },
+ {
+  "gameId": "136305",
+  "date": "2026-12-22",
+  "home": "ALBA BERLIN",
+  "away": "SK Slavia Praha ERA NBK",
+  "homeCode": "ALBA",
+  "awayCode": "SKS"
+ },
+ {
+  "gameId": "136306",
+  "date": "2026-12-22",
+  "home": "Surne Bilbao",
+  "away": "Igokea m:tel",
+  "homeCode": "SBB",
+  "awayCode": "IGO"
+ },
+ {
+  "gameId": "136245",
+  "date": "2026-12-23",
+  "home": "Galatasaray MCT Technic",
+  "away": "Cibona",
+  "homeCode": "GSM",
+  "awayCode": "CIB"
+ },
+ {
+  "gameId": "136246",
+  "date": "2026-12-23",
+  "home": "Legia Warszawa",
+  "away": "SIG Strasbourg",
+  "homeCode": "WARS",
+  "awayCode": "SIG"
+ },
+ {
+  "gameId": "136281",
+  "date": "2026-12-23",
+  "home": "Unicaja",
+  "away": "BC Juventus Utena",
+  "homeCode": "UNI",
+  "awayCode": "JUVE"
+ },
+ {
+  "gameId": "136282",
+  "date": "2026-12-23",
+  "home": "BK KVIS Pardubice",
+  "away": "Pallacanestro Reggiana",
+  "homeCode": "PCE",
+  "awayCode": "REG"
+ },
+ {
+  "gameId": "136293",
+  "date": "2026-12-23",
+  "home": "Cholet Basket",
+  "away": "Hapoel Maoz Daniel Holon",
+  "homeCode": "CHO",
+  "awayCode": "HOLO"
+ },
+ {
+  "gameId": "136294",
+  "date": "2026-12-23",
+  "home": "RASTA Vechta",
+  "away": "Spartak Office Shoes",
+  "homeCode": "VEC",
+  "awayCode": "SPAR"
+ },
+ {
+  "gameId": "136317",
+  "date": "2026-12-23",
+  "home": "FC Porto",
+  "away": "Telekom Baskets Bonn",
+  "homeCode": "FCP",
+  "awayCode": "BONN"
+ },
+ {
+  "gameId": "136318",
+  "date": "2026-12-23",
+  "home": "Bnei Penlink Herzliya",
+  "away": "Asisa Joventut",
+  "homeCode": "HERZ",
+  "awayCode": "AJB"
+ }
+]
