@@ -40,7 +40,7 @@ teams_cols   = c("TEAM","CODE","MATCHUP", tstat_cols)
 
 # File prefixes -> LEAGUE labels used by the Trend/Leaders filters:
 leagues = c(EL="Euroleague", EC="Eurocup", BCL="Basketball Champions League",
-            ES="ACB", GR="GBL", IT="Serie A",
+            FIBA="FIBA Europe Cup", ES="ACB", GR="GBL", IT="Serie A",
             FR="Pro A", DE="BBL", TR="TBSL", BR="NBB", NBA="NBA", WNBA="WNBA")
 teamlog = leagues[!names(leagues) %in% c("NBA","WNBA")]   # NBA/WNBA team files are season averages
 
@@ -107,9 +107,13 @@ GENERIC_WORDS = c("BC","BK","KK","SC","CLUB","BASKET","BASKETS","BASKETBALL","FC
   })
 }
 .is_ascii = function(s) !grepl("[^ -~]", s)
+# the sorted-unique-token key of a name (what Rule 1 groups on)
+.name_key = function(x) vapply(lapply(.name_tokens(x), function(t) sort(unique(t))),
+                               function(t) paste(t, collapse = " "), character(1))
 
 # Returns tibble(FORM, CANON): each distinct form mapped to its chosen canonical.
-name_canon_map = function(forms, weights, use_fuzzy = FALSE, fuzzy_min = 0.86, min_tok_len = 5) {
+name_canon_map = function(forms, weights, use_fuzzy = FALSE, fuzzy_min = 0.86, min_tok_len = 5,
+                          lock_keys = character(0)) {
   nm = forms; w = weights
   K  = lapply(.name_tokens(nm), unique)
   n  = length(nm)
@@ -131,6 +135,10 @@ name_canon_map = function(forms, weights, use_fuzzy = FALSE, fuzzy_min = 0.86, m
   #   by token blocking: a superset must contain every token of the shorter name.
   t2i = list(); for (i in seq_len(n)) for (tk in K[[i]]) t2i[[tk]] = c(t2i[[tk]], i)
   for (i in seq_len(n)) {
+    if (keyv[i] %in% lock_keys) next                 # a name that stands alone in >=2
+                                                     # competitions is a real club, never a
+                                                     # fragment to fold into a longer, different
+                                                     # one (AEK Athens vs Petrolina AEK/Larnaca)
     cand = Reduce(intersect, t2i[K[[i]]])            # forms containing ALL of i's tokens
     supers = cand[keyv[cand] != keyv[i]]             # strictly larger (contain i + more)
     sk = unique(keyv[supers])
@@ -207,7 +215,22 @@ team_forms = bind_rows(
   bind_rows(map(teams, ~ tibble(TEAM = .x$TEAM))),
   playersAll %>% filter(LEAGUE %in% unname(teamlog)) %>% transmute(TEAM)
 ) %>% count(TEAM, name = "w")
-team_map = name_canon_map(team_forms$TEAM, team_forms$w, use_fuzzy = TRUE, fuzzy_min = 0.86)
+# A club written with the SAME bare key in two or more competitions' TEAM files is a real
+# identity, not an abbreviation to absorb. Lock those keys so the subset rule can't fold them
+# into a longer, different club that merely shares a word (e.g. "AEK" = AEK Athens, written bare
+# in both the GBL and BCL team files, must not be swallowed by "Petrolina AEK" = AEK Larnaca in
+# FIBA). Team files carry each league's official name (sponsored where applicable), so a bare key
+# in >=2 of them is a genuine standalone club - whereas e.g. "Baskonia" is bare only in its EL
+# team file (ACB writes "Kosner Baskonia"), so it stays mergeable. Derived from the data; no
+# club names hardcoded. (Rule-1 clubs that share an identical key across leagues - Real Madrid,
+# Anadolu Efes - land in this set too, but the lock only gates the subset rule, not Rule 1, so
+# their same-key merges are unaffected.)
+lock_keys = imap(teams, ~ tibble(TEAM = .x$TEAM, LG = .y)) %>% bind_rows() %>%
+  distinct(TEAM, LG) %>% mutate(KEY = .name_key(TEAM)) %>%
+  group_by(KEY) %>% summarise(nLg = n_distinct(LG), .groups = "drop") %>%
+  filter(nLg >= 2) %>% pull(KEY)
+team_map = name_canon_map(team_forms$TEAM, team_forms$w, use_fuzzy = TRUE, fuzzy_min = 0.86,
+                          lock_keys = lock_keys)
 teams      = map(teams, ~ mutate(.x, TEAM = remap_names(TEAM, team_map)))
 playersAll = mutate(playersAll, TEAM = remap_names(TEAM, team_map))
 playersTab = map(playersTab, ~ mutate(.x, TEAM = remap_names(TEAM, team_map)))
