@@ -64,6 +64,14 @@ clean_int = function(x) {
   x[x %in% c("-", "", "--", "---")] = NA
   suppressWarnings(as.integer(x))
 }
+# esake.gr lists names in Greek order (SURNAME NAME). Flip the common two-word case to
+# NAME SURNAME so GR matches the First-Last order every other league uses. Names with 3+
+# words (compound surnames / middle names) are left as-is and reconciled by the cross-league
+# name map - a blind swap there would mangle them (e.g. "MONTERO JEAN CLAUDIO").
+to_first_last = function(x) vapply(
+  str_split(str_squish(x %||% ""), "\\s+"),
+  function(w) if (length(w) == 2) paste(w[2], w[1]) else paste(w, collapse = " "),
+  character(1))
 time_to_min = function(x) {
   x = str_trim(x %||% "")
   if (!str_detect(x, "\\d+:\\d+")) return(NA_real_)
@@ -190,7 +198,7 @@ parse_boxscore_page = function(page, idgame) {
     mk = function(idx) {
       tibble(
         TEAM = toupper(team_name),
-        PLAYER = str_squish(str_replace(labels[idx], "^#+\\s*\\d*\\s*", "")),
+        PLAYER = to_first_last(str_replace(labels[idx], "^#+\\s*\\d*\\s*", "")),
         PTS = clean_int(M[[2]][idx]),
         `2PM` = split_made(M[[3]][idx]), `2PA` = split_att(M[[3]][idx]),
         `3PM` = split_made(M[[4]][idx]), `3PA` = split_att(M[[4]][idx]),
