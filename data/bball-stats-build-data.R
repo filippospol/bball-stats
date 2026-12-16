@@ -17,6 +17,9 @@ suppressPackageStartupMessages({
   library(purrr)
   library(tidyr)
   library(lubridate)
+  library(tibble)
+  library(stringr)
+  library(stringi)
 })
 
 # Quiet reader (mirrors the app's wrapper):
@@ -64,6 +67,103 @@ read_stats = function(file, cols) {
 }
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+# GLOBAL NAME / TEAM CANONICALIZATION
+# ----------------------------------------------------------------------------------------------
+# The same club or player is written differently across leagues: casing ("Paris"
+# vs "PARIS"), word order (GBL emits SURNAME NAME), accents/scripts (Greek
+# "ΟΛΥΜΠΙΑΚΟΣ" vs "Olympiacos"), and sponsor words ("Baskonia" vs "KOSNER
+# BASKONIA"). Left as-is, one entity shows up two or three times in the cross-
+# league Tools dropdowns. This collapses those variants to one canonical label
+# using GENERAL RULES ONLY - there are NO hardcoded team or player names below;
+# every decision is derived from the data itself. A review file of every merge
+# is written to data/_name_merge_review.csv so Filippos can audit it.
+#
+#   Rule 1 (key)    same multiset of normalized, accent/order/case-stripped
+#                   tokens  -> same entity. Catches order + case + accents.
+#   Rule 2 (subset) one name's tokens are a subset of another's (sponsor/middle
+#                   names added) AND they share a token -> same entity.
+#   Rule 3 (fuzzy)  OPTIONAL, teams only: the longest distinctive token of each
+#                   is a near-spelling-variant (Levenshtein ratio >= fuzzy_min)
+#                   but NOT identical -> same entity. Catches transliteration
+#                   (OLYMPIAKOS vs OLYMPIACOS). Identical-token-but-different-
+#                   rest (Turk TELEKOM vs TELEKOM Bonn; three Hapoel clubs) is
+#                   deliberately NOT merged - that is Rule 2's job, and it only
+#                   fires when they genuinely nest.
+
+# Generic, non-identifying words dropped before comparison (multilingual
+# "basketball"/"club" noise + common sponsor-y filler). NOT team identities.
+GENERIC_WORDS = c("BC","BK","KK","SC","CLUB","BASKET","BASKETS","BASKETBALL","FC","PBC","BG","SK",
+                  "US","CB","CD","CS","BBC","AS","THE","OF","IF","HOTELS","COLLECTION",
+                  "BASQUETE","PALLACANESTRO","BALONCESTO","BASQUET")
+
+# normalized token list for one name (transliterate -> ASCII -> upper -> split)
+.name_tokens = function(x) {
+  x = stri_trans_general(x, "Any-Latin; Latin-ASCII")
+  x = str_squish(toupper(str_replace_all(x, "[^A-Za-z0-9 ]", " ")))
+  lapply(str_split(x, " "), function(t) {
+    t = t[nchar(t) > 0]
+    core = t[!t %in% GENERIC_WORDS]
+    if (length(core)) core else t                 # keep something if all-generic
+  })
+}
+.is_ascii = function(s) !grepl("[^ -~]", s)
+
+# Returns tibble(FORM, CANON): each distinct form mapped to its chosen canonical.
+name_canon_map = function(forms, weights, use_fuzzy = FALSE, fuzzy_min = 0.86, min_tok_len = 5) {
+  nm = forms; w = weights
+  K  = lapply(.name_tokens(nm), unique)
+  n  = length(nm)
+  parent = seq_len(n)
+  find = function(i) { r=i; while (parent[r]!=r) r=parent[r]
+                       while (parent[i]!=r) { nx=parent[i]; parent[i]<<-r; i=nx }; r }
+  uni  = function(a,b) { ra=find(a); rb=find(b); if (ra!=rb) parent[rb]<<-ra }
+
+  # Rule 1: identical sorted-token key
+  keyv = vapply(K, function(t) paste(sort(t), collapse=" "), character(1))
+  for (g in split(seq_len(n), keyv)) if (length(g) > 1) for (j in 2:length(g)) uni(g[1], g[j])
+
+  # Rule 2: token-subset with an anti-hub guard. A shorter name folds into a
+  #   longer one ONLY when it nests into exactly one distinct larger entity. So
+  #   "Baskonia" -> "KOSNER BASKONIA" (one super) merges, but a bare "DA SILVA"
+  #   that sits under both "OSCAR DA SILVA" and "TRISTAN DA SILVA" (two different
+  #   people), or a lone "ALEX" under dozens of "ALEX <surname>", does not - it is
+  #   ambiguous, so every such name is left alone. Candidate supersets are found
+  #   by token blocking: a superset must contain every token of the shorter name.
+  t2i = list(); for (i in seq_len(n)) for (tk in K[[i]]) t2i[[tk]] = c(t2i[[tk]], i)
+  for (i in seq_len(n)) {
+    cand = Reduce(intersect, t2i[K[[i]]])            # forms containing ALL of i's tokens
+    supers = cand[keyv[cand] != keyv[i]]             # strictly larger (contain i + more)
+    sk = unique(keyv[supers])
+    if (length(sk) == 1) uni(i, supers[1])           # exactly one larger entity -> safe
+  }
+
+  # Rule 3: fuzzy on the longest distinctive token (teams only)
+  if (use_fuzzy) {
+    dt = vapply(K, function(t) { t = t[nchar(t) >= min_tok_len]
+                                 if (length(t)) t[which.max(nchar(t))] else "" }, character(1))
+    cand = which(nchar(dt) > 0)
+    if (length(cand) > 1) for (a in 1:(length(cand)-1)) for (b in (a+1):length(cand)) {
+      i = cand[a]; j = cand[b]; x = dt[i]; y = dt[j]
+      if (x == y) next                                   # identical core -> leave to Rule 2
+      if (abs(nchar(x) - nchar(y)) > 2) next
+      if (1 - adist(x, y)[1,1] / max(nchar(x), nchar(y)) >= fuzzy_min) uni(i, j)
+    }
+  }
+
+  comp = vapply(seq_len(n), find, integer(1))
+  info = tibble(FORM = nm, w = w, ntok = lengths(K), asc = .is_ascii(nm), comp = comp)
+  # Canonical per group: fewest tokens, then ASCII over non-ASCII (Latin over
+  # Greek), then most games, then shortest, then alphabetical - all deterministic.
+  canon = info %>% group_by(comp) %>%
+    arrange(ntok, desc(asc), desc(w), nchar(FORM), FORM, .by_group = TRUE) %>%
+    summarise(CANON = first(FORM), .groups = "drop")
+  info %>% left_join(canon, by = "comp") %>% transmute(FORM, CANON)
+}
+
+# apply a FORM->CANON map to a character vector (unmapped values pass through)
+remap_names = function(x, m) { v = setNames(m$CANON, m$FORM); coalesce(unname(v[x]), x) }
+
+# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 message("Reading player files ...")
 players = imap(leagues, ~ read_stats(paste0(.y,"-players.csv"), players_cols) %>%
@@ -72,6 +172,14 @@ players = imap(leagues, ~ read_stats(paste0(.y,"-players.csv"), players_cols) %>
                         SEASON = if (is.numeric(SEASON)) paste0(SEASON-1,"-",substr(SEASON,3,4))
                         else as.character(SEASON)) %>%
                  distinct(PLAYER, MATCHUP, .keep_all = TRUE))
+
+# --- Canonicalize PLAYER across every league (order/case/accents + subset; no
+#     fuzzy, so distinct real players are never collapsed). Fixes e.g. GBL's
+#     "NUNN KENDRICK" vs "KENDRICK NUNN" appearing twice in the Tools tab.
+player_forms = bind_rows(map(players, ~ tibble(PLAYER = .x$PLAYER))) %>% count(PLAYER, name = "w")
+player_map   = name_canon_map(player_forms$PLAYER, player_forms$w, use_fuzzy = FALSE)
+players = map(players, ~ mutate(.x, PLAYER = remap_names(PLAYER, player_map)))
+message("  canonicalized players: ", sum(player_map$FORM != player_map$CANON), " variant(s) merged")
 
 playersTab = map(players, ~ .x %>%
                    select(-any_of(c("GAME_ID","SEASON","LEAGUE"))) %>%
@@ -89,6 +197,31 @@ teams = map(set_names(names(teamlog)),
 
 teamsNBA  = read_stats("NBA-teams.csv",  c("TEAM","GP",tstat_cols)) %>% arrange(TEAM)
 teamsWNBA = read_stats("WNBA-teams.csv", c("TEAM","GP",tstat_cols)) %>% arrange(TEAM)
+
+# --- Canonicalize TEAM across the box-score leagues (casing + sponsor words +
+#     Greek-script transliteration via fuzzy). NBA/WNBA are excluded on purpose:
+#     their season-average tables share US city names across the two leagues
+#     (e.g. ATLANTA Hawks / ATLANTA Dream) and would false-merge. Forms come from
+#     both the team files and the player-file TEAM column so the two line up.
+team_forms = bind_rows(
+  bind_rows(map(teams, ~ tibble(TEAM = .x$TEAM))),
+  playersAll %>% filter(LEAGUE %in% unname(teamlog)) %>% transmute(TEAM)
+) %>% count(TEAM, name = "w")
+team_map = name_canon_map(team_forms$TEAM, team_forms$w, use_fuzzy = TRUE, fuzzy_min = 0.86)
+teams      = map(teams, ~ mutate(.x, TEAM = remap_names(TEAM, team_map)))
+playersAll = mutate(playersAll, TEAM = remap_names(TEAM, team_map))
+playersTab = map(playersTab, ~ mutate(.x, TEAM = remap_names(TEAM, team_map)))
+message("  canonicalized teams:   ", sum(team_map$FORM != team_map$CANON), " variant(s) merged")
+
+# --- Audit trail: every variant that was folded into a canonical label, so the
+#     merges can be reviewed (and GENERIC_WORDS / fuzzy_min tuned) without digging
+#     through the data. Nothing here is hardcoded; it is purely a report.
+merge_review = bind_rows(
+  player_map %>% filter(FORM != CANON) %>% transmute(KIND = "player", CANONICAL = CANON, VARIANT = FORM),
+  team_map   %>% filter(FORM != CANON) %>% transmute(KIND = "team",   CANONICAL = CANON, VARIANT = FORM)
+) %>% arrange(KIND, CANONICAL, VARIANT)
+readr::write_csv(merge_review, paste0(data_path, "_name_merge_review.csv"))
+message("  wrote ", nrow(merge_review), " merges -> ", data_path, "_name_merge_review.csv")
 
 # Team game logs bound together, tagged with the LEAGUE names used in the player
 # files. OPP_ columns = the other team's line in the same game.
