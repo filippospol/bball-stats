@@ -12,7 +12,7 @@
   </tr>
 </table>
 
-Basketball Stats is a Shiny app that keeps box scores from around the basketball world in one place. It covers the Euroleague, Eurocup, GBL, ACB, Serie A, Pro A, BBL, TBSL, NBB, NBA and WNBA.
+Basketball Stats is a Shiny app that keeps box scores from around the basketball world in one place. It covers the Euroleague, Eurocup, BCL, Europe Cup, GBL, ACB, Serie A, Pro A, BBL, TBSL, NBB, NBA and WNBA.
 
 The Players and Teams tabs show every game a player or team has played this season. The per-game averages sit up front, and clicking a row opens the individual games behind them. For teams there's a Team/Opponent toggle, so you can look at what a team does and what it lets the other side do. Stats Leaders are the usual season leaderboards, sortable and filterable.
 
