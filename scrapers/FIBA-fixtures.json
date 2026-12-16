@@ -1,0 +1,1970 @@
+[
+ {
+  "gameId": "135468",
+  "date": "2026-09-23",
+  "home": "KK Samobor",
+  "away": "BC Prievidza",
+  "homeCode": "SMB",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135470",
+  "date": "2026-09-23",
+  "home": "KB Peja",
+  "away": "Dinamo Bucharest",
+  "homeCode": "PEJA",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135472",
+  "date": "2026-09-23",
+  "home": "Neftchi SC",
+  "away": "BC Parnu",
+  "homeCode": "NFT",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135469",
+  "date": "2026-09-30",
+  "home": "BC Prievidza",
+  "away": "KK Samobor",
+  "homeCode": "BCPD",
+  "awayCode": "SMB"
+ },
+ {
+  "gameId": "135471",
+  "date": "2026-09-30",
+  "home": "Dinamo Bucharest",
+  "away": "KB Peja",
+  "homeCode": "DBSC",
+  "awayCode": "PEJA"
+ },
+ {
+  "gameId": "135473",
+  "date": "2026-09-30",
+  "home": "BC Parnu",
+  "away": "Neftchi SC",
+  "homeCode": "PARNU",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135694",
+  "date": "2026-10-06",
+  "home": "FIATC Girona",
+  "away": "Dinamo Bucharest",
+  "homeCode": "GIR",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135695",
+  "date": "2026-10-06",
+  "home": "NHSZ-Szolnoki Olajbanyasz",
+  "away": "Zastal Zielona Gora",
+  "homeCode": "OLAJ",
+  "awayCode": "ZIE"
+ },
+ {
+  "gameId": "135696",
+  "date": "2026-10-06",
+  "home": "Patrioti Levice",
+  "away": "Coretec Oostende",
+  "homeCode": "LEV",
+  "awayCode": "BCO"
+ },
+ {
+  "gameId": "135754",
+  "date": "2026-10-06",
+  "home": "SLUC Nancy Basket",
+  "away": "BC Vienna",
+  "homeCode": "SLUC",
+  "awayCode": "BCV"
+ },
+ {
+  "gameId": "135784",
+  "date": "2026-10-06",
+  "home": "MZT Skopje Aerodrom",
+  "away": "Iraklis BC",
+  "homeCode": "MZT",
+  "awayCode": "IRA"
+ },
+ {
+  "gameId": "135785",
+  "date": "2026-10-06",
+  "home": "Tartu Ulikool Maks & Moorits",
+  "away": "Dziki Warszawa",
+  "homeCode": "TARTU",
+  "awayCode": "DZIK"
+ },
+ {
+  "gameId": "135844",
+  "date": "2026-10-06",
+  "home": "Yukatel Denizli Basket",
+  "away": "BC Prievidza",
+  "homeCode": "DENI",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135874",
+  "date": "2026-10-06",
+  "home": "Mykonos Betsson BC",
+  "away": "Neftchi SC",
+  "homeCode": "MYK",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135664",
+  "date": "2026-10-07",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "BC Batumi 2010",
+  "homeCode": "TRIER",
+  "awayCode": "BAT"
+ },
+ {
+  "gameId": "135665",
+  "date": "2026-10-07",
+  "home": "BK Opava",
+  "away": "BC Split",
+  "homeCode": "OPAV",
+  "awayCode": "SPL"
+ },
+ {
+  "gameId": "135666",
+  "date": "2026-10-07",
+  "home": "Trepca",
+  "away": "Promitheas Patras BC",
+  "homeCode": "TREPC",
+  "awayCode": "PROM"
+ },
+ {
+  "gameId": "135724",
+  "date": "2026-10-07",
+  "home": "Esenler Erokspor",
+  "away": "Gence BC",
+  "homeCode": "EROK",
+  "awayCode": "GEN"
+ },
+ {
+  "gameId": "135725",
+  "date": "2026-10-07",
+  "home": "Kolossos H Hotels BC",
+  "away": "SCM Universitatea Craiova",
+  "homeCode": "KOL",
+  "awayCode": "CRA"
+ },
+ {
+  "gameId": "135726",
+  "date": "2026-10-07",
+  "home": "Sporting CP",
+  "away": "Rilski Sportist",
+  "homeCode": "SCP",
+  "awayCode": "RIL"
+ },
+ {
+  "gameId": "135755",
+  "date": "2026-10-07",
+  "home": "King Szczecin",
+  "away": "Nitra Blue Wings",
+  "homeCode": "KING",
+  "awayCode": "NBW"
+ },
+ {
+  "gameId": "135756",
+  "date": "2026-10-07",
+  "home": "Keravnos BC",
+  "away": "BC Parnu",
+  "homeCode": "KERAV",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135786",
+  "date": "2026-10-07",
+  "home": "Petrolina AEK",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "AEK",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135814",
+  "date": "2026-10-07",
+  "home": "Elan Chalon",
+  "away": "Manchester Basketball",
+  "homeCode": "ELAN",
+  "awayCode": "MCR"
+ },
+ {
+  "gameId": "135815",
+  "date": "2026-10-07",
+  "home": "BC Bashkimi",
+  "away": "Valmiera Glass VIA",
+  "homeCode": "BASHK",
+  "awayCode": "VAL"
+ },
+ {
+  "gameId": "135816",
+  "date": "2026-10-07",
+  "home": "Bigbank/Kalev",
+  "away": "Biotekno Korfez Basket",
+  "homeCode": "KLV",
+  "awayCode": "KRFZ"
+ },
+ {
+  "gameId": "135845",
+  "date": "2026-10-07",
+  "home": "LANDAU Lions",
+  "away": "Lions de Geneve",
+  "homeCode": "LANL",
+  "awayCode": "LION"
+ },
+ {
+  "gameId": "135846",
+  "date": "2026-10-07",
+  "home": "Bakken Bears",
+  "away": "SL Benfica",
+  "homeCode": "BEARS",
+  "awayCode": "SLB"
+ },
+ {
+  "gameId": "135875",
+  "date": "2026-10-07",
+  "home": "VEF Riga",
+  "away": "Lokomotiv Plovdiv",
+  "homeCode": "RIGA",
+  "awayCode": "LPBC"
+ },
+ {
+  "gameId": "135876",
+  "date": "2026-10-07",
+  "home": "CSM CSU Raiffeisen Oradea",
+  "away": "Fribourg Olympic Basket",
+  "homeCode": "ORA",
+  "awayCode": "FRIB"
+ },
+ {
+  "gameId": "135697",
+  "date": "2026-10-13",
+  "home": "Dinamo Bucharest",
+  "away": "NHSZ-Szolnoki Olajbanyasz",
+  "homeCode": "DBSC",
+  "awayCode": "OLAJ"
+ },
+ {
+  "gameId": "135698",
+  "date": "2026-10-13",
+  "home": "Coretec Oostende",
+  "away": "FIATC Girona",
+  "homeCode": "BCO",
+  "awayCode": "GIR"
+ },
+ {
+  "gameId": "135727",
+  "date": "2026-10-13",
+  "home": "Gence BC",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "GEN",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135757",
+  "date": "2026-10-13",
+  "home": "BC Vienna",
+  "away": "King Szczecin",
+  "homeCode": "BCV",
+  "awayCode": "KING"
+ },
+ {
+  "gameId": "135758",
+  "date": "2026-10-13",
+  "home": "BC Parnu",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "PARNU",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135847",
+  "date": "2026-10-13",
+  "home": "BC Prievidza",
+  "away": "LANDAU Lions",
+  "homeCode": "BCPD",
+  "awayCode": "LANL"
+ },
+ {
+  "gameId": "135878",
+  "date": "2026-10-13",
+  "home": "Fribourg Olympic Basket",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "FRIB",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135667",
+  "date": "2026-10-14",
+  "home": "BC Batumi 2010",
+  "away": "BK Opava",
+  "homeCode": "BAT",
+  "awayCode": "OPAV"
+ },
+ {
+  "gameId": "135668",
+  "date": "2026-10-14",
+  "home": "Promitheas Patras BC",
+  "away": "VET-CONCEPT Gladiators Trier",
+  "homeCode": "PROM",
+  "awayCode": "TRIER"
+ },
+ {
+  "gameId": "135669",
+  "date": "2026-10-14",
+  "home": "BC Split",
+  "away": "Trepca",
+  "homeCode": "SPL",
+  "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135699",
+  "date": "2026-10-14",
+  "home": "Zastal Zielona Gora",
+  "away": "Patrioti Levice",
+  "homeCode": "ZIE",
+  "awayCode": "LEV"
+ },
+ {
+  "gameId": "135728",
+  "date": "2026-10-14",
+  "home": "Rilski Sportist",
+  "away": "Esenler Erokspor",
+  "homeCode": "RIL",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135729",
+  "date": "2026-10-14",
+  "home": "SCM Universitatea Craiova",
+  "away": "Sporting CP",
+  "homeCode": "CRA",
+  "awayCode": "SCP"
+ },
+ {
+  "gameId": "135759",
+  "date": "2026-10-14",
+  "home": "Nitra Blue Wings",
+  "away": "Keravnos BC",
+  "homeCode": "NBW",
+  "awayCode": "KERAV"
+ },
+ {
+  "gameId": "135787",
+  "date": "2026-10-14",
+  "home": "MZT Skopje Aerodrom",
+  "away": "Tartu Ulikool Maks & Moorits",
+  "homeCode": "MZT",
+  "awayCode": "TARTU"
+ },
+ {
+  "gameId": "135788",
+  "date": "2026-10-14",
+  "home": "Iraklis BC",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "IRA",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135789",
+  "date": "2026-10-14",
+  "home": "Dziki Warszawa",
+  "away": "Petrolina AEK",
+  "homeCode": "DZIK",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "135818",
+  "date": "2026-10-14",
+  "home": "Biotekno Korfez Basket",
+  "away": "Elan Chalon",
+  "homeCode": "KRFZ",
+  "awayCode": "ELAN"
+ },
+ {
+  "gameId": "135819",
+  "date": "2026-10-14",
+  "home": "Valmiera Glass VIA",
+  "away": "Bigbank/Kalev",
+  "homeCode": "VAL",
+  "awayCode": "KLV"
+ },
+ {
+  "gameId": "135848",
+  "date": "2026-10-14",
+  "home": "SL Benfica",
+  "away": "Yukatel Denizli Basket",
+  "homeCode": "SLB",
+  "awayCode": "DENI"
+ },
+ {
+  "gameId": "135849",
+  "date": "2026-10-14",
+  "home": "Lions de Geneve",
+  "away": "Bakken Bears",
+  "homeCode": "LION",
+  "awayCode": "BEARS"
+ },
+ {
+  "gameId": "135877",
+  "date": "2026-10-14",
+  "home": "Neftchi SC",
+  "away": "VEF Riga",
+  "homeCode": "NFT",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135879",
+  "date": "2026-10-14",
+  "home": "Lokomotiv Plovdiv",
+  "away": "CSM CSU Raiffeisen Oradea",
+  "homeCode": "LPBC",
+  "awayCode": "ORA"
+ },
+ {
+  "gameId": "135700",
+  "date": "2026-10-20",
+  "home": "Coretec Oostende",
+  "away": "Dinamo Bucharest",
+  "homeCode": "BCO",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135702",
+  "date": "2026-10-20",
+  "home": "FIATC Girona",
+  "away": "Zastal Zielona Gora",
+  "homeCode": "GIR",
+  "awayCode": "ZIE"
+ },
+ {
+  "gameId": "135762",
+  "date": "2026-10-20",
+  "home": "SLUC Nancy Basket",
+  "away": "Nitra Blue Wings",
+  "homeCode": "SLUC",
+  "awayCode": "NBW"
+ },
+ {
+  "gameId": "135790",
+  "date": "2026-10-20",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "MZT Skopje Aerodrom",
+  "homeCode": "WUE",
+  "awayCode": "MZT"
+ },
+ {
+  "gameId": "135822",
+  "date": "2026-10-20",
+  "home": "Elan Chalon",
+  "away": "Valmiera Glass VIA",
+  "homeCode": "ELAN",
+  "awayCode": "VAL"
+ },
+ {
+  "gameId": "135882",
+  "date": "2026-10-20",
+  "home": "Mykonos Betsson BC",
+  "away": "Lokomotiv Plovdiv",
+  "homeCode": "MYK",
+  "awayCode": "LPBC"
+ },
+ {
+  "gameId": "135670",
+  "date": "2026-10-21",
+  "home": "Promitheas Patras BC",
+  "away": "BC Batumi 2010",
+  "homeCode": "PROM",
+  "awayCode": "BAT"
+ },
+ {
+  "gameId": "135671",
+  "date": "2026-10-21",
+  "home": "Trepca",
+  "away": "BK Opava",
+  "homeCode": "TREPC",
+  "awayCode": "OPAV"
+ },
+ {
+  "gameId": "135672",
+  "date": "2026-10-21",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "BC Split",
+  "homeCode": "TRIER",
+  "awayCode": "SPL"
+ },
+ {
+  "gameId": "135730",
+  "date": "2026-10-21",
+  "home": "Rilski Sportist",
+  "away": "Gence BC",
+  "homeCode": "RIL",
+  "awayCode": "GEN"
+ },
+ {
+  "gameId": "135731",
+  "date": "2026-10-21",
+  "home": "Sporting CP",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "SCP",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135732",
+  "date": "2026-10-21",
+  "home": "Esenler Erokspor",
+  "away": "SCM Universitatea Craiova",
+  "homeCode": "EROK",
+  "awayCode": "CRA"
+ },
+ {
+  "gameId": "135761",
+  "date": "2026-10-21",
+  "home": "Keravnos BC",
+  "away": "King Szczecin",
+  "homeCode": "KERAV",
+  "awayCode": "KING"
+ },
+ {
+  "gameId": "135791",
+  "date": "2026-10-21",
+  "home": "Petrolina AEK",
+  "away": "Tartu Ulikool Maks & Moorits",
+  "homeCode": "AEK",
+  "awayCode": "TARTU"
+ },
+ {
+  "gameId": "135792",
+  "date": "2026-10-21",
+  "home": "Iraklis BC",
+  "away": "Dziki Warszawa",
+  "homeCode": "IRA",
+  "awayCode": "DZIK"
+ },
+ {
+  "gameId": "135820",
+  "date": "2026-10-21",
+  "home": "Biotekno Korfez Basket",
+  "away": "Manchester Basketball",
+  "homeCode": "KRFZ",
+  "awayCode": "MCR"
+ },
+ {
+  "gameId": "135821",
+  "date": "2026-10-21",
+  "home": "Bigbank/Kalev",
+  "away": "BC Bashkimi",
+  "homeCode": "KLV",
+  "awayCode": "BASHK"
+ },
+ {
+  "gameId": "135850",
+  "date": "2026-10-21",
+  "home": "SL Benfica",
+  "away": "BC Prievidza",
+  "homeCode": "SLB",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135851",
+  "date": "2026-10-21",
+  "home": "Bakken Bears",
+  "away": "LANDAU Lions",
+  "homeCode": "BEARS",
+  "awayCode": "LANL"
+ },
+ {
+  "gameId": "135852",
+  "date": "2026-10-21",
+  "home": "Lions de Geneve",
+  "away": "Yukatel Denizli Basket",
+  "homeCode": "LION",
+  "awayCode": "DENI"
+ },
+ {
+  "gameId": "135880",
+  "date": "2026-10-21",
+  "home": "Fribourg Olympic Basket",
+  "away": "Neftchi SC",
+  "homeCode": "FRIB",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135881",
+  "date": "2026-10-21",
+  "home": "CSM CSU Raiffeisen Oradea",
+  "away": "VEF Riga",
+  "homeCode": "ORA",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135701",
+  "date": "2026-10-22",
+  "home": "Patrioti Levice",
+  "away": "NHSZ-Szolnoki Olajbanyasz",
+  "homeCode": "LEV",
+  "awayCode": "OLAJ"
+ },
+ {
+  "gameId": "135760",
+  "date": "2026-10-22",
+  "home": "BC Parnu",
+  "away": "BC Vienna",
+  "homeCode": "PARNU",
+  "awayCode": "BCV"
+ },
+ {
+  "gameId": "135703",
+  "date": "2026-10-27",
+  "home": "Dinamo Bucharest",
+  "away": "Patrioti Levice",
+  "homeCode": "DBSC",
+  "awayCode": "LEV"
+ },
+ {
+  "gameId": "135763",
+  "date": "2026-10-27",
+  "home": "BC Vienna",
+  "away": "Keravnos BC",
+  "homeCode": "BCV",
+  "awayCode": "KERAV"
+ },
+ {
+  "gameId": "135793",
+  "date": "2026-10-27",
+  "home": "MZT Skopje Aerodrom",
+  "away": "Petrolina AEK",
+  "homeCode": "MZT",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "135853",
+  "date": "2026-10-27",
+  "home": "BC Prievidza",
+  "away": "Bakken Bears",
+  "homeCode": "BCPD",
+  "awayCode": "BEARS"
+ },
+ {
+  "gameId": "135673",
+  "date": "2026-10-28",
+  "home": "BC Batumi 2010",
+  "away": "Trepca",
+  "homeCode": "BAT",
+  "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135674",
+  "date": "2026-10-28",
+  "home": "BC Split",
+  "away": "Promitheas Patras BC",
+  "homeCode": "SPL",
+  "awayCode": "PROM"
+ },
+ {
+  "gameId": "135675",
+  "date": "2026-10-28",
+  "home": "BK Opava",
+  "away": "VET-CONCEPT Gladiators Trier",
+  "homeCode": "OPAV",
+  "awayCode": "TRIER"
+ },
+ {
+  "gameId": "135704",
+  "date": "2026-10-28",
+  "home": "Zastal Zielona Gora",
+  "away": "Coretec Oostende",
+  "homeCode": "ZIE",
+  "awayCode": "BCO"
+ },
+ {
+  "gameId": "135705",
+  "date": "2026-10-28",
+  "home": "NHSZ-Szolnoki Olajbanyasz",
+  "away": "FIATC Girona",
+  "homeCode": "OLAJ",
+  "awayCode": "GIR"
+ },
+ {
+  "gameId": "135734",
+  "date": "2026-10-28",
+  "home": "SCM Universitatea Craiova",
+  "away": "Rilski Sportist",
+  "homeCode": "CRA",
+  "awayCode": "RIL"
+ },
+ {
+  "gameId": "135735",
+  "date": "2026-10-28",
+  "home": "Kolossos H Hotels BC",
+  "away": "Esenler Erokspor",
+  "homeCode": "KOL",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135764",
+  "date": "2026-10-28",
+  "home": "Nitra Blue Wings",
+  "away": "BC Parnu",
+  "homeCode": "NBW",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135765",
+  "date": "2026-10-28",
+  "home": "King Szczecin",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "KING",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135794",
+  "date": "2026-10-28",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "Dziki Warszawa",
+  "homeCode": "WUE",
+  "awayCode": "DZIK"
+ },
+ {
+  "gameId": "135795",
+  "date": "2026-10-28",
+  "home": "Tartu Ulikool Maks & Moorits",
+  "away": "Iraklis BC",
+  "homeCode": "TARTU",
+  "awayCode": "IRA"
+ },
+ {
+  "gameId": "135823",
+  "date": "2026-10-28",
+  "home": "Manchester Basketball",
+  "away": "Bigbank/Kalev",
+  "homeCode": "MCR",
+  "awayCode": "KLV"
+ },
+ {
+  "gameId": "135824",
+  "date": "2026-10-28",
+  "home": "Valmiera Glass VIA",
+  "away": "Biotekno Korfez Basket",
+  "homeCode": "VAL",
+  "awayCode": "KRFZ"
+ },
+ {
+  "gameId": "135825",
+  "date": "2026-10-28",
+  "home": "BC Bashkimi",
+  "away": "Elan Chalon",
+  "homeCode": "BASHK",
+  "awayCode": "ELAN"
+ },
+ {
+  "gameId": "135854",
+  "date": "2026-10-28",
+  "home": "Lions de Geneve",
+  "away": "SL Benfica",
+  "homeCode": "LION",
+  "awayCode": "SLB"
+ },
+ {
+  "gameId": "135855",
+  "date": "2026-10-28",
+  "home": "LANDAU Lions",
+  "away": "Yukatel Denizli Basket",
+  "homeCode": "LANL",
+  "awayCode": "DENI"
+ },
+ {
+  "gameId": "135883",
+  "date": "2026-10-28",
+  "home": "Neftchi SC",
+  "away": "CSM CSU Raiffeisen Oradea",
+  "homeCode": "NFT",
+  "awayCode": "ORA"
+ },
+ {
+  "gameId": "135884",
+  "date": "2026-10-28",
+  "home": "Lokomotiv Plovdiv",
+  "away": "Fribourg Olympic Basket",
+  "homeCode": "LPBC",
+  "awayCode": "FRIB"
+ },
+ {
+  "gameId": "135885",
+  "date": "2026-10-28",
+  "home": "VEF Riga",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "RIGA",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135733",
+  "date": "2026-10-29",
+  "home": "Gence BC",
+  "away": "Sporting CP",
+  "homeCode": "GEN",
+  "awayCode": "SCP"
+ },
+ {
+  "gameId": "135798",
+  "date": "2026-11-02",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "Tartu Ulikool Maks & Moorits",
+  "homeCode": "WUE",
+  "awayCode": "TARTU"
+ },
+ {
+  "gameId": "135707",
+  "date": "2026-11-03",
+  "home": "FIATC Girona",
+  "away": "Patrioti Levice",
+  "homeCode": "GIR",
+  "awayCode": "LEV"
+ },
+ {
+  "gameId": "135738",
+  "date": "2026-11-03",
+  "home": "Rilski Sportist",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "RIL",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135767",
+  "date": "2026-11-03",
+  "home": "SLUC Nancy Basket",
+  "away": "Keravnos BC",
+  "homeCode": "SLUC",
+  "awayCode": "KERAV"
+ },
+ {
+  "gameId": "135857",
+  "date": "2026-11-03",
+  "home": "Yukatel Denizli Basket",
+  "away": "Bakken Bears",
+  "homeCode": "DENI",
+  "awayCode": "BEARS"
+ },
+ {
+  "gameId": "135887",
+  "date": "2026-11-03",
+  "home": "Mykonos Betsson BC",
+  "away": "CSM CSU Raiffeisen Oradea",
+  "homeCode": "MYK",
+  "awayCode": "ORA"
+ },
+ {
+  "gameId": "135676",
+  "date": "2026-11-04",
+  "home": "BC Batumi 2010",
+  "away": "BC Split",
+  "homeCode": "BAT",
+  "awayCode": "SPL"
+ },
+ {
+  "gameId": "135677",
+  "date": "2026-11-04",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "Trepca",
+  "homeCode": "TRIER",
+  "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135678",
+  "date": "2026-11-04",
+  "home": "Promitheas Patras BC",
+  "away": "BK Opava",
+  "homeCode": "PROM",
+  "awayCode": "OPAV"
+ },
+ {
+  "gameId": "135706",
+  "date": "2026-11-04",
+  "home": "Zastal Zielona Gora",
+  "away": "Dinamo Bucharest",
+  "homeCode": "ZIE",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135708",
+  "date": "2026-11-04",
+  "home": "Coretec Oostende",
+  "away": "NHSZ-Szolnoki Olajbanyasz",
+  "homeCode": "BCO",
+  "awayCode": "OLAJ"
+ },
+ {
+  "gameId": "135736",
+  "date": "2026-11-04",
+  "home": "SCM Universitatea Craiova",
+  "away": "Gence BC",
+  "homeCode": "CRA",
+  "awayCode": "GEN"
+ },
+ {
+  "gameId": "135737",
+  "date": "2026-11-04",
+  "home": "Esenler Erokspor",
+  "away": "Sporting CP",
+  "homeCode": "EROK",
+  "awayCode": "SCP"
+ },
+ {
+  "gameId": "135766",
+  "date": "2026-11-04",
+  "home": "Nitra Blue Wings",
+  "away": "BC Vienna",
+  "homeCode": "NBW",
+  "awayCode": "BCV"
+ },
+ {
+  "gameId": "135768",
+  "date": "2026-11-04",
+  "home": "BC Parnu",
+  "away": "King Szczecin",
+  "homeCode": "PARNU",
+  "awayCode": "KING"
+ },
+ {
+  "gameId": "135796",
+  "date": "2026-11-04",
+  "home": "Dziki Warszawa",
+  "away": "MZT Skopje Aerodrom",
+  "homeCode": "DZIK",
+  "awayCode": "MZT"
+ },
+ {
+  "gameId": "135797",
+  "date": "2026-11-04",
+  "home": "Iraklis BC",
+  "away": "Petrolina AEK",
+  "homeCode": "IRA",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "135826",
+  "date": "2026-11-04",
+  "home": "Valmiera Glass VIA",
+  "away": "Manchester Basketball",
+  "homeCode": "VAL",
+  "awayCode": "MCR"
+ },
+ {
+  "gameId": "135827",
+  "date": "2026-11-04",
+  "home": "Elan Chalon",
+  "away": "Bigbank/Kalev",
+  "homeCode": "ELAN",
+  "awayCode": "KLV"
+ },
+ {
+  "gameId": "135828",
+  "date": "2026-11-04",
+  "home": "Biotekno Korfez Basket",
+  "away": "BC Bashkimi",
+  "homeCode": "KRFZ",
+  "awayCode": "BASHK"
+ },
+ {
+  "gameId": "135856",
+  "date": "2026-11-04",
+  "home": "Lions de Geneve",
+  "away": "BC Prievidza",
+  "homeCode": "LION",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135858",
+  "date": "2026-11-04",
+  "home": "SL Benfica",
+  "away": "LANDAU Lions",
+  "homeCode": "SLB",
+  "awayCode": "LANL"
+ },
+ {
+  "gameId": "135886",
+  "date": "2026-11-04",
+  "home": "Lokomotiv Plovdiv",
+  "away": "Neftchi SC",
+  "homeCode": "LPBC",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135888",
+  "date": "2026-11-04",
+  "home": "Fribourg Olympic Basket",
+  "away": "VEF Riga",
+  "homeCode": "FRIB",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135829",
+  "date": "2026-11-10",
+  "home": "Manchester Basketball",
+  "away": "Elan Chalon",
+  "homeCode": "MCR",
+  "awayCode": "ELAN"
+ },
+ {
+  "gameId": "135679",
+  "date": "2026-11-11",
+  "home": "BC Batumi 2010",
+  "away": "VET-CONCEPT Gladiators Trier",
+  "homeCode": "BAT",
+  "awayCode": "TRIER"
+ },
+ {
+  "gameId": "135680",
+  "date": "2026-11-11",
+  "home": "BC Split",
+  "away": "BK Opava",
+  "homeCode": "SPL",
+  "awayCode": "OPAV"
+ },
+ {
+  "gameId": "135681",
+  "date": "2026-11-11",
+  "home": "Promitheas Patras BC",
+  "away": "Trepca",
+  "homeCode": "PROM",
+  "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135709",
+  "date": "2026-11-11",
+  "home": "Dinamo Bucharest",
+  "away": "FIATC Girona",
+  "homeCode": "DBSC",
+  "awayCode": "GIR"
+ },
+ {
+  "gameId": "135710",
+  "date": "2026-11-11",
+  "home": "Zastal Zielona Gora",
+  "away": "NHSZ-Szolnoki Olajbanyasz",
+  "homeCode": "ZIE",
+  "awayCode": "OLAJ"
+ },
+ {
+  "gameId": "135711",
+  "date": "2026-11-11",
+  "home": "Coretec Oostende",
+  "away": "Patrioti Levice",
+  "homeCode": "BCO",
+  "awayCode": "LEV"
+ },
+ {
+  "gameId": "135740",
+  "date": "2026-11-11",
+  "home": "SCM Universitatea Craiova",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "CRA",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135741",
+  "date": "2026-11-11",
+  "home": "Rilski Sportist",
+  "away": "Sporting CP",
+  "homeCode": "RIL",
+  "awayCode": "SCP"
+ },
+ {
+  "gameId": "135769",
+  "date": "2026-11-11",
+  "home": "BC Vienna",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "BCV",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135770",
+  "date": "2026-11-11",
+  "home": "Nitra Blue Wings",
+  "away": "King Szczecin",
+  "homeCode": "NBW",
+  "awayCode": "KING"
+ },
+ {
+  "gameId": "135799",
+  "date": "2026-11-11",
+  "home": "Iraklis BC",
+  "away": "MZT Skopje Aerodrom",
+  "homeCode": "IRA",
+  "awayCode": "MZT"
+ },
+ {
+  "gameId": "135800",
+  "date": "2026-11-11",
+  "home": "Dziki Warszawa",
+  "away": "Tartu Ulikool Maks & Moorits",
+  "homeCode": "DZIK",
+  "awayCode": "TARTU"
+ },
+ {
+  "gameId": "135801",
+  "date": "2026-11-11",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "Petrolina AEK",
+  "homeCode": "WUE",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "135830",
+  "date": "2026-11-11",
+  "home": "Valmiera Glass VIA",
+  "away": "BC Bashkimi",
+  "homeCode": "VAL",
+  "awayCode": "BASHK"
+ },
+ {
+  "gameId": "135831",
+  "date": "2026-11-11",
+  "home": "Biotekno Korfez Basket",
+  "away": "Bigbank/Kalev",
+  "homeCode": "KRFZ",
+  "awayCode": "KLV"
+ },
+ {
+  "gameId": "135859",
+  "date": "2026-11-11",
+  "home": "BC Prievidza",
+  "away": "Yukatel Denizli Basket",
+  "homeCode": "BCPD",
+  "awayCode": "DENI"
+ },
+ {
+  "gameId": "135860",
+  "date": "2026-11-11",
+  "home": "Lions de Geneve",
+  "away": "LANDAU Lions",
+  "homeCode": "LION",
+  "awayCode": "LANL"
+ },
+ {
+  "gameId": "135861",
+  "date": "2026-11-11",
+  "home": "SL Benfica",
+  "away": "Bakken Bears",
+  "homeCode": "SLB",
+  "awayCode": "BEARS"
+ },
+ {
+  "gameId": "135889",
+  "date": "2026-11-11",
+  "home": "Neftchi SC",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "NFT",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135890",
+  "date": "2026-11-11",
+  "home": "Lokomotiv Plovdiv",
+  "away": "VEF Riga",
+  "homeCode": "LPBC",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135891",
+  "date": "2026-11-11",
+  "home": "Fribourg Olympic Basket",
+  "away": "CSM CSU Raiffeisen Oradea",
+  "homeCode": "FRIB",
+  "awayCode": "ORA"
+ },
+ {
+  "gameId": "135739",
+  "date": "2026-11-12",
+  "home": "Gence BC",
+  "away": "Esenler Erokspor",
+  "homeCode": "GEN",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135771",
+  "date": "2026-11-12",
+  "home": "BC Parnu",
+  "away": "Keravnos BC",
+  "homeCode": "PARNU",
+  "awayCode": "KERAV"
+ },
+ {
+  "gameId": "135713",
+  "date": "2026-11-17",
+  "home": "FIATC Girona",
+  "away": "Coretec Oostende",
+  "homeCode": "GIR",
+  "awayCode": "BCO"
+ },
+ {
+  "gameId": "135773",
+  "date": "2026-11-17",
+  "home": "SLUC Nancy Basket",
+  "away": "BC Parnu",
+  "homeCode": "SLUC",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135803",
+  "date": "2026-11-17",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "Iraklis BC",
+  "homeCode": "WUE",
+  "awayCode": "IRA"
+ },
+ {
+  "gameId": "135833",
+  "date": "2026-11-17",
+  "home": "Elan Chalon",
+  "away": "Biotekno Korfez Basket",
+  "homeCode": "ELAN",
+  "awayCode": "KRFZ"
+ },
+ {
+  "gameId": "135834",
+  "date": "2026-11-17",
+  "home": "Bigbank/Kalev",
+  "away": "Valmiera Glass VIA",
+  "homeCode": "KLV",
+  "awayCode": "VAL"
+ },
+ {
+  "gameId": "135863",
+  "date": "2026-11-17",
+  "home": "Yukatel Denizli Basket",
+  "away": "SL Benfica",
+  "homeCode": "DENI",
+  "awayCode": "SLB"
+ },
+ {
+  "gameId": "135893",
+  "date": "2026-11-17",
+  "home": "Mykonos Betsson BC",
+  "away": "Fribourg Olympic Basket",
+  "homeCode": "MYK",
+  "awayCode": "FRIB"
+ },
+ {
+  "gameId": "135682",
+  "date": "2026-11-18",
+  "home": "BK Opava",
+  "away": "BC Batumi 2010",
+  "homeCode": "OPAV",
+  "awayCode": "BAT"
+ },
+ {
+  "gameId": "135683",
+  "date": "2026-11-18",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "Promitheas Patras BC",
+  "homeCode": "TRIER",
+  "awayCode": "PROM"
+ },
+ {
+  "gameId": "135684",
+  "date": "2026-11-18",
+  "home": "Trepca",
+  "away": "BC Split",
+  "homeCode": "TREPC",
+  "awayCode": "SPL"
+ },
+ {
+  "gameId": "135712",
+  "date": "2026-11-18",
+  "home": "NHSZ-Szolnoki Olajbanyasz",
+  "away": "Dinamo Bucharest",
+  "homeCode": "OLAJ",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135742",
+  "date": "2026-11-18",
+  "home": "Kolossos H Hotels BC",
+  "away": "Gence BC",
+  "homeCode": "KOL",
+  "awayCode": "GEN"
+ },
+ {
+  "gameId": "135743",
+  "date": "2026-11-18",
+  "home": "Esenler Erokspor",
+  "away": "Rilski Sportist",
+  "homeCode": "EROK",
+  "awayCode": "RIL"
+ },
+ {
+  "gameId": "135744",
+  "date": "2026-11-18",
+  "home": "Sporting CP",
+  "away": "SCM Universitatea Craiova",
+  "homeCode": "SCP",
+  "awayCode": "CRA"
+ },
+ {
+  "gameId": "135772",
+  "date": "2026-11-18",
+  "home": "King Szczecin",
+  "away": "BC Vienna",
+  "homeCode": "KING",
+  "awayCode": "BCV"
+ },
+ {
+  "gameId": "135774",
+  "date": "2026-11-18",
+  "home": "Keravnos BC",
+  "away": "Nitra Blue Wings",
+  "homeCode": "KERAV",
+  "awayCode": "NBW"
+ },
+ {
+  "gameId": "135802",
+  "date": "2026-11-18",
+  "home": "Tartu Ulikool Maks & Moorits",
+  "away": "MZT Skopje Aerodrom",
+  "homeCode": "TARTU",
+  "awayCode": "MZT"
+ },
+ {
+  "gameId": "135804",
+  "date": "2026-11-18",
+  "home": "Petrolina AEK",
+  "away": "Dziki Warszawa",
+  "homeCode": "AEK",
+  "awayCode": "DZIK"
+ },
+ {
+  "gameId": "135832",
+  "date": "2026-11-18",
+  "home": "BC Bashkimi",
+  "away": "Manchester Basketball",
+  "homeCode": "BASHK",
+  "awayCode": "MCR"
+ },
+ {
+  "gameId": "135862",
+  "date": "2026-11-18",
+  "home": "LANDAU Lions",
+  "away": "BC Prievidza",
+  "homeCode": "LANL",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135864",
+  "date": "2026-11-18",
+  "home": "Bakken Bears",
+  "away": "Lions de Geneve",
+  "homeCode": "BEARS",
+  "awayCode": "LION"
+ },
+ {
+  "gameId": "135892",
+  "date": "2026-11-18",
+  "home": "VEF Riga",
+  "away": "Neftchi SC",
+  "homeCode": "RIGA",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135894",
+  "date": "2026-11-18",
+  "home": "CSM CSU Raiffeisen Oradea",
+  "away": "Lokomotiv Plovdiv",
+  "homeCode": "ORA",
+  "awayCode": "LPBC"
+ },
+ {
+  "gameId": "135714",
+  "date": "2026-11-19",
+  "home": "Patrioti Levice",
+  "away": "Zastal Zielona Gora",
+  "homeCode": "LEV",
+  "awayCode": "ZIE"
+ },
+ {
+  "gameId": "135817",
+  "date": "2026-12-02",
+  "home": "Manchester Basketball",
+  "away": "BC Bashkimi",
+  "homeCode": "MCR",
+  "awayCode": "BASHK"
+ },
+ {
+  "gameId": "135715",
+  "date": "2026-12-08",
+  "home": "Dinamo Bucharest",
+  "away": "Coretec Oostende",
+  "homeCode": "DBSC",
+  "awayCode": "BCO"
+ },
+ {
+  "gameId": "135775",
+  "date": "2026-12-08",
+  "home": "BC Vienna",
+  "away": "BC Parnu",
+  "homeCode": "BCV",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135865",
+  "date": "2026-12-08",
+  "home": "BC Prievidza",
+  "away": "SL Benfica",
+  "homeCode": "BCPD",
+  "awayCode": "SLB"
+ },
+ {
+  "gameId": "135685",
+  "date": "2026-12-09",
+  "home": "BC Batumi 2010",
+  "away": "Promitheas Patras BC",
+  "homeCode": "BAT",
+  "awayCode": "PROM"
+ },
+ {
+  "gameId": "135686",
+  "date": "2026-12-09",
+  "home": "BK Opava",
+  "away": "Trepca",
+  "homeCode": "OPAV",
+  "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135687",
+  "date": "2026-12-09",
+  "home": "BC Split",
+  "away": "VET-CONCEPT Gladiators Trier",
+  "homeCode": "SPL",
+  "awayCode": "TRIER"
+ },
+ {
+  "gameId": "135716",
+  "date": "2026-12-09",
+  "home": "NHSZ-Szolnoki Olajbanyasz",
+  "away": "Patrioti Levice",
+  "homeCode": "OLAJ",
+  "awayCode": "LEV"
+ },
+ {
+  "gameId": "135717",
+  "date": "2026-12-09",
+  "home": "Zastal Zielona Gora",
+  "away": "FIATC Girona",
+  "homeCode": "ZIE",
+  "awayCode": "GIR"
+ },
+ {
+  "gameId": "135746",
+  "date": "2026-12-09",
+  "home": "Kolossos H Hotels BC",
+  "away": "Sporting CP",
+  "homeCode": "KOL",
+  "awayCode": "SCP"
+ },
+ {
+  "gameId": "135747",
+  "date": "2026-12-09",
+  "home": "SCM Universitatea Craiova",
+  "away": "Esenler Erokspor",
+  "homeCode": "CRA",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135776",
+  "date": "2026-12-09",
+  "home": "King Szczecin",
+  "away": "Keravnos BC",
+  "homeCode": "KING",
+  "awayCode": "KERAV"
+ },
+ {
+  "gameId": "135777",
+  "date": "2026-12-09",
+  "home": "Nitra Blue Wings",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "NBW",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135805",
+  "date": "2026-12-09",
+  "home": "MZT Skopje Aerodrom",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "MZT",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135806",
+  "date": "2026-12-09",
+  "home": "Tartu Ulikool Maks & Moorits",
+  "away": "Petrolina AEK",
+  "homeCode": "TARTU",
+  "awayCode": "AEK"
+ },
+ {
+  "gameId": "135807",
+  "date": "2026-12-09",
+  "home": "Dziki Warszawa",
+  "away": "Iraklis BC",
+  "homeCode": "DZIK",
+  "awayCode": "IRA"
+ },
+ {
+  "gameId": "135835",
+  "date": "2026-12-09",
+  "home": "Manchester Basketball",
+  "away": "Biotekno Korfez Basket",
+  "homeCode": "MCR",
+  "awayCode": "KRFZ"
+ },
+ {
+  "gameId": "135836",
+  "date": "2026-12-09",
+  "home": "BC Bashkimi",
+  "away": "Bigbank/Kalev",
+  "homeCode": "BASHK",
+  "awayCode": "KLV"
+ },
+ {
+  "gameId": "135837",
+  "date": "2026-12-09",
+  "home": "Valmiera Glass VIA",
+  "away": "Elan Chalon",
+  "homeCode": "VAL",
+  "awayCode": "ELAN"
+ },
+ {
+  "gameId": "135866",
+  "date": "2026-12-09",
+  "home": "LANDAU Lions",
+  "away": "Bakken Bears",
+  "homeCode": "LANL",
+  "awayCode": "BEARS"
+ },
+ {
+  "gameId": "135867",
+  "date": "2026-12-09",
+  "home": "Yukatel Denizli Basket",
+  "away": "Lions de Geneve",
+  "homeCode": "DENI",
+  "awayCode": "LION"
+ },
+ {
+  "gameId": "135895",
+  "date": "2026-12-09",
+  "home": "Neftchi SC",
+  "away": "Fribourg Olympic Basket",
+  "homeCode": "NFT",
+  "awayCode": "FRIB"
+ },
+ {
+  "gameId": "135896",
+  "date": "2026-12-09",
+  "home": "VEF Riga",
+  "away": "CSM CSU Raiffeisen Oradea",
+  "homeCode": "RIGA",
+  "awayCode": "ORA"
+ },
+ {
+  "gameId": "135897",
+  "date": "2026-12-09",
+  "home": "Lokomotiv Plovdiv",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "LPBC",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135745",
+  "date": "2026-12-10",
+  "home": "Gence BC",
+  "away": "Rilski Sportist",
+  "homeCode": "GEN",
+  "awayCode": "RIL"
+ },
+ {
+  "gameId": "135718",
+  "date": "2026-12-15",
+  "home": "Patrioti Levice",
+  "away": "Dinamo Bucharest",
+  "homeCode": "LEV",
+  "awayCode": "DBSC"
+ },
+ {
+  "gameId": "135719",
+  "date": "2026-12-15",
+  "home": "Coretec Oostende",
+  "away": "Zastal Zielona Gora",
+  "homeCode": "BCO",
+  "awayCode": "ZIE"
+ },
+ {
+  "gameId": "135780",
+  "date": "2026-12-15",
+  "home": "SLUC Nancy Basket",
+  "away": "King Szczecin",
+  "homeCode": "SLUC",
+  "awayCode": "KING"
+ },
+ {
+  "gameId": "135838",
+  "date": "2026-12-15",
+  "home": "Bigbank/Kalev",
+  "away": "Manchester Basketball",
+  "homeCode": "KLV",
+  "awayCode": "MCR"
+ },
+ {
+  "gameId": "135840",
+  "date": "2026-12-15",
+  "home": "Elan Chalon",
+  "away": "BC Bashkimi",
+  "homeCode": "ELAN",
+  "awayCode": "BASHK"
+ },
+ {
+  "gameId": "135870",
+  "date": "2026-12-15",
+  "home": "Yukatel Denizli Basket",
+  "away": "LANDAU Lions",
+  "homeCode": "DENI",
+  "awayCode": "LANL"
+ },
+ {
+  "gameId": "135900",
+  "date": "2026-12-15",
+  "home": "Mykonos Betsson BC",
+  "away": "VEF Riga",
+  "homeCode": "MYK",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135688",
+  "date": "2026-12-16",
+  "home": "Trepca",
+  "away": "BC Batumi 2010",
+  "homeCode": "TREPC",
+  "awayCode": "BAT"
+ },
+ {
+  "gameId": "135689",
+  "date": "2026-12-16",
+  "home": "Promitheas Patras BC",
+  "away": "BC Split",
+  "homeCode": "PROM",
+  "awayCode": "SPL"
+ },
+ {
+  "gameId": "135690",
+  "date": "2026-12-16",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "BK Opava",
+  "homeCode": "TRIER",
+  "awayCode": "OPAV"
+ },
+ {
+  "gameId": "135720",
+  "date": "2026-12-16",
+  "home": "FIATC Girona",
+  "away": "NHSZ-Szolnoki Olajbanyasz",
+  "homeCode": "GIR",
+  "awayCode": "OLAJ"
+ },
+ {
+  "gameId": "135748",
+  "date": "2026-12-16",
+  "home": "Sporting CP",
+  "away": "Gence BC",
+  "homeCode": "SCP",
+  "awayCode": "GEN"
+ },
+ {
+  "gameId": "135749",
+  "date": "2026-12-16",
+  "home": "Rilski Sportist",
+  "away": "SCM Universitatea Craiova",
+  "homeCode": "RIL",
+  "awayCode": "CRA"
+ },
+ {
+  "gameId": "135750",
+  "date": "2026-12-16",
+  "home": "Esenler Erokspor",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "EROK",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135778",
+  "date": "2026-12-16",
+  "home": "Keravnos BC",
+  "away": "BC Vienna",
+  "homeCode": "KERAV",
+  "awayCode": "BCV"
+ },
+ {
+  "gameId": "135779",
+  "date": "2026-12-16",
+  "home": "BC Parnu",
+  "away": "Nitra Blue Wings",
+  "homeCode": "PARNU",
+  "awayCode": "NBW"
+ },
+ {
+  "gameId": "135808",
+  "date": "2026-12-16",
+  "home": "Petrolina AEK",
+  "away": "MZT Skopje Aerodrom",
+  "homeCode": "AEK",
+  "awayCode": "MZT"
+ },
+ {
+  "gameId": "135809",
+  "date": "2026-12-16",
+  "home": "Dziki Warszawa",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "DZIK",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135810",
+  "date": "2026-12-16",
+  "home": "Iraklis BC",
+  "away": "Tartu Ulikool Maks & Moorits",
+  "homeCode": "IRA",
+  "awayCode": "TARTU"
+ },
+ {
+  "gameId": "135839",
+  "date": "2026-12-16",
+  "home": "Biotekno Korfez Basket",
+  "away": "Valmiera Glass VIA",
+  "homeCode": "KRFZ",
+  "awayCode": "VAL"
+ },
+ {
+  "gameId": "135868",
+  "date": "2026-12-16",
+  "home": "Bakken Bears",
+  "away": "BC Prievidza",
+  "homeCode": "BEARS",
+  "awayCode": "BCPD"
+ },
+ {
+  "gameId": "135869",
+  "date": "2026-12-16",
+  "home": "SL Benfica",
+  "away": "Lions de Geneve",
+  "homeCode": "SLB",
+  "awayCode": "LION"
+ },
+ {
+  "gameId": "135898",
+  "date": "2026-12-16",
+  "home": "CSM CSU Raiffeisen Oradea",
+  "away": "Neftchi SC",
+  "homeCode": "ORA",
+  "awayCode": "NFT"
+ },
+ {
+  "gameId": "135899",
+  "date": "2026-12-16",
+  "home": "Fribourg Olympic Basket",
+  "away": "Lokomotiv Plovdiv",
+  "homeCode": "FRIB",
+  "awayCode": "LPBC"
+ },
+ {
+  "gameId": "135721",
+  "date": "2026-12-22",
+  "home": "Dinamo Bucharest",
+  "away": "Zastal Zielona Gora",
+  "homeCode": "DBSC",
+  "awayCode": "ZIE"
+ },
+ {
+  "gameId": "135722",
+  "date": "2026-12-22",
+  "home": "Patrioti Levice",
+  "away": "FIATC Girona",
+  "homeCode": "LEV",
+  "awayCode": "GIR"
+ },
+ {
+  "gameId": "135723",
+  "date": "2026-12-22",
+  "home": "NHSZ-Szolnoki Olajbanyasz",
+  "away": "Coretec Oostende",
+  "homeCode": "OLAJ",
+  "awayCode": "BCO"
+ },
+ {
+  "gameId": "135751",
+  "date": "2026-12-22",
+  "home": "Gence BC",
+  "away": "SCM Universitatea Craiova",
+  "homeCode": "GEN",
+  "awayCode": "CRA"
+ },
+ {
+  "gameId": "135753",
+  "date": "2026-12-22",
+  "home": "Kolossos H Hotels BC",
+  "away": "Rilski Sportist",
+  "homeCode": "KOL",
+  "awayCode": "RIL"
+ },
+ {
+  "gameId": "135782",
+  "date": "2026-12-22",
+  "home": "Keravnos BC",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "KERAV",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135811",
+  "date": "2026-12-22",
+  "home": "MZT Skopje Aerodrom",
+  "away": "Dziki Warszawa",
+  "homeCode": "MZT",
+  "awayCode": "DZIK"
+ },
+ {
+  "gameId": "135813",
+  "date": "2026-12-22",
+  "home": "Tartu Ulikool Maks & Moorits",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "TARTU",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135691",
+  "date": "2026-12-23",
+  "home": "BC Split",
+  "away": "BC Batumi 2010",
+  "homeCode": "SPL",
+  "awayCode": "BAT"
+ },
+ {
+  "gameId": "135692",
+  "date": "2026-12-23",
+  "home": "Trepca",
+  "away": "VET-CONCEPT Gladiators Trier",
+  "homeCode": "TREPC",
+  "awayCode": "TRIER"
+ },
+ {
+  "gameId": "135693",
+  "date": "2026-12-23",
+  "home": "BK Opava",
+  "away": "Promitheas Patras BC",
+  "homeCode": "OPAV",
+  "awayCode": "PROM"
+ },
+ {
+  "gameId": "135752",
+  "date": "2026-12-23",
+  "home": "Sporting CP",
+  "away": "Esenler Erokspor",
+  "homeCode": "SCP",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135781",
+  "date": "2026-12-23",
+  "home": "BC Vienna",
+  "away": "Nitra Blue Wings",
+  "homeCode": "BCV",
+  "awayCode": "NBW"
+ },
+ {
+  "gameId": "135783",
+  "date": "2026-12-23",
+  "home": "King Szczecin",
+  "away": "BC Parnu",
+  "homeCode": "KING",
+  "awayCode": "PARNU"
+ },
+ {
+  "gameId": "135812",
+  "date": "2026-12-23",
+  "home": "Petrolina AEK",
+  "away": "Iraklis BC",
+  "homeCode": "AEK",
+  "awayCode": "IRA"
+ },
+ {
+  "gameId": "135841",
+  "date": "2026-12-23",
+  "home": "Manchester Basketball",
+  "away": "Valmiera Glass VIA",
+  "homeCode": "MCR",
+  "awayCode": "VAL"
+ },
+ {
+  "gameId": "135842",
+  "date": "2026-12-23",
+  "home": "Bigbank/Kalev",
+  "away": "Elan Chalon",
+  "homeCode": "KLV",
+  "awayCode": "ELAN"
+ },
+ {
+  "gameId": "135843",
+  "date": "2026-12-23",
+  "home": "BC Bashkimi",
+  "away": "Biotekno Korfez Basket",
+  "homeCode": "BASHK",
+  "awayCode": "KRFZ"
+ },
+ {
+  "gameId": "135871",
+  "date": "2026-12-23",
+  "home": "BC Prievidza",
+  "away": "Lions de Geneve",
+  "homeCode": "BCPD",
+  "awayCode": "LION"
+ },
+ {
+  "gameId": "135872",
+  "date": "2026-12-23",
+  "home": "Bakken Bears",
+  "away": "Yukatel Denizli Basket",
+  "homeCode": "BEARS",
+  "awayCode": "DENI"
+ },
+ {
+  "gameId": "135873",
+  "date": "2026-12-23",
+  "home": "LANDAU Lions",
+  "away": "SL Benfica",
+  "homeCode": "LANL",
+  "awayCode": "SLB"
+ },
+ {
+  "gameId": "135901",
+  "date": "2026-12-23",
+  "home": "Neftchi SC",
+  "away": "Lokomotiv Plovdiv",
+  "homeCode": "NFT",
+  "awayCode": "LPBC"
+ },
+ {
+  "gameId": "135902",
+  "date": "2026-12-23",
+  "home": "CSM CSU Raiffeisen Oradea",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "ORA",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135903",
+  "date": "2026-12-23",
+  "home": "VEF Riga",
+  "away": "Fribourg Olympic Basket",
+  "homeCode": "RIGA",
+  "awayCode": "FRIB"
+ }
+]

@@ -102,11 +102,27 @@ parse_boxscore = function(txt, game_id, gdate, home, away, home_code, away_code)
     select(GAME_ID, SEASON, LEAGUE, PLAYER, TEAM, MATCHUP, MIN, PTS,
            `2PM`, `2PA`, `3PM`, `3PA`, FTM, FTA, DREB, OREB, REB, AST, STL, TOV, BLK, PF)
   
+  # Team ("TM") line: rebounds/turnovers/fouls charged to the team, not to any player
+  # (deadball rebounds, shot-clock/8-second violations, bench/coach technicals). FIBA lists
+  # these as a separate team row, so the official team total = player sum + this line. The run
+  # appears once per team, home then away (c[0]=home). If it's ever absent the adjustments are 0
+  # and the team totals fall back to the player sum.
+  tm = str_match_all(txt, '"T_OR":(\\d+),"T_DR":(\\d+),"T_REB":(\\d+),"T_PF":(\\d+),"T_TO":(\\d+)')[[1]]
+  tm_row = function(i) if (nrow(tm) >= i) as.numeric(tm[i, 2:6]) else c(0, 0, 0, 0, 0)  # OR,DR,REB,PF,TO
+  th = tm_row(1); ta = tm_row(2)
+  tm_add = tibble(CODE  = c(home_code, away_code),
+                  aOREB = c(th[1], ta[1]), aDREB = c(th[2], ta[2]), aREB = c(th[3], ta[3]),
+                  aPF   = c(th[4], ta[4]), aTOV  = c(th[5], ta[5]))
+
   teams = rows %>%
     group_by(TEAM, CODE) %>%
     summarise(across(c(PTS, `2PM`, `2PA`, `3PM`, `3PA`, FTM, FTA, DREB, OREB, REB, AST, STL, BLK, TOV, PF),
                      ~sum(.x, na.rm = TRUE)), .groups = "drop") %>%
-    mutate(MATCHUP = matchup, TEAM = clean_name(TEAM)) %>%
+    left_join(tm_add, by = "CODE") %>%                       # add the team-charged line
+    mutate(OREB = OREB + coalesce(aOREB, 0), DREB = DREB + coalesce(aDREB, 0),
+           REB  = REB  + coalesce(aREB, 0),  TOV  = TOV  + coalesce(aTOV, 0),
+           PF   = PF   + coalesce(aPF, 0),
+           MATCHUP = matchup, TEAM = clean_name(TEAM)) %>%
     select(TEAM, CODE, MATCHUP, PTS, `2PM`, `2PA`, `3PM`, `3PA`, FTM, FTA,
            DREB, OREB, REB, AST, STL, TOV, BLK, PF)
   
