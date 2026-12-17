@@ -2,8 +2,8 @@ name: NBA & WNBA Data Update
 
 on:
   schedule:
-    - cron: '30 23 * * *'
-    - cron: '30 0 * * *'
+    - cron: '52 23 * * *'
+    - cron: '23 1 * * *'
   workflow_dispatch:
 
 # Serialize with the European workflow: both rebuild and push app-data.rds, so
