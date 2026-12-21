@@ -576,49 +576,49 @@
   "away": "BEŞİKTAŞ FUZUL"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969451",
   "date": "2026-12-25",
   "home": "BAHÇEŞEHİR KOLEJİ",
   "away": "TRABZONSPOR"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969452",
   "date": "2026-12-26",
   "home": "YUKATEL DENİZLİ BASKET",
   "away": "FENERBAHÇE TARFİN"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969453",
   "date": "2026-12-26",
   "home": "GALATASARAY MCT TECHNIC",
   "away": "TÜRK TELEKOM"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969454",
   "date": "2026-12-26",
   "home": "BEŞİKTAŞ FUZUL",
   "away": "BİOTEKNO KÖRFEZ BASKET"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969455",
   "date": "2026-12-26",
   "home": "GLİNT ÇAYIROVA BELEDİYESİ",
   "away": "ANADOLU EFES"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969456",
   "date": "2026-12-27",
   "home": "KARŞIYAKA",
   "away": "TOFAŞ"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969457",
   "date": "2026-12-27",
   "home": "PİZZABULLS BORDO BANDIRMA",
   "away": "ESENLER EROKSPOR"
  },
  {
-  "geniusId": "",
+  "geniusId": "2969458",
   "date": "2026-12-28",
   "home": "BURSASPOR BASKETBOL",
   "away": "ALİAĞA PETKİM SPOR"
@@ -674,12 +674,6 @@
  {
   "geniusId": "",
   "date": "2027-01-09",
-  "home": "BAHÇEŞEHİR KOLEJİ",
-  "away": "GALATASARAY MCT TECHNIC"
- },
- {
-  "geniusId": "",
-  "date": "2027-01-09",
   "home": "KARŞIYAKA",
   "away": "TRABZONSPOR"
  },
@@ -712,6 +706,12 @@
   "date": "2027-01-10",
   "home": "YUKATEL DENİZLİ BASKET",
   "away": "BİOTEKNO KÖRFEZ BASKET"
+ },
+ {
+  "geniusId": "",
+  "date": "2027-01-10",
+  "home": "BAHÇEŞEHİR KOLEJİ",
+  "away": "GALATASARAY MCT TECHNIC"
  },
  {
   "geniusId": "",
