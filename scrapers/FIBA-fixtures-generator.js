@@ -58,7 +58,7 @@
   const blob = new Blob([JSON.stringify(fixtures, null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "FEC-fixtures.json";
+  a.download = "FIBA-fixtures.json";
   a.click();
   console.log(`DONE - ${fixtures.length} fixtures saved to FEC-fixtures.json ` +
               `(${fixtures[0].date} .. ${fixtures[fixtures.length - 1].date})`);
