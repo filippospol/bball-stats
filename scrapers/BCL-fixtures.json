@@ -766,5 +766,197 @@
   "away": "Asisa Joventut",
   "homeCode": "HERZ",
   "awayCode": "AJB"
+ },
+ {
+  "gameId": "134969",
+  "date": "2027-01-05",
+  "home": "Legia Warszawa",
+  "away": "Sabah BC",
+  "homeCode": "WARS",
+  "awayCode": "SAB"
+ },
+ {
+  "gameId": "134968",
+  "date": "2027-01-05",
+  "home": "Salon Vilpas",
+  "away": "Itelyum Varese",
+  "homeCode": "VIL",
+  "awayCode": "VAR"
+ },
+ {
+  "gameId": "134962",
+  "date": "2027-01-05",
+  "home": "Pallacanestro Reggiana",
+  "away": "RASTA Vechta",
+  "homeCode": "REG",
+  "awayCode": "VEC"
+ },
+ {
+  "gameId": "134955",
+  "date": "2027-01-05",
+  "home": "Telekom Baskets Bonn",
+  "away": "Igokea m:tel",
+  "homeCode": "BONN",
+  "awayCode": "IGO"
+ },
+ {
+  "gameId": "134971",
+  "date": "2027-01-06",
+  "home": "Nanterre 92",
+  "away": "Cibona",
+  "homeCode": "NTR",
+  "awayCode": "CIB"
+ },
+ {
+  "gameId": "134965",
+  "date": "2027-01-06",
+  "home": "UCAM Murcia",
+  "away": "Windrose Giants Antwerp",
+  "homeCode": "UCAM",
+  "awayCode": "WGA"
+ },
+ {
+  "gameId": "134959",
+  "date": "2027-01-06",
+  "home": "Hapoel Maoz Daniel Holon",
+  "away": "BC Juventus Utena",
+  "homeCode": "HOLO",
+  "awayCode": "JUVE"
+ },
+ {
+  "gameId": "134957",
+  "date": "2027-01-06",
+  "home": "ALBA BERLIN",
+  "away": "FC Porto",
+  "homeCode": "ALBA",
+  "awayCode": "FCP"
+ },
+ {
+  "gameId": "134966",
+  "date": "2027-01-12",
+  "home": "Windrose Giants Antwerp",
+  "away": "UCAM Murcia",
+  "homeCode": "WGA",
+  "awayCode": "UCAM"
+ },
+ {
+  "gameId": "134963",
+  "date": "2027-01-12",
+  "home": "RASTA Vechta",
+  "away": "Pallacanestro Reggiana",
+  "homeCode": "VEC",
+  "awayCode": "REG"
+ },
+ {
+  "gameId": "134958",
+  "date": "2027-01-12",
+  "home": "FC Porto",
+  "away": "ALBA BERLIN",
+  "homeCode": "FCP",
+  "awayCode": "ALBA"
+ },
+ {
+  "gameId": "134972",
+  "date": "2027-01-13",
+  "home": "Cibona",
+  "away": "Nanterre 92",
+  "homeCode": "CIB",
+  "awayCode": "NTR"
+ },
+ {
+  "gameId": "134970",
+  "date": "2027-01-13",
+  "home": "Sabah BC",
+  "away": "Legia Warszawa",
+  "homeCode": "SAB",
+  "awayCode": "WARS"
+ },
+ {
+  "gameId": "135037",
+  "date": "2027-01-13",
+  "home": "Itelyum Varese",
+  "away": "Salon Vilpas",
+  "homeCode": "VAR",
+  "awayCode": "VIL"
+ },
+ {
+  "gameId": "134960",
+  "date": "2027-01-13",
+  "home": "BC Juventus Utena",
+  "away": "Hapoel Maoz Daniel Holon",
+  "homeCode": "JUVE",
+  "awayCode": "HOLO"
+ },
+ {
+  "gameId": "134956",
+  "date": "2027-01-13",
+  "home": "Igokea m:tel",
+  "away": "Telekom Baskets Bonn",
+  "homeCode": "IGO",
+  "awayCode": "BONN"
+ },
+ {
+  "gameId": "135036",
+  "date": "2027-01-19",
+  "home": "Legia Warszawa",
+  "away": "Sabah BC",
+  "homeCode": "WARS",
+  "awayCode": "SAB"
+ },
+ {
+  "gameId": "135038",
+  "date": "2027-01-19",
+  "home": "Salon Vilpas",
+  "away": "Itelyum Varese",
+  "homeCode": "VIL",
+  "awayCode": "VAR"
+ },
+ {
+  "gameId": "134961",
+  "date": "2027-01-19",
+  "home": "Hapoel Maoz Daniel Holon",
+  "away": "BC Juventus Utena",
+  "homeCode": "HOLO",
+  "awayCode": "JUVE"
+ },
+ {
+  "gameId": "135039",
+  "date": "2027-01-19",
+  "home": "ALBA BERLIN",
+  "away": "FC Porto",
+  "homeCode": "ALBA",
+  "awayCode": "FCP"
+ },
+ {
+  "gameId": "135035",
+  "date": "2027-01-20",
+  "home": "Nanterre 92",
+  "away": "Cibona",
+  "homeCode": "NTR",
+  "awayCode": "CIB"
+ },
+ {
+  "gameId": "134967",
+  "date": "2027-01-20",
+  "home": "UCAM Murcia",
+  "away": "Windrose Giants Antwerp",
+  "homeCode": "UCAM",
+  "awayCode": "WGA"
+ },
+ {
+  "gameId": "134964",
+  "date": "2027-01-20",
+  "home": "Pallacanestro Reggiana",
+  "away": "RASTA Vechta",
+  "homeCode": "REG",
+  "awayCode": "VEC"
+ },
+ {
+  "gameId": "135040",
+  "date": "2027-01-20",
+  "home": "Telekom Baskets Bonn",
+  "away": "Igokea m:tel",
+  "homeCode": "BONN",
+  "awayCode": "IGO"
  }
 ]
