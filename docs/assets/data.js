@@ -82,41 +82,58 @@
   BBALL.TEAM_STAT_COLS = BBALL.STAT_COLS.filter((c) => c !== "MIN");
 
   /* --------------------------------------------------------------------------
-     Data loading. One JSON bundle (docs/data/bball-stats-app-data.json),
-     mirroring the app's app_data list. Fetched once, memoised per page; the
-     browser's HTTP cache covers navigation between pages.
-     -------------------------------------------------------------------------- */
-  BBALL.dataUrl = BBALL.base + "data/bball-stats-app-data.json";
+     Data loading. SPLIT per-league files under docs/data/ (built by the R
+     scripts), plus a small index.json manifest. Each file is fetched once and
+     memoised; the browser's HTTP cache covers navigation between pages.
 
-  BBALL.loadData = function loadData() {
-    if (BBALL._data) return Promise.resolve(BBALL._data);
-    if (BBALL._dataPromise) return BBALL._dataPromise;
-    BBALL._dataPromise = fetch(BBALL.dataUrl, { cache: "default" })
-      .then((r) => {
-        if (!r.ok) throw new Error("Could not load data (HTTP " + r.status + ")");
-        return r.json();
-      })
-      .then((d) => {
-        BBALL._data = d;
-        if (d && d.meta && d.meta.built_at) BBALL.setDataUpdated(d.meta.built_at);
-        return d;
-      });
-    return BBALL._dataPromise;
+       index.json                 - manifest (which leagues have data + built_at)
+       players/<CODE>.json        - per-league player game logs (Players + Tools)
+       teams/<CODE>.json          - per-league team logs; NBA/WNBA season averages
+       teamGames/<CODE>.json      - per-league team logs with OPP_ cols (Team Trend)
+       leaders/topMost.json, leaders/elLeaders.json
+       meta.json
+     -------------------------------------------------------------------------- */
+  BBALL._cache = {};
+  BBALL.getJSON = function (relPath) {
+    if (BBALL._cache[relPath]) return BBALL._cache[relPath];
+    const url = BBALL.base + "data/" + relPath;
+    BBALL._cache[relPath] = fetch(url, { cache: "default" }).then(function (r) {
+      if (!r.ok) throw new Error("Could not load " + relPath + " (HTTP " + r.status + ")");
+      return r.json();
+    });
+    return BBALL._cache[relPath];
   };
 
-  // Render a "loading" spinner, run loader, hand data to cb; show an error on failure.
-  BBALL.withData = function withData(mountEl, cb) {
-    if (mountEl) mountEl.innerHTML = '<div class="state-msg"><span class="spin"></span></div>';
-    return BBALL.loadData()
-      .then((d) => cb(d))
-      .catch((err) => {
-        if (mountEl) {
-          mountEl.innerHTML =
-            '<div class="state-msg error">' + BBALL.escapeHtml(err.message) +
-            ". The data file may not have been built yet.</div>";
-        }
-        console.error(err);
-      });
+  BBALL.loadIndex = function () {
+    return BBALL.getJSON("index.json").then(function (ix) {
+      BBALL.index = ix;
+      if (ix && ix.built_at) BBALL.setDataUpdated(ix.built_at);
+      return ix;
+    });
+  };
+  BBALL.loadPlayers   = function (code) { return BBALL.getJSON("players/" + code + ".json"); };
+  BBALL.loadTeams     = function (code) { return BBALL.getJSON("teams/" + code + ".json"); };
+  BBALL.loadTeamGames = function (code) { return BBALL.getJSON("teamGames/" + code + ".json"); };
+  BBALL.loadLeaders   = function () {
+    return Promise.all([BBALL.getJSON("leaders/topMost.json"),
+                        BBALL.getJSON("leaders/elLeaders.json")])
+      .then(function (a) { return { topMost: a[0], elLeaders: a[1] }; });
+  };
+
+  // UI helpers for loading / error states.
+  BBALL.spinner = function (el) {
+    if (el) el.innerHTML = '<div class="state-msg"><span class="spin"></span></div>';
+  };
+  BBALL.showError = function (el, err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    if (el) el.innerHTML = '<div class="state-msg error">' + BBALL.escapeHtml(msg) +
+      ". The data files may not have been built yet.</div>";
+    console.error(err);
+  };
+  // Run a promise with spinner + error handling inside mountEl.
+  BBALL.guard = function (mountEl, promise, cb) {
+    if (mountEl) BBALL.spinner(mountEl);
+    return promise.then(cb).catch(function (e) { BBALL.showError(mountEl, e); });
   };
 
   /* --------------------------------------------------------------------------

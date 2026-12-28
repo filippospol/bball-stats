@@ -59,9 +59,9 @@
   function mount() {
     document.body.prepend(buildHeader());
     document.body.appendChild(buildFooter());
-    // If the page already has the data cached (e.g. loaded by its own script),
-    // fill the footer stamp straight away.
-    if (BBALL._data && BBALL._data.meta) BBALL.setDataUpdated(BBALL._data.meta.built_at);
+    // Fill the footer "Data updated" stamp from the tiny index.json manifest
+    // (cheap on every page, including About). Ignore errors silently.
+    if (BBALL.loadIndex) BBALL.loadIndex().catch(function () {});
   }
 
   if (document.readyState === "loading") {
