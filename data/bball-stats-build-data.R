@@ -34,9 +34,9 @@ data_path = "data/"
 # out_path  = paste0(data_path, "bball-stats-app-data.rds")
 
 # JSON output for the static web app. GitHub Pages serves docs/, so the pages
-# fetch this with a relative path (./data/bball-stats-app-data.json).
-out_dir  = "docs/data/"
-out_json = paste0(out_dir, "bball-stats-app-data.json")
+# fetch these with relative paths (./data/...). Written as SPLIT per-league files
+# (see emit_split below) so each page loads only what it needs.
+out_dir  = "docs/data"
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -312,17 +312,87 @@ app_data = list(
 # --- RDS bundle (disabled; kept for reference / to revive the Shiny app) -------
 # saveRDS(app_data, out_path)   # default gzip; use compress="xz" for a smaller blob
 
-# --- JSON bundle for the static web app ---------------------------------------
-# Mirrors the app_data list above. Each tibble serializes as an array of row
-# objects (dataframe = "rows"); the named per-league lists (playersTab, teams)
-# become JSON objects keyed by league code; NA -> null; auto_unbox keeps scalars
-# (meta$built_at, total_player_rows) as plain values instead of 1-element arrays;
-# digits = NA keeps full numeric precision (season averages, computed combos).
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-write_json(app_data, out_json, dataframe = "rows", auto_unbox = TRUE,
-           na = "null", digits = NA, pretty = FALSE)
+# --- SPLIT JSON for the static web app ----------------------------------------
+# One file per league (plus a small index.json manifest) so each page loads only
+# what it needs instead of one ~25 MB bundle. Each tibble serializes as an array
+# of row objects; NA -> null; scalars unboxed; full numeric precision.
+# emit_split is identical to the one in data/rds-to-json.R.
+emit_split <- function(app_data, out_dir = "docs/data") {
+  out_dir <- sub("/+$", "", out_dir)
+  wj <- function(x, path) {
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+    write_json(x, path, dataframe = "rows", auto_unbox = TRUE,
+               na = "null", digits = NA, pretty = FALSE)
+  }
+  leagues <- c(EL="Euroleague", EC="Eurocup", BCL="Basketball Champions League",
+               FIBA="FIBA Europe Cup", ES="ACB", GR="GBL", IT="Serie A",
+               FR="Pro A", DE="BBL", TR="TBSL", BR="NBB", NBA="NBA", WNBA="WNBA")
 
-message("Wrote ", out_json)
+  # Players per league (from playersAll: carries SEASON/LEAGUE + PR/PA/PRA/RA, so
+  # one file feeds both the Players page and the player Tools).
+  player_codes <- character(0)
+  for (code in names(leagues)) {
+    rows <- app_data$playersAll[app_data$playersAll$LEAGUE == leagues[[code]], , drop = FALSE]
+    if (nrow(rows) > 0) {
+      wj(rows, file.path(out_dir, "players", paste0(code, ".json")))
+      player_codes <- c(player_codes, code)
+    }
+  }
+
+  # Team tables. Domestic: game logs (app_data$teams, keyed by code).
+  team_dom <- character(0)
+  for (code in names(app_data$teams)) {
+    rows <- app_data$teams[[code]]
+    if (!is.null(rows) && nrow(rows) > 0) {
+      wj(rows, file.path(out_dir, "teams", paste0(code, ".json")))
+      team_dom <- c(team_dom, code)
+    }
+  }
+  # US: season-average tables.
+  team_us <- character(0)
+  if (!is.null(app_data$teamsNBA)  && nrow(app_data$teamsNBA)  > 0) {
+    wj(app_data$teamsNBA,  file.path(out_dir, "teams", "NBA.json"));  team_us <- c(team_us, "NBA")
+  }
+  if (!is.null(app_data$teamsWNBA) && nrow(app_data$teamsWNBA) > 0) {
+    wj(app_data$teamsWNBA, file.path(out_dir, "teams", "WNBA.json")); team_us <- c(team_us, "WNBA")
+  }
+
+  # Team game logs with OPP_ columns per league (Team Trend; no NBA/WNBA).
+  tg_codes <- character(0)
+  for (code in names(leagues)) {
+    if (code %in% c("NBA", "WNBA")) next
+    rows <- app_data$teamGamesFA[app_data$teamGamesFA$LEAGUE == leagues[[code]], , drop = FALSE]
+    if (nrow(rows) > 0) {
+      wj(rows, file.path(out_dir, "teamGames", paste0(code, ".json")))
+      tg_codes <- c(tg_codes, code)
+    }
+  }
+
+  # Leaderboards + meta.
+  wj(app_data$topMost,   file.path(out_dir, "leaders", "topMost.json"))
+  wj(app_data$elLeaders, file.path(out_dir, "leaders", "elLeaders.json"))
+  wj(app_data$meta,      file.path(out_dir, "meta.json"))
+
+  # Manifest. I() keeps each list an array even when it has a single element.
+  manifest <- list(
+    built_at      = app_data$meta$built_at,
+    players       = I(player_codes),
+    teamsDomestic = I(team_dom),
+    teamsUS       = I(team_us),
+    teamGames     = I(tg_codes),
+    leaders       = I(c("topMost", "elLeaders"))
+  )
+  wj(manifest, file.path(out_dir, "index.json"))
+
+  message("Wrote split JSON to ", out_dir, "/: ",
+          length(player_codes), " player leagues, ",
+          length(team_dom) + length(team_us), " team tables, ",
+          length(tg_codes), " team-game logs")
+  invisible(out_dir)
+}
+
+emit_split(app_data, out_dir)
+
 message("  players (per league): ", paste(names(app_data$meta$player_rows),
                                           app_data$meta$player_rows, sep="=", collapse="  "))
 message("  playersAll rows: ", app_data$meta$total_player_rows)
