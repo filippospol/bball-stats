@@ -360,15 +360,13 @@
 
       // ladder
       const lad=buildLadder(method, lastn_vec, season_vec, w, tilt, margin);
-      // chart (<=15 games)
-      const chartAvailable = vals<=15;
       const extra = stat==="3PM"?"3PA":(stat==="2PM"?"2PA":null);
-      setViews(chartAvailable, {
-        Chart: ()=> chartAvailable? trendChart(rows.slice(0,vals), stat, target) : "",
+      setViews(true, {
+        Chart: ()=> trendChart(rows.slice(0,vals), stat, target),
         "Price ladder": ()=> ladderTable(lad),
         "Game log": ()=> gameLog(rows.slice(0,vals), stat, extra, target),
         "Season vs recent": ()=> document.getElementById("tr_avtable_html").outerHTML
-      }, chartAvailable?"Chart":curView);
+      }, curView);
     }
 
     function runDDTD(rows, stat, vals, is_all, w, margin, over_pct, method_sel, smallwarn){
@@ -393,7 +391,7 @@
       const hitRows = (stat==="DD"?fl.dd:fl.td).slice(0,vals);
       const show=rows.slice(0,vals);
       let log='<table class="bb-mini"><thead><tr><th class="l">DATE</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th></tr></thead><tbody>';
-      show.forEach((g,i)=>{ log+='<tr'+(hitRows[i]===1?' class="hit"':'')+'><td class="l">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</td><td>'+iv(g.PTS)+'</td><td>'+iv(g.REB)+'</td><td>'+iv(g.AST)+'</td><td>'+iv(g.STL)+'</td><td>'+iv(g.BLK)+'</td></tr>'; });
+      show.forEach((g,i)=>{ log+='<tr'+(hitRows[i]===1?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td><td>'+iv(g.PTS)+'</td><td>'+iv(g.REB)+'</td><td>'+iv(g.AST)+'</td><td>'+iv(g.STL)+'</td><td>'+iv(g.BLK)+'</td></tr>'; });
       log+='</tbody></table>';
       setViews(false, { "Price ladder":()=>ladHtml, "Game log":()=>log, "Season vs recent":()=>document.getElementById("tr_avtable_html").outerHTML }, "Price ladder");
     }
@@ -444,7 +442,7 @@
       const cols=["MIN",stat].concat(extra?[extra]:[]);
       let h='<table class="bb-mini"><thead><tr><th class="l">DATE</th>'+cols.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>';
       games.forEach(g=>{ const v=Number(statVal(g,stat)); const hit=fin(v)&&v>target;
-        h+='<tr'+(hit?' class="hit"':'')+'><td class="l">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</td>'+
+        h+='<tr'+(hit?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td>'+
            cols.map(c=>'<td>'+iv(statVal(g,c))+'</td>').join("")+'</tr>'; });
       return h+'</tbody></table>';
     }
@@ -455,12 +453,13 @@
       const maxV=Math.max(target, ...data.map(d=>d.val))*1.14 || 1;
       const bw=(W-padL-10)/data.length*0.62, step=(W-padL-10)/data.length;
       const y=v=> padT+(H-padT-padB)*(1-v/maxV);
+      const labelEvery=Math.ceil(data.length/16);  // thin x-labels when there are many games
       let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
       // bars
       data.forEach((d,i)=>{ const x=padL+i*step+(step-bw)/2; const over=d.val>target;
         s+='<rect x="'+x.toFixed(1)+'" y="'+y(d.val).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-padB-y(d.val)).toFixed(1)+'" fill="'+(over?"#4b57c9":"#c9cede")+'" rx="2"/>';
         s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y(d.val)-5).toFixed(1)+'" font-size="11" fill="#1d2340" text-anchor="middle">'+r1(d.val)+'</text>';
-        s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-padB+16)+'" font-size="10" fill="#5b6478" text-anchor="middle">'+B.escapeHtml(d.lab)+'</text>'; });
+        if(i%labelEvery===0) s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-padB+16)+'" font-size="10" fill="#5b6478" text-anchor="middle">'+B.escapeHtml(d.lab)+'</text>'; });
       // line
       const ly=y(target);
       s+='<line x1="'+padL+'" x2="'+(W-6)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#d85a30" stroke-width="2" stroke-dasharray="6 4"/>';
@@ -539,7 +538,7 @@
       const under= pOver===1?NaN:Math.min(ODDS_CAP,Math.max(ODDS_FLOOR,r2(1/((1+margin)*(1-pOver)))));
       document.getElementById("tt_odds").innerHTML=odds;
       document.getElementById("tt_prices").innerHTML="Suggested odds ("+(100+over_pct)+"% overround): <strong>Over "+target+": "+ODDS_PRICE(over)+" &nbsp;|&nbsp; Under "+target+": "+ODDS_PRICE(under)+"</strong>";
-      document.getElementById("tt_warn").innerHTML = (isNaN(over)||isNaN(under)||over>2.5||under>2.5)
+      document.getElementById("tt_warn").innerHTML = (isNaN(over)||isNaN(under)||over>=3.0||under>=3.0)
         ? '<div class="warn-banner">Warning: this price is far from even money. Under normal circumstances this would be an alternate line rather than the main one - check the team\'s injury report and lineup news before using these odds.</div>' : "";
 
       // season vs last-N averages across all team stats, for the chosen side
@@ -553,7 +552,7 @@
       // game log (both sides of chosen stat, highlight priced side vs line)
       let log='<table class="bb-mini"><thead><tr><th class="l">DATE</th><th>'+stat+' (For)</th><th>'+stat+' (Against)</th></tr></thead><tbody>';
       df.slice(0,vals).forEach(g=>{ const f=Number(g[stat]), a=Number(g["OPP_"+stat]); const hv=side==="For"?f:a;
-        log+='<tr'+(fin(hv)&&hv>target?' class="hit"':'')+'><td class="l">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</td><td>'+iv(f)+'</td><td>'+iv(a)+'</td></tr>'; });
+        log+='<tr'+(fin(hv)&&hv>target?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td><td>'+iv(f)+'</td><td>'+iv(a)+'</td></tr>'; });
       log+='</tbody></table>';
       document.getElementById("tt_log").innerHTML=log;
     }
@@ -662,7 +661,8 @@
   function cardsRow(cards){ return '<div class="cards-row">'+cards.join("")+'</div>'; }
   function card(label,value,sub,accent){ return '<div class="stat-card'+(accent?" accent":"")+'"><div class="label">'+label+'</div><div class="value">'+value+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'; }
   function warnBanner(msg){ return msg? '<div class="warn-banner">\u26a0\ufe0f&nbsp; '+msg+'</div>':''; }
-  function lineWarn(pr){ const bad=(x)=>isNaN(x)||x>=2.5; return (bad(pr.over)||bad(pr.under))
+  const WARN_PRICE = 3.0;   // flag only genuinely lopsided lines (a ~1.45 side no longer warns)
+  function lineWarn(pr){ const bad=(x)=>isNaN(x)||x>=WARN_PRICE; return (bad(pr.over)||bad(pr.under))
     ? "Warning: this price is far from even money. Under normal circumstances this would be an alternate line rather than the main one - check the team's injury report and lineup news before using these odds." : ""; }
   function iv(v){ return fin(v)? String(Math.round(Number(v))):""; }
   function f1(v){ return isNaN(v)? "": Number(v).toFixed(1); }
