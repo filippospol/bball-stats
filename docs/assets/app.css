@@ -259,6 +259,8 @@ label,.control-label{ color:var(--muted); font-weight:500; display:block; margin
 }
 .ts-wrapper.focus .ts-control{ border-color:var(--accent) !important; box-shadow:0 0 0 3px rgba(75,87,201,.15) !important; }
 .ts-dropdown{ border-radius:10px; border:1px solid var(--line); box-shadow:0 8px 26px rgba(58,68,160,.14); }
+.ts-dropdown .option{ display:block; }                 /* one option per row (not a grid) */
+.ts-dropdown .option .lg-opt{ display:flex; }          /* flag + name inline within the row */
 .ts-dropdown .option.active{ background:#dfe3f7; color:var(--ink); }
 .ts-control .item{ background:#eef1f7; border-radius:6px; }
 .ts-dropdown .lg-opt img,.ts-control .lg-opt img{ width:18px; height:18px; }
