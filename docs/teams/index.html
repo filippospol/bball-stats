@@ -113,7 +113,7 @@
     function statCol(name) {
       const wide = (name === "DREB" || name === "OREB");
       return {
-        title: name, field: name, hozAlign: "center", headerHozAlign: "center",
+        title: name, field: name, hozAlign: "right", headerHozAlign: "right",
         width: wide ? 70 : 60, headerSort: true, sorter: "number",
         formatter: function (cell) {
           const d = cell.getRow().getData(); const v = cell.getValue();
@@ -145,7 +145,7 @@
       return [
         { title: "TEAM", field: "TEAM", frozen: true, width: 210, headerSort: true,
           formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
-        { title: "GP", field: "GP", width: 55, hozAlign: "center", headerHozAlign: "center", sorter: "number" }
+        { title: "GP", field: "GP", width: 55, hozAlign: "right", headerHozAlign: "right", sorter: "number" }
       ].concat(B.TEAM_STAT_COLS.map(statCol));
     }
 
