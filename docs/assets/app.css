@@ -288,3 +288,38 @@ label,.control-label{ color:var(--muted); font-weight:500; display:block; margin
 .tabulator .tabulator-tableholder::-webkit-scrollbar-thumb{ background:#b9c0e8; border-radius:6px; }
 .tabulator .tabulator-tableholder::-webkit-scrollbar-thumb:hover{ background:#9aa6ef; }
 .tabulator .tabulator-tableholder{ scrollbar-color:#b9c0e8 #eef1f7; } /* Firefox */
+
+/* ======================================================================
+   Refined UI pass (smooth, minimal, calmer) — overrides the rules above.
+   Remove this block to revert.
+   ====================================================================== */
+:root{ --shadow-sm:0 1px 3px rgba(58,68,160,.08); --shadow-md:0 2px 10px rgba(58,68,160,.09); --radius:12px; }
+
+/* 1 — lighter chrome: softer shadows, slightly tighter corners */
+.card,.tabulator,.table-card,.tool-panel,.trend-chart-wrap{ border-radius:var(--radius); box-shadow:var(--shadow-md); }
+.stat-card{ border-radius:10px; }
+.site-header{ box-shadow:var(--shadow-sm); }
+.subtabs,.view-switch,.seg,.bb-mini{ box-shadow:var(--shadow-sm); }
+
+/* 2 — calmer tables: group rows become light "headers" with an accent edge,
+       expanded games are plain white; strong indigo is kept for meaning only */
+.tabulator .tabulator-row.agg-row{ background:#eef1f7; font-weight:700; box-shadow:inset 3px 0 0 var(--accent); }
+.tabulator .tabulator-row.agg-row:hover{ background:#e6eafc; }
+.tabulator .tabulator-row.game-row{ background:#fff; }
+.tabulator .tabulator-row.game-row:hover{ background:#f6f8fd; }
+.tabulator .tabulator-row:not(.agg-row):not(.game-row):nth-child(even){ background:#f8f9fd; }   /* subtle zebra for flat tables */
+
+/* 3 — data-grid numerals (decimals line up) */
+.tabulator .tabulator-cell,.bb-mini td,.bb-mini th{ font-variant-numeric:tabular-nums; }
+
+/* (sticky table header omitted: it conflicts with the horizontal-scroll +
+   page-scroll layout, so it would pin mid-table instead of under the navbar) */
+
+/* 5 — smoother, vertically-centered dropdowns + aligned league icons */
+.ts-control{ display:flex; align-items:center; min-height:40px; padding:2px 10px !important;
+  transition:border-color .15s ease, box-shadow .15s ease; }
+.ts-control .item{ display:flex; align-items:center; line-height:1.2; }
+.ts-dropdown .option{ display:flex; align-items:center; min-height:34px; padding:7px 12px; }
+.lg-opt{ display:flex; align-items:center; gap:8px; line-height:1; }
+.lg-opt img{ width:18px; height:18px; flex:0 0 18px; object-fit:contain; border-radius:3px; display:block; }
+.lg-opt span{ line-height:1; }
