@@ -107,7 +107,9 @@
     let fullTree = [];
     const table = new Tabulator("#players-table", {
       data: [], columns: columns, layout: "fitData",
-      height: "70vh",                            // bounded scroll region: horizontal bar stays pinned & visible
+      // No fixed height: the table grows to its full height and the page's own
+      // (right-edge) scrollbar handles vertical scrolling, like a normal web page.
+      // The wide stat columns still scroll horizontally at the bottom of the table.
       dataTree: true, dataTreeElementColumn: "PLAYER",
       dataTreeStartExpanded: false, dataTreeChildIndent: 12,
       dataTreeExpandElement: '<span class="tree-ctrl">&#9656;</span>',   // triangle right
