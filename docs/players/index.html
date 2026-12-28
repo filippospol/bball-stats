@@ -22,7 +22,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     const B = window.BBALL;
     const mount = document.getElementById("players-app");
-    // Load the small manifest first (which leagues have data), then build the UI.
     B.guard(mount, B.loadIndex(), function (ix) { buildPlayers(B, ix, mount); });
   });
 
@@ -61,7 +60,7 @@
       byPlayer.forEach(function (games, player) {
         const teamsArr = Array.from(new Set(games.map(function (g) { return g.TEAM; })));
         const agg = { _type: "agg", PLAYER: player, TEAM: teamsArr.join(" / "),
-                      MATCHUP: "", _teams: teamsArr };
+                      MATCHUP: "", _teams: teamsArr, _gp: games.length };
         B.STAT_COLS.forEach(function (c) { agg[c] = B.mean(games.map(function (g) { return g[c]; })); });
         agg._children = games.map(function (g) {
           const row = Object.assign({}, g);
@@ -73,7 +72,7 @@
       return parents;
     }
 
-    // ---- columns ----
+    // ---- columns (widths mirror the Shiny app) ----
     function statCol(name) {
       const wide = (name === "DREB" || name === "OREB");
       return {
@@ -87,9 +86,14 @@
       };
     }
     const columns = [
-      { title: "PLAYER", field: "PLAYER", frozen: true, width: 200, headerSort: true,
-        formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
-      { title: "TEAM", field: "TEAM", frozen: true, width: 170, headerSort: false,
+      { title: "PLAYER", field: "PLAYER", frozen: true, width: 215, headerSort: true,
+        formatter: function (cell) {
+          const d = cell.getRow().getData();
+          if (d._type !== "agg") return "";
+          return B.escapeHtml(d.PLAYER || "") +
+                 ' <span class="gp-badge">(' + d._gp + ')</span>';
+        } },
+      { title: "TEAM", field: "TEAM", frozen: true, width: 195, headerSort: false,
         formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
       { title: "DATE", field: "MATCHUP", width: 95, headerSort: false,
         formatter: function (cell) {
@@ -103,10 +107,13 @@
     let fullTree = [];
     const table = new Tabulator("#players-table", {
       data: [], columns: columns, layout: "fitData",
+      height: "70vh",                            // bounded scroll region: horizontal bar stays pinned & visible
       dataTree: true, dataTreeElementColumn: "PLAYER",
       dataTreeStartExpanded: false, dataTreeChildIndent: 12,
-      pagination: true, paginationSize: 10,
-      paginationSizeSelector: [5, 10, 15, 20, 25, 30, 35],
+      dataTreeExpandElement: '<span class="tree-ctrl">&#9656;</span>',   // triangle right
+      dataTreeCollapseElement: '<span class="tree-ctrl">&#9662;</span>', // triangle down
+      pagination: true, paginationSize: 20,
+      paginationSizeSelector: [10, 20, 25, 30, 50, 100],
       paginationCounter: "rows",
       initialSort: [{ column: "PLAYER", dir: "asc" }],
       placeholder: "No available data (players/teams) found",
@@ -132,6 +139,8 @@
       },
       onChange: function (v) { if (v) setLeague(v); }
     });
+    leagueTS.setValue(defCode, true); // ensure the control shows the default (silent)
+
     const playerTS = new TomSelect("#pl_player", {
       plugins: ["remove_button"], placeholder: "Player(s)", maxOptions: 2000, onChange: applyFilter
     });
