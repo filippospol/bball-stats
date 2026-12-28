@@ -3,80 +3,670 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Basketball Stats</title>
+  <title>Tools - Basketball Stats</title>
   <link rel="shortcut icon" href="https://i.ibb.co/5XhxQYSq/Chat-GPT-Image-Oct-19-2025-12-38-25-PM.png">
-  <link rel="stylesheet" href="assets/app.css">
-  <script src="assets/data.js" defer></script>
-  <script src="assets/nav.js" defer></script>
+  <link rel="stylesheet" href="../assets/vendor/tabulator.min.css">
+  <link rel="stylesheet" href="../assets/vendor/tom-select.min.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <style>
+    /* compact tables used inside the Tools panels */
+    .bb-mini{ border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden;
+      box-shadow:0 8px 26px rgba(58,68,160,.10); font-size:12.5px; }
+    .bb-mini th,.bb-mini td{ padding:6px 12px; text-align:center; border-bottom:1px solid #eef1f7; }
+    .bb-mini th{ background:#fff; color:#000; font-weight:600; font-size:11px; }
+    .bb-mini td.l,.bb-mini th.l{ text-align:left; }
+    .bb-mini tr.suggest{ background:#a6b1f3; font-weight:700; }
+    .bb-mini tr.row-alt{ background:#eef1f7; }
+    .bb-mini tr.hit td{ background:#98a4f1; color:#fff; }
+    .tools-wrap{ display:block; }
+    .panel-hide{ display:none; }
+    .trend-chart-wrap{ max-width:860px; background:#fff; border-radius:16px; padding:12px 16px 4px;
+      box-shadow:0 8px 26px rgba(58,68,160,.10); }
+    .field-inline{ display:flex; flex-direction:column; }
+    .seg{ display:inline-flex; gap:2px; padding:4px; background:#fff; border-radius:999px;
+      box-shadow:0 2px 10px rgba(58,68,160,.12); }
+    .seg button{ border:none; border-radius:999px; background:transparent; color:var(--muted);
+      cursor:pointer; font-size:13px; padding:5px 14px; }
+    .seg button.active{ background:var(--accent); color:#fff; font-weight:600; }
+  </style>
+  <script src="../assets/vendor/tabulator.min.js" defer></script>
+  <script src="../assets/vendor/tom-select.complete.min.js" defer></script>
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
 </head>
 <body>
   <main class="wrap page">
-    <div class="card" style="max-width:950px; line-height:1.65;">
-      <h4 style="margin-top:0;">About Basketball Stats</h4>
-      <p>Basketball Stats takes the box scores from games around the world and turns
-         them into clean, searchable tables and quick pricing tools - so you can put
-         player and team props together in seconds. It currently covers the Euroleague,
-         Eurocup, BCL, Europe Cup, GBL, ACB, Serie A, Pro A, BBL, TBSL, NBB, NBA and WNBA.</p>
-
-      <h5>Players</h5>
-      <p>Every game a player has had this season, in one table. Each player's row shows
-         their per-game averages; click it to open up the individual games behind those
-         averages. You can filter by one or more players or teams.</p>
-
-      <h5>Teams</h5>
-      <p>The same idea, for teams. The <strong>Team</strong> view shows what a team did;
-         the <strong>Opponent</strong> view shows what it let the other side do. (NBA and
-         WNBA show season averages rather than game-by-game.)</p>
-
-      <h5>Stats Leaders</h5>
-      <p>Season leaderboards - one for the NBA, one for the European and domestic
-         leagues. Sort by any column or filter by team to see who leads in each stat.</p>
-
-      <h5>Tools</h5>
-      <p><strong>Trend</strong> suggests Over/Under odds for a player stat - points, threes,
-         rebounds and so on - from how often that player has cleared the line.
-         <strong>Team Trend</strong> does the same for a team, either what it scores or what
-         it gives up. <strong>On/Off</strong> shows how a player's numbers change when a
-         chosen teammate is on the floor versus sitting out.</p>
-      <p><strong>The price ladder.</strong> In the Trend tool you don't just price one line -
-         you get a whole ladder of lines around the player's recent average, with the
-         most likely main line highlighted, so you can read the full market at a glance.
-         As well as the usual stats you can price combos (points + rebounds + assists and
-         the like), steals + blocks, and double- or triple-doubles.</p>
-
-      <h5>How the odds are worked out</h5>
-      <p><strong>1. How likely is it?</strong> The app looks at how often the player has
-         beaten the line, both over their recent games and over the whole season, and
-         blends the two. The more recent games you ask for, the more weight recent form
-         gets; choose 'All' and it simply uses the season.</p>
-      <p><strong>2. A couple of nudges (players only).</strong> It then adjusts the number
-         slightly for minutes - whether the player is on court more or less than usual
-         lately - and, if you pick an opponent, for how easy or tough that opponent is
-         for the stat you're pricing.</p>
-      <p><strong>3. Turning it into odds.</strong> Finally it adds the margin you choose (the
-         overround), so the Over and Under prices together come to a little over 100%,
-         just like a real book.</p>
-      <p><strong>Empirical or Model?</strong> <strong>Empirical</strong> simply counts how
-         often it actually happened. <strong>Model</strong> smooths that out by fitting a
-         typical scoring pattern to the player, which gives steadier prices when there
-         are only a handful of games to go on. Use whichever you trust more for the
-         situation - the one in use is shown next to the result.</p>
-
-      <h5>Good to know</h5>
-      <p>A bet that has never happened in the games on record shows a dash instead of a
-         huge price, and all prices stay within a sensible 1.01 to 15.00 range. Nothing
-         updates until you press <strong>Run</strong>, so the probability and the prices
-         always describe the same set of games. Early in the season, when there is little
-         to go on, the tool flags it and suggests leaning on the full season rather than
-         a short recent run.</p>
-
-      <div style="background:#dfe3f7; border-left:4px solid #4b57c9; border-radius:8px;
-                  padding:12px 16px; margin-top:16px; color:#3a44a0; font-weight:600;">
-        These are reference prices built from past box scores only. They know nothing
-        about injuries, rest, line-ups, pace or how the market is moving - always
-        apply trading judgement on top.
-      </div>
+    <div class="subtabs" id="tool_tabs">
+      <button type="button" data-key="trend" class="subtab active">Trend</button>
+      <button type="button" data-key="teamtrend" class="subtab">Team Trend</button>
+      <button type="button" data-key="onoff" class="subtab">On/Off</button>
     </div>
+    <div id="panel-trend" class="tools-wrap"></div>
+    <div id="panel-teamtrend" class="tools-wrap panel-hide"></div>
+    <div id="panel-onoff" class="tools-wrap panel-hide"></div>
   </main>
+
+  <script>
+  // ===========================================================================
+  // Pricing / probability engine — ported from the Shiny app (bball-stats-app.R)
+  // ===========================================================================
+  const ODDS_FLOOR = 1.01, ODDS_CAP = 15.00;
+  const SINGLES = ["MIN","PTS","2PM","2PA","3PM","3PA","FTM","FTA","DREB","OREB","REB","AST","STL","BLK","TOV","PF"];
+  const MARKETS = ["DD","TD"];
+  const NORMAL_STATS = ["PTS","MIN","PRA","PR","PA","RA"];
+  const NB_STATS     = ["REB","OREB","DREB","AST","2PA","3PA","FTA"];
+  const DIST_LABEL   = { Empirical:"Empirical", Normal:"Normal", Poisson:"Poisson", NegBin:"Neg. Binomial" };
+
+  const fin = (v) => v !== null && v !== undefined && v !== "" && !isNaN(+v);
+  const asNums = (a) => a.filter(fin).map(Number);
+  function mean(a){ const v=asNums(a); if(!v.length) return NaN; return v.reduce((s,x)=>s+x,0)/v.length; }
+  function variance(a){ const v=asNums(a); if(v.length<2) return NaN; const m=v.reduce((s,x)=>s+x,0)/v.length;
+    return v.reduce((s,x)=>s+(x-m)*(x-m),0)/(v.length-1); }   // sample var (n-1), like R
+  function sd(a){ const v=variance(a); return isNaN(v)?NaN:Math.sqrt(v); }
+  const r2 = (x)=>Math.round(x*100)/100;
+  const r1 = (x)=>Math.round(x*10)/10;
+
+  function erf(x){ const t=1/(1+0.3275911*Math.abs(x));
+    const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return x>=0?y:-y; }
+  function normCDF(x,mu,s){ return 0.5*(1+erf((x-mu)/(s*Math.SQRT2))); }
+  function poisUpper(L,lambda){ const k=Math.floor(L); if(lambda<=0) return 0;
+    let term=Math.exp(-lambda), cdf=term; for(let i=1;i<=k;i++){ term*=lambda/i; cdf+=term; }
+    return Math.max(0,Math.min(1,1-cdf)); }
+  function nbUpper(L,size,mu){ const k=Math.floor(L); if(size<=0||mu<0) return NaN;
+    const p=size/(size+mu), q=mu/(size+mu); let term=Math.pow(p,size), cdf=term;
+    for(let i=1;i<=k;i++){ term*=(size+i-1)/i*q; cdf+=term; } return Math.max(0,Math.min(1,1-cdf)); }
+
+  const blendW = (n)=> n/(n+10);
+
+  function blendMoments(lastn, season, w, tilt=1){
+    lastn=asNums(lastn); season=asNums(season);
+    const mu_l = lastn.length? mean(lastn):NaN;
+    const mu_s = season.length? mean(season): mu_l;
+    let mu = isNaN(mu_s)? mu_l : (1-w)*mu_s + w*mu_l;
+    mu = Math.max(0, mu*tilt);
+    const sd_l = lastn.length>1? sd(lastn):NaN;
+    const sd_s = season.length>1? sd(season):NaN;
+    let sdv;
+    if(!isNaN(sd_s)&&!isNaN(sd_l)) sdv=(1-w)*sd_s+w*sd_l;
+    else if(!isNaN(sd_s)) sdv=sd_s; else sdv=sd_l;
+    return { mu, sd:sdv };
+  }
+
+  function resolveModel(stat, vec, min_games=15){
+    if(NORMAL_STATS.includes(stat)) return "Normal";
+    if(NB_STATS.includes(stat)){
+      const v=asNums(vec); const m=v.length?mean(v):NaN; const vv=v.length>1?variance(v):NaN;
+      if(v.length>=min_games && !isNaN(vv)&&!isNaN(m)&&m>0&&vv>m) return "NegBin";
+      return "Poisson";
+    }
+    return "Poisson";
+  }
+
+  function probOver(L, method, lastn, season, w, tilt=1){
+    L=+L; lastn=asNums(lastn); season=asNums(season);
+    if(method==="Empirical"){
+      const p_l = lastn.length? mean(lastn.map(v=>v>L?1:0)):NaN;
+      const p_s = season.length? mean(season.map(v=>v>L?1:0)):NaN;
+      let p = isNaN(p_s)? p_l : (1-w)*p_s + w*p_l;
+      if(!isNaN(p) && tilt!==1 && p>0 && p<1) p=(p*tilt)/(p*tilt+(1-p));
+      return p;
+    }
+    const mo=blendMoments(lastn,season,w,tilt);
+    if(isNaN(mo.mu)) return NaN;
+    if(method==="Poisson") return poisUpper(L, mo.mu);
+    if(method==="NegBin"){
+      const base = season.length>1? season: lastn;
+      const m=mean(base); const v= base.length>1? variance(base):NaN;
+      if(isNaN(v)||isNaN(m)||m<=0||v<=m) return poisUpper(L, mo.mu);
+      const size=m*m/(v-m);
+      return nbUpper(L, size, mo.mu);
+    }
+    if(isNaN(mo.sd)||mo.sd<=0) return mo.mu>L?1:0;
+    return 1-normCDF(L, mo.mu, mo.sd);
+  }
+
+  function pricesFromP(p, margin){
+    const over  = (isNaN(p)||p<=0)? NaN : Math.min(ODDS_CAP, Math.max(ODDS_FLOOR, r2(1/((1+margin)*p))));
+    const under = (isNaN(p)||p>=1)? NaN : Math.min(ODDS_CAP, Math.max(ODDS_FLOOR, r2(1/((1+margin)*(1-p)))));
+    return { over, under };
+  }
+
+  function buildLadder(method, lastn, season, w, tilt, margin, span=5){
+    const mo=blendMoments(lastn,season,w,tilt);
+    if(isNaN(mo.mu)) return null;
+    const center=Math.round(mo.mu);
+    let lines=[]; for(let x=center-span;x<=center+span;x++) lines.push(Math.max(0.5,x+0.5));
+    lines=Array.from(new Set(lines)).sort((a,b)=>a-b);
+    const nlast=asNums(lastn).length;
+    const rows=lines.map(L=>{
+      const pp=probOver(L,method,lastn,season,w,tilt); const pr=pricesFromP(pp,margin);
+      return { Line:L, Hit: asNums(lastn).filter(v=>v>L).length+"/"+nlast,
+               Pover: isNaN(pp)?null:r1(100*pp), Over:pr.over, Under:pr.under };
+    });
+    let best=-1,bestd=Infinity;
+    lines.forEach((L,i)=>{ const v=probOver(L,method,lastn,season,w,tilt);
+      const d=isNaN(v)?Infinity:Math.abs(v-0.5); if(d<bestd){bestd=d;best=i;} });
+    return { rows, suggestIdx: isFinite(bestd)? best : -1 };
+  }
+
+  // double / triple double flags per game
+  function ddtdFlags(rows){
+    const cats=["PTS","REB","AST","STL","BLK"];
+    const dd=[], td=[];
+    rows.forEach(r=>{ let n=0; cats.forEach(c=>{ if(fin(r[c]) && Number(r[c])>=10) n++; });
+      dd.push(n>=2?1:0); td.push(n>=3?1:0); });
+    return { dd, td };
+  }
+  // value of a stat for a row (combos + stocks computed)
+  function statVal(r, stat){
+    if(stat==="STOCKS") return (fin(r.STL)?+r.STL:0)+(fin(r.BLK)?+r.BLK:0);
+    return r[stat];
+  }
+
+  const ODDS_PRICE = (x)=> (x===null||x===undefined||isNaN(x)) ? "\u2014" : Number(x).toFixed(2);
+
+  // ===========================================================================
+  // UI
+  // ===========================================================================
+  document.addEventListener("DOMContentLoaded", function () {
+    const B = window.BBALL;
+    B.guard(document.getElementById("panel-trend"), B.loadIndex(), function (ix) {
+      const built = { trend:false, teamtrend:false, onoff:false };
+      const show = (key)=>{
+        ["trend","teamtrend","onoff"].forEach(k=>{
+          document.getElementById("panel-"+k).classList.toggle("panel-hide", k!==key);
+        });
+        if(!built[key]){ built[key]=true;
+          if(key==="trend") buildTrend(B, ix);
+          if(key==="teamtrend") buildTeamTrend(B, ix);
+          if(key==="onoff") buildOnOff(B, ix);
+        }
+      };
+      document.getElementById("tool_tabs").addEventListener("click", function(e){
+        const btn=e.target.closest("button[data-key]"); if(!btn) return;
+        Array.prototype.forEach.call(this.querySelectorAll("button"), b=>b.classList.toggle("active", b===btn));
+        show(btn.getAttribute("data-key"));
+      });
+      buildTrend(B, ix); built.trend=true;
+    });
+  });
+
+  // helper: a plain <select> with options [{value,text}] or optgroups [{label, opts}]
+  function selHtml(id, items, selected, width){
+    let o="";
+    if(items.groups){ items.groups.forEach(g=>{ o+='<optgroup label="'+g.label+'">';
+      g.opts.forEach(op=> o+='<option value="'+op.value+'"'+(op.value===selected?" selected":"")+'>'+op.text+'</option>'); o+='</optgroup>'; }); }
+    else items.forEach(op=> o+='<option value="'+op.value+'"'+(op.value===selected?" selected":"")+'>'+op.text+'</option>');
+    return '<select id="'+id+'" class="form-control" style="width:'+(width||"140px")+'">'+o+'</select>';
+  }
+  function leagueSelectTS(id, leagues, defCode, onChange){
+    const ts=new TomSelect("#"+id,{ maxItems:1,
+      options:leagues.map(l=>({value:l.code,text:l.label,icon:l.icon})), items:[defCode], hideSelected:false,
+      render:{ option:(d,esc)=>'<div class="lg-opt"><img src="'+d.icon+'"><span>'+esc(d.text)+'</span></div>',
+               item:(d,esc)=>'<div class="lg-opt"><img src="'+d.icon+'"><span>'+esc(d.text)+'</span></div>' },
+      onChange });
+    ts.setValue(defCode,true); return ts;
+  }
+
+  // ---------------------------------------------------------------------------
+  // TREND (player)
+  // ---------------------------------------------------------------------------
+  function buildTrend(B, ix){
+    const mount=document.getElementById("panel-trend");
+    const leagues=B.LEAGUES.filter(l=> (ix.players||[]).indexOf(l.code)!==-1);
+    const defCode=leagues.some(l=>l.code==="EL")?"EL":leagues[0].code;
+
+    const statChoices={ groups:[
+      { label:"Singles", opts: SINGLES.map(s=>({value:s,text:s})) },
+      { label:"Combos",  opts:[{value:"PRA",text:"PRA"},{value:"PR",text:"PR"},{value:"PA",text:"PA"},{value:"RA",text:"RA"},{value:"STOCKS",text:"Stocks (STL+BLK)"}] },
+      { label:"Markets", opts:[{value:"DD",text:"Double-double"},{value:"TD",text:"Triple-double"}] }
+    ]};
+
+    mount.innerHTML =
+      '<div class="tool-panel">' +
+        '<div class="field grow"><label>League</label><select id="tr_league"></select></div>' +
+        '<div class="field" style="flex:1 1 220px;min-width:200px;"><label>Player</label><select id="tr_player"></select></div>' +
+        '<div class="field"><label>Season</label>'+selHtml("tr_season",[],null,"130px")+'</div>' +
+        '<div class="field"><label>Stat</label>'+selHtml("tr_stat",statChoices,"3PM","170px")+'</div>' +
+        '<div class="field"><label>Model</label>'+selHtml("tr_method",[{value:"Empirical",text:"Empirical"},{value:"Model",text:"Model"}],"Empirical","120px")+'</div>' +
+        '<div class="field" id="tr_line_field"><label>Line</label>'+selHtml("tr_line",lineOpts(0.5,55.5),"0.5","95px")+'</div>' +
+        '<div class="field"><label>Overround</label>'+selHtml("tr_over",pctOpts(),"5","105px")+'</div>' +
+        '<div class="field"><label>Last _ games</label><div class="seg" id="tr_lastn">'+segBtns(["5","10","15","20","All"],"5")+'</div></div>' +
+        '<div class="field" id="tr_opp_field"><label>Opponent (optional)</label><select id="tr_opp"></select></div>' +
+        '<div class="field"><label>&nbsp;</label><button class="btn btn-primary" id="tr_run">Run &rarr;</button></div>' +
+      '</div>' +
+      '<div id="tr_note" class="note"></div>' +
+      '<div id="tr_cards"></div>' +
+      '<div id="tr_modelnote" class="note" style="margin-top:6px;"></div>' +
+      '<div class="view-switch" id="tr_view" style="margin-top:14px;"></div>' +
+      '<div id="tr_view_body" style="margin-top:4px;"></div>';
+
+    let curRows=[], curTeamGames=null, lastN="5", curView="Chart";
+
+    const leagueTS = leagueSelectTS("tr_league", leagues, defCode, (v)=>{ if(v) onLeague(v); });
+    const playerTS = new TomSelect("#tr_player",{ maxItems:1, maxOptions:4000, onChange:(v)=>{ if(v) onPlayer(v); } });
+    const oppTS = new TomSelect("#tr_opp",{ maxItems:1, maxOptions:2000 });
+    const seasonSel=document.getElementById("tr_season");
+    seasonSel.addEventListener("change", ()=>{});
+
+    // segmented last-N
+    document.getElementById("tr_lastn").addEventListener("click",(e)=>{
+      const b=e.target.closest("button"); if(!b) return; lastN=b.dataset.v;
+      Array.prototype.forEach.call(e.currentTarget.querySelectorAll("button"), x=>x.classList.toggle("active",x===b));
+    });
+    // stat change -> hide Line for DD/TD
+    document.getElementById("tr_stat").addEventListener("change", syncLineVisibility);
+    function syncLineVisibility(){
+      const s=document.getElementById("tr_stat").value;
+      document.getElementById("tr_line_field").style.display = (s==="DD"||s==="TD")?"none":"";
+    }
+
+    let leaguePlayers=[];
+    function onLeague(code){
+      curTeamGames=null;
+      const isUS = B.isUS(code);
+      document.getElementById("tr_opp_field").style.display = isUS? "none":"";
+      B.loadPlayers(code).then(rows=>{
+        leaguePlayers=rows;
+        const players=Array.from(new Set(rows.map(r=>r.PLAYER))).sort();
+        playerTS.clear(true); playerTS.clearOptions();
+        playerTS.addOptions(players.map(p=>({value:p,text:p})));
+        if(players.length){ playerTS.setValue(players[0], false); }  // triggers onPlayer
+        // opponent choices
+        if(!isUS){
+          B.loadTeamGames(code).then(tg=>{ curTeamGames=tg;
+            const teams=Array.from(new Set(tg.map(r=>r.TEAM))).sort();
+            oppTS.clear(true); oppTS.clearOptions();
+            oppTS.addOptions([{value:"None",text:"None"}].concat(teams.map(t=>({value:t,text:t}))));
+            oppTS.setValue("None",true);
+          }).catch(()=>{});
+        }
+      });
+    }
+    function onPlayer(player){
+      const seasons=Array.from(new Set(leaguePlayers.filter(r=>r.PLAYER===player).map(r=>r.SEASON))).sort();
+      seasonSel.innerHTML=seasons.map(s=>'<option value="'+s+'">'+s+'</option>').join("");
+      if(seasons.length) seasonSel.value=seasons[seasons.length-1];
+    }
+
+    document.getElementById("tr_run").addEventListener("click", run);
+
+    function run(){
+      const league=leagueTS.getValue(), player=playerTS.getValue(), season=seasonSel.value;
+      const stat=document.getElementById("tr_stat").value;
+      const method_sel=document.getElementById("tr_method").value;
+      const margin=Number(document.getElementById("tr_over").value)/100;
+      const over_pct=Number(document.getElementById("tr_over").value);
+      const opp=document.getElementById("tr_opp_field").style.display==="none"?"None":(oppTS.getValue()||"None");
+      if(!player||!season){ return; }
+      let rows=leaguePlayers.filter(r=>r.PLAYER===player && r.SEASON===season);
+      if(!rows.length){ document.getElementById("tr_cards").innerHTML='<div class="warn-banner">No games on record for this selection.</div>'; return; }
+
+      const season_n=rows.length;
+      const is_all = lastN==="All";
+      const vals = is_all? season_n : Math.min(Number(lastN), season_n);
+      const w=blendW(vals);
+      const is_ddtd = MARKETS.includes(stat);
+
+      // minutes factor
+      const minSeason=mean(rows.map(r=>r.MIN));
+      const minRecent=mean(rows.slice(0,vals).map(r=>r.MIN));
+      const minFactor=(is_all||isNaN(minSeason)||minSeason===0||isNaN(minRecent))?1:Math.max(0.7,Math.min(1.3,minRecent/minSeason));
+
+      // small sample warning
+      const smallwarn = (season_n<=10 && season_n>0)
+        ? "Small sample: this player has only "+season_n+" games on record. It is better not to rely on the Last N window here - consider selecting 'All' instead." : "";
+
+      // season vs last-N averages (transposed, selected stat pinned)
+      renderAvgTable(rows, vals, is_all, stat);
+
+      if(is_ddtd){ runDDTD(rows, stat, vals, is_all, w, margin, over_pct, method_sel, smallwarn); return; }
+
+      // ---- line markets ----
+      const target=Number(document.getElementById("tr_line").value);
+      const season_vec=asNums(rows.map(r=>statVal(r,stat)));
+      const lastn_vec=season_vec.slice(0,vals);
+      const method = method_sel==="Empirical"? "Empirical" : resolveModel(stat, season_vec);
+
+      // opponent factor (base stats only, domestic only)
+      let oppFactor=1;
+      if(opp && opp!=="None" && SINGLES.includes(stat) && curTeamGames){
+        const oppCol="OPP_"+stat;
+        const lg = mean(curTeamGames.map(r=>r[oppCol]));
+        const op = mean(curTeamGames.filter(r=>r.TEAM===opp).map(r=>r[oppCol]));
+        if(!isNaN(lg)&&lg>0&&!isNaN(op)) oppFactor=Math.max(0.7,Math.min(1.3,op/lg));
+      }
+      const tilt=minFactor*oppFactor;
+
+      const pOver=probOver(target, method, lastn_vec, season_vec, w, tilt);
+      const hitsLast=lastn_vec.filter(v=>v>target).length;
+      const hitsSeason=season_vec.filter(v=>v>target).length;
+      const pr=pricesFromP(pOver, margin);
+
+      const hitLab = is_all? "Hit rate (season)" : "Hit rate (last "+vals+")";
+      const hitSub = is_all? (season_vec.length+" games") : ("Season: "+hitsSeason+" / "+season_vec.length);
+      const methLab = method==="Empirical"? "Empirical blend" : DIST_LABEL[method];
+      const ovrLab = (100+over_pct)+"% overround";
+      document.getElementById("tr_cards").innerHTML = cardsRow([
+        card(hitLab, hitsLast+" / "+vals, hitSub),
+        card("P(over "+target+")", r1(100*pOver)+"%", methLab),
+        card("Over "+target, ODDS_PRICE(pr.over), ovrLab, true),
+        card("Under "+target, ODDS_PRICE(pr.under), ovrLab, true)
+      ]) + warnBanner(smallwarn) + warnBanner(lineWarn(pr));
+
+      document.getElementById("tr_modelnote").innerHTML = method_sel==="Model"
+        ? "Model prices use a "+DIST_LABEL[method]+" distribution (auto-selected for "+stat+")." : "";
+
+      // ladder
+      const lad=buildLadder(method, lastn_vec, season_vec, w, tilt, margin);
+      const extra = stat==="3PM"?"3PA":(stat==="2PM"?"2PA":null);
+      setViews(true, {
+        Chart: ()=> trendChart(rows.slice(0,vals), stat, target),
+        "Price ladder": ()=> ladderTable(lad),
+        "Game log": ()=> gameLog(rows.slice(0,vals), stat, extra, target),
+        "Season vs recent": ()=> document.getElementById("tr_avtable_html").outerHTML
+      }, curView);
+    }
+
+    function runDDTD(rows, stat, vals, is_all, w, margin, over_pct, method_sel, smallwarn){
+      const fl=ddtdFlags(rows);
+      const vecSeason = stat==="DD"? fl.dd : fl.td;
+      const vecLast = vecSeason.slice(0,vals);
+      const p = is_all? mean(vecSeason) : (1-w)*mean(vecSeason)+w*mean(vecLast);
+      const pr=pricesFromP(p, margin);
+      const lbl = stat==="DD"?"Double-double":"Triple-double";
+      const ovrLab=(100+over_pct)+"% overround";
+      document.getElementById("tr_cards").innerHTML = cardsRow([
+        card("Hit rate (last "+vecLast.length+")", sum(vecLast)+" / "+vecLast.length, "Season: "+sum(vecSeason)+" / "+vecSeason.length),
+        card("P("+lbl.toLowerCase()+")", r1(100*p)+"%", "Observed hit rate"),
+        card(lbl+": Yes", ODDS_PRICE(pr.over), ovrLab, true),
+        card(lbl+": No", ODDS_PRICE(pr.under), ovrLab, true)
+      ]) + warnBanner(smallwarn);
+      document.getElementById("tr_modelnote").innerHTML = method_sel==="Model"
+        ? "The Model toggle does not apply to double/triple-double; these use the observed hit rate directly." : "";
+      // ladder (single row) + game log of the five categories
+      const ladHtml='<table class="bb-mini"><thead><tr><th class="l">Market</th><th>Hit</th><th>P(yes)</th><th>Yes</th><th>No</th></tr></thead>'+
+        '<tbody><tr class="suggest"><td class="l">'+lbl+'</td><td>'+sum(vecLast)+"/"+vecLast.length+'</td><td>'+r1(100*p)+'%</td><td>'+ODDS_PRICE(pr.over)+'</td><td>'+ODDS_PRICE(pr.under)+'</td></tr></tbody></table>';
+      const hitRows = (stat==="DD"?fl.dd:fl.td).slice(0,vals);
+      const show=rows.slice(0,vals);
+      let log='<table class="bb-mini"><thead><tr><th class="l">DATE</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th></tr></thead><tbody>';
+      show.forEach((g,i)=>{ log+='<tr'+(hitRows[i]===1?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td><td>'+iv(g.PTS)+'</td><td>'+iv(g.REB)+'</td><td>'+iv(g.AST)+'</td><td>'+iv(g.STL)+'</td><td>'+iv(g.BLK)+'</td></tr>'; });
+      log+='</tbody></table>';
+      setViews(false, { "Price ladder":()=>ladHtml, "Game log":()=>log, "Season vs recent":()=>document.getElementById("tr_avtable_html").outerHTML }, "Price ladder");
+    }
+
+    // season vs last-N transposed avg table (kept hidden in DOM, shown via the view switch)
+    function renderAvgTable(rows, vals, is_all, stat){
+      const cols=SINGLES; // MIN..PF
+      const seasonAvg={}, lastAvg={};
+      cols.forEach(c=>{ seasonAvg[c]=mean(rows.map(r=>r[c])); lastAvg[c]=mean(rows.slice(0,vals).map(r=>r[c])); });
+      let order=cols.slice();
+      if(order.includes(stat)) order=[stat].concat(order.filter(c=>c!==stat));
+      let h='<table class="bb-mini" id="tr_avtable_html"><thead><tr><th class="l"></th><th>Season ('+rows.length+' g)</th>'+(is_all?'':'<th>Last '+vals+'</th><th>\u0394</th>')+'</tr></thead><tbody>';
+      order.forEach((c,i)=>{
+        const s=seasonAvg[c], l=lastAvg[c], d=l-s;
+        const dcol = (isNaN(d)||Math.abs(d)<.05)?"#5b6478":(d>0?"#0a7d32":"#c62828");
+        h+='<tr'+(i===0&&order[0]===stat?' class="suggest"':'')+'><td class="l"><b>'+c+'</b></td><td>'+(isNaN(s)?"":s.toFixed(1))+'</td>';
+        if(!is_all){ h+='<td>'+(isNaN(l)?"":l.toFixed(1))+'</td><td style="font-weight:700;color:'+dcol+'">'+(isNaN(d)?"":(d>=0?"+":"")+d.toFixed(1))+'</td>'; }
+        h+='</tr>';
+      });
+      h+='</tbody></table>';
+      // stash in a hidden holder so the Season-vs-recent view can read it
+      let holder=document.getElementById("tr_avholder");
+      if(!holder){ holder=document.createElement("div"); holder.id="tr_avholder"; holder.style.display="none"; mount.appendChild(holder); }
+      holder.innerHTML=h;
+    }
+
+    // view switch
+    function setViews(chartAvailable, renderers, selected){
+      const views = chartAvailable? ["Chart","Price ladder","Game log","Season vs recent"]
+                                  : Object.keys(renderers);
+      curView = views.includes(selected)? selected : views[0];
+      const vs=document.getElementById("tr_view");
+      vs.innerHTML = views.map(v=>'<button type="button" class="'+(v===curView?"active":"")+'">'+v+'</button>').join("");
+      vs.querySelectorAll("button").forEach(b=> b.addEventListener("click", ()=>{
+        curView=b.textContent; vs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+        document.getElementById("tr_view_body").innerHTML = renderers[curView]();
+      }));
+      document.getElementById("tr_view_body").innerHTML = renderers[curView]();
+    }
+
+    function ladderTable(lad){
+      if(!lad) return '<div class="note">No ladder available.</div>';
+      let h='<table class="bb-mini"><thead><tr><th>Line</th><th class="l">Hit</th><th>P(over)</th><th>Over</th><th>Under</th></tr></thead><tbody>';
+      lad.rows.forEach((r,i)=>{ h+='<tr class="'+(i===lad.suggestIdx?"suggest":(i%2?"row-alt":""))+'"><td>'+r.Line.toFixed(1)+'</td><td class="l">'+r.Hit+'</td><td>'+(r.Pover==null?"\u2014":r.Pover+"%")+'</td><td>'+ODDS_PRICE(r.Over)+'</td><td>'+ODDS_PRICE(r.Under)+'</td></tr>'; });
+      return h+'</tbody></table>';
+    }
+    function gameLog(games, stat, extra, target){
+      const cols=["MIN",stat].concat(extra?[extra]:[]);
+      let h='<table class="bb-mini"><thead><tr><th class="l">DATE</th>'+cols.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>';
+      games.forEach(g=>{ const v=Number(statVal(g,stat)); const hit=fin(v)&&v>target;
+        h+='<tr'+(hit?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td>'+
+           cols.map(c=>'<td>'+iv(statVal(g,c))+'</td>').join("")+'</tr>'; });
+      return h+'</tbody></table>';
+    }
+    function trendChart(games, stat, target){
+      const data=games.map(g=>({lab:B.fmtMatchupDate(g.MATCHUP), val:Number(statVal(g,stat))})).filter(d=>fin(d.val)).reverse();
+      if(!data.length) return '<div class="note">No games to chart.</div>';
+      const W=Math.max(360, data.length*54+60), H=360, padL=34, padB=46, padT=24;
+      const maxV=Math.max(target, ...data.map(d=>d.val))*1.14 || 1;
+      const bw=(W-padL-10)/data.length*0.62, step=(W-padL-10)/data.length;
+      const y=v=> padT+(H-padT-padB)*(1-v/maxV);
+      const labelEvery=Math.ceil(data.length/16);  // thin x-labels when there are many games
+      let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
+      // bars
+      data.forEach((d,i)=>{ const x=padL+i*step+(step-bw)/2; const over=d.val>target;
+        s+='<rect x="'+x.toFixed(1)+'" y="'+y(d.val).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-padB-y(d.val)).toFixed(1)+'" fill="'+(over?"#4b57c9":"#c9cede")+'" rx="2"/>';
+        s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y(d.val)-5).toFixed(1)+'" font-size="11" fill="#1d2340" text-anchor="middle">'+r1(d.val)+'</text>';
+        if(i%labelEvery===0) s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-padB+16)+'" font-size="10" fill="#5b6478" text-anchor="middle">'+B.escapeHtml(d.lab)+'</text>'; });
+      // line
+      const ly=y(target);
+      s+='<line x1="'+padL+'" x2="'+(W-6)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#d85a30" stroke-width="2" stroke-dasharray="6 4"/>';
+      s+='<text x="'+(W-8)+'" y="'+(ly-6).toFixed(1)+'" font-size="12" fill="#d85a30" font-weight="bold" text-anchor="end">line '+target+'</text>';
+      s+='<text x="6" y="'+(padT+4)+'" font-size="11" fill="#5b6478">'+stat+'</text>';
+      s+='</svg>';
+      return '<h5>'+stat+' by game vs line '+target+' (last '+data.length+', oldest to newest)</h5><div class="trend-chart-wrap">'+s+'</div>';
+    }
+
+    syncLineVisibility();
+    onLeague(defCode);
+    document.getElementById("tr_view_body").innerHTML='<div class="note">Choose your options and press <b>Run</b>.</div>';
+  }
+
+  // ---------------------------------------------------------------------------
+  // TEAM TREND
+  // ---------------------------------------------------------------------------
+  function buildTeamTrend(B, ix){
+    const mount=document.getElementById("panel-teamtrend");
+    const leagues=B.LEAGUES.filter(l=> (ix.teamGames||[]).indexOf(l.code)!==-1); // domestic only
+    const defCode=leagues.some(l=>l.code==="EL")?"EL":leagues[0].code;
+    const STATS=B.TEAM_STAT_COLS;
+
+    mount.innerHTML =
+      '<div class="tool-panel">' +
+        '<div class="field grow"><label>League</label><select id="tt_league"></select></div>' +
+        '<div class="field" style="flex:1 1 220px;min-width:200px;"><label>Team</label><select id="tt_team"></select></div>' +
+        '<div class="field"><label>Side</label><div class="seg" id="tt_side">'+segBtns(["For","Against"],"For")+'</div></div>' +
+        '<div class="field"><label>Stat</label>'+selHtml("tt_stat",STATS.map(s=>({value:s,text:s})),"PTS","110px")+'</div>' +
+        '<div class="field"><label>Line</label>'+selHtml("tt_line",lineOpts(0.5,150.5),"0.5","95px")+'</div>' +
+        '<div class="field"><label>Overround</label>'+selHtml("tt_over",pctOpts(),"5","105px")+'</div>' +
+        '<div class="field"><label>Last _ games</label><div class="seg" id="tt_lastn">'+segBtns(["5","10","15","20","All"],"5")+'</div></div>' +
+        '<div class="field"><label>&nbsp;</label><button class="btn btn-primary" id="tt_run">Run &rarr;</button></div>' +
+      '</div>' +
+      '<p class="note">The NBA and WNBA are not available here, as their team data contains season averages only (no game-by-game logs).</p>' +
+      '<div id="tt_odds" style="font-size:15px;margin:4px 0;"></div>' +
+      '<div id="tt_prices" style="font-size:15px;margin:4px 0;"></div>' +
+      '<div id="tt_warn"></div>' +
+      '<div id="tt_avg" style="margin-top:12px;"></div>' +
+      '<div id="tt_log" style="margin-top:12px;"></div>';
+
+    let rowsAll=[], side="For", lastN="5";
+    const leagueTS=leagueSelectTS("tt_league", leagues, defCode, (v)=>{ if(v) onLeague(v); });
+    const teamTS=new TomSelect("#tt_team",{ maxItems:1, maxOptions:2000, onChange:()=>{} });
+    document.getElementById("tt_side").addEventListener("click",(e)=>{ const b=e.target.closest("button"); if(!b) return; side=b.dataset.v;
+      Array.prototype.forEach.call(e.currentTarget.querySelectorAll("button"),x=>x.classList.toggle("active",x===b)); });
+    document.getElementById("tt_lastn").addEventListener("click",(e)=>{ const b=e.target.closest("button"); if(!b) return; lastN=b.dataset.v;
+      Array.prototype.forEach.call(e.currentTarget.querySelectorAll("button"),x=>x.classList.toggle("active",x===b)); });
+
+    function onLeague(code){ B.loadTeamGames(code).then(tg=>{ rowsAll=tg;
+      const teams=Array.from(new Set(tg.map(r=>r.TEAM))).sort();
+      teamTS.clear(true); teamTS.clearOptions(); teamTS.addOptions(teams.map(t=>({value:t,text:t})));
+      if(teams.length) teamTS.setValue(teams[0], true);
+    }); }
+
+    document.getElementById("tt_run").addEventListener("click", run);
+    function run(){
+      const team=teamTS.getValue(); const stat=document.getElementById("tt_stat").value;
+      const target=Number(document.getElementById("tt_line").value);
+      const over_pct=Number(document.getElementById("tt_over").value); const margin=over_pct/100;
+      if(!team) return;
+      let df=rowsAll.filter(r=>r.TEAM===team).slice().sort((a,b)=> (a.MATCHUP<b.MATCHUP?1:-1)); // desc MATCHUP
+      if(!df.length){ document.getElementById("tt_odds").innerHTML=""; return; }
+      const sideCol = side==="For"? stat : "OPP_"+stat;
+      const vals = lastN==="All"? df.length : Math.min(Number(lastN), df.length);
+      const vecSeason=asNums(df.map(r=>r[sideCol]));
+      const vecLast=vecSeason.slice(0,vals);
+      const pLast=vecLast.filter(v=>v>target).length/vals;
+      const pSeason=vecSeason.filter(v=>v>target).length/df.length;
+      let pOver, odds;
+      const myprob = vecLast.filter(v=>v>target).length+" / "+vals;
+      if(lastN==="All"){ pOver=pLast; odds="Probability: <strong>"+myprob+"</strong> (season)"; }
+      else { pOver=0.7*pSeason+0.3*pLast;
+        odds="Probability: <strong>"+myprob+"</strong> (last "+vals+") &nbsp;|&nbsp; Season: <strong>"+vecSeason.filter(v=>v>target).length+" / "+df.length+"</strong>"; }
+      const over = pOver===0?NaN:Math.min(ODDS_CAP,Math.max(ODDS_FLOOR,r2(1/((1+margin)*pOver))));
+      const under= pOver===1?NaN:Math.min(ODDS_CAP,Math.max(ODDS_FLOOR,r2(1/((1+margin)*(1-pOver)))));
+      document.getElementById("tt_odds").innerHTML=odds;
+      document.getElementById("tt_prices").innerHTML="Suggested odds ("+(100+over_pct)+"% overround): <strong>Over "+target+": "+ODDS_PRICE(over)+" &nbsp;|&nbsp; Under "+target+": "+ODDS_PRICE(under)+"</strong>";
+      document.getElementById("tt_warn").innerHTML = (isNaN(over)||isNaN(under)||over>=3.0||under>=3.0)
+        ? '<div class="warn-banner">Warning: this price is far from even money. Under normal circumstances this would be an alternate line rather than the main one - check the team\'s injury report and lineup news before using these odds.</div>' : "";
+
+      // season vs last-N averages across all team stats, for the chosen side
+      const cols = side==="For"? STATS : STATS.map(s=>"OPP_"+s);
+      let avg='<table class="bb-mini"><thead><tr><th class="l"></th>'+STATS.map(s=>'<th>'+s+'</th>').join("")+'</tr></thead><tbody>';
+      avg+='<tr class="suggest"><td class="l">Season avg ('+df.length+' g)</td>'+cols.map(c=>'<td>'+f1(mean(df.map(r=>r[c])))+'</td>').join("")+'</tr>';
+      if(lastN!=="All") avg+='<tr class="suggest"><td class="l">Last '+vals+' avg</td>'+cols.map(c=>'<td>'+f1(mean(df.slice(0,vals).map(r=>r[c])))+'</td>').join("")+'</tr>';
+      avg+='</tbody></table>';
+      document.getElementById("tt_avg").innerHTML=avg;
+
+      // game log (both sides of chosen stat, highlight priced side vs line)
+      let log='<table class="bb-mini"><thead><tr><th class="l">DATE</th><th>'+stat+' (For)</th><th>'+stat+' (Against)</th></tr></thead><tbody>';
+      df.slice(0,vals).forEach(g=>{ const f=Number(g[stat]), a=Number(g["OPP_"+stat]); const hv=side==="For"?f:a;
+        log+='<tr'+(fin(hv)&&hv>target?' class="hit"':'')+'><td class="l"><span class="matchup-cell" title="'+B.escapeHtml(g.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(g.MATCHUP))+'</span></td><td>'+iv(f)+'</td><td>'+iv(a)+'</td></tr>'; });
+      log+='</tbody></table>';
+      document.getElementById("tt_log").innerHTML=log;
+    }
+    onLeague(defCode);
+  }
+
+  // ---------------------------------------------------------------------------
+  // ON / OFF
+  // ---------------------------------------------------------------------------
+  function buildOnOff(B, ix){
+    const mount=document.getElementById("panel-onoff");
+    const leagues=B.LEAGUES.filter(l=> (ix.players||[]).indexOf(l.code)!==-1);
+    const defCode=leagues.some(l=>l.code==="EL")?"EL":leagues[0].code;
+
+    mount.innerHTML =
+      '<div class="tool-panel">' +
+        '<div class="field grow"><label>League</label><select id="oo_league"></select></div>' +
+        '<div class="field" style="flex:1 1 200px;min-width:190px;"><label>Team</label><select id="oo_team"></select></div>' +
+        '<div class="field"><label>Season</label>'+selHtml("oo_season",[],null,"120px")+'</div>' +
+        '<div class="field" style="flex:1 1 220px;min-width:200px;"><label>Player <span style="color:#0a7d32">ON</span></label><select id="oo_p1"></select></div>' +
+        '<div class="field" style="flex:2 1 240px;min-width:220px;"><label>Player(s) <span style="color:#c62828">OFF</span></label><select id="oo_p2" multiple></select></div>' +
+        '<div class="field"><label>&nbsp;</label><button class="btn btn-primary" id="oo_run">Run &rarr;</button></div>' +
+      '</div>' +
+      '<div id="oo_table" style="margin-top:6px;"></div>';
+
+    let rows=[]; let table=null;
+    const leagueTS=leagueSelectTS("oo_league", leagues, defCode, (v)=>{ if(v) onLeague(v); });
+    const teamTS=new TomSelect("#oo_team",{maxItems:1,maxOptions:2000,onChange:()=>{ fillSeasons(); fillP1(); }});
+    const p1TS=new TomSelect("#oo_p1",{maxItems:1,maxOptions:4000,onChange:fillP2});
+    const p2TS=new TomSelect("#oo_p2",{plugins:["remove_button"],maxOptions:4000});
+    const seasonSel=document.getElementById("oo_season");
+    seasonSel.addEventListener("change", ()=>{ fillP1(); });
+
+    function onLeague(code){ B.loadPlayers(code).then(d=>{ rows=d;
+      const teams=Array.from(new Set(d.map(r=>r.TEAM))).sort();
+      teamTS.clear(true); teamTS.clearOptions(); teamTS.addOptions(teams.map(t=>({value:t,text:t})));
+      if(teams.length) teamTS.setValue(teams[0], false);
+    }); }
+    function fillSeasons(){ const team=teamTS.getValue();
+      const seasons=Array.from(new Set(rows.filter(r=>r.TEAM===team).map(r=>r.SEASON))).sort();
+      seasonSel.innerHTML=seasons.map(s=>'<option value="'+s+'">'+s+'</option>').join("");
+      if(seasons.length) seasonSel.value=seasons[seasons.length-1];
+    }
+    function fillP1(){ const team=teamTS.getValue(), season=seasonSel.value;
+      const players=Array.from(new Set(rows.filter(r=>r.TEAM===team&&r.SEASON===season).map(r=>r.PLAYER))).sort();
+      p1TS.clear(true); p1TS.clearOptions(); p1TS.addOptions(players.map(p=>({value:p,text:p})));
+      if(players.length) p1TS.setValue(players[0], false);
+    }
+    function fillP2(){ const team=teamTS.getValue(), season=seasonSel.value, p1=p1TS.getValue();
+      const players=Array.from(new Set(rows.filter(r=>r.TEAM===team&&r.SEASON===season&&r.PLAYER!==p1).map(r=>r.PLAYER))).sort();
+      p2TS.clear(true); p2TS.clearOptions(); p2TS.addOptions(players.map(p=>({value:p,text:p})));
+    }
+
+    document.getElementById("oo_run").addEventListener("click", run);
+    function run(){
+      const team=teamTS.getValue(), season=seasonSel.value, p1=p1TS.getValue(), p2=p2TS.getValue();
+      if(!p1||!p2.length){ document.getElementById("oo_table").innerHTML='<div class="warn-banner">Pick the ON player and at least one OFF player.</div>'; return; }
+      const gamesList=new Set(rows.filter(r=>r.TEAM===team&&r.SEASON===season).map(r=>r.MATCHUP));
+      const p1rows=rows.filter(r=>r.PLAYER===p1 && gamesList.has(r.MATCHUP));
+      const p2games=p2.map(p=> new Set(rows.filter(r=>r.PLAYER===p && gamesList.has(r.MATCHUP)).map(r=>r.MATCHUP)));
+      function label(g){ return p2.map((p,i)=>{ const on=p2games[i].has(g);
+        return '<span style="color:'+(on?"#0a7d32":"#c62828")+';font-weight:bold">'+B.escapeHtml(p)+(on?" ON":" OFF")+'</span>'; }).join(", "); }
+      function nOff(g){ return p2games.filter(s=>!s.has(g)).length; }
+      const data=p1rows.map(r=>{ const g=r.MATCHUP; const nf=nOff(g);
+        const ord = nf===0?0:(nf===p2.length?1:2);
+        return Object.assign({}, r, {_type:"game", ONOFF:label(g), _ord:ord}); });
+      // group by ONOFF -> tree parent averages + children
+      const byLab=new Map();
+      data.forEach(r=>{ if(!byLab.has(r.ONOFF)) byLab.set(r.ONOFF,[]); byLab.get(r.ONOFF).push(r); });
+      const parents=[];
+      byLab.forEach((games,lab)=>{ const agg={_type:"agg", ONOFF:lab, MATCHUP:"", _gp:games.length, _ord:games[0]._ord};
+        SINGLES.forEach(c=> agg[c]=mean(games.map(g=>g[c])));
+        agg._children=games.slice().sort((a,b)=> a.MATCHUP<b.MATCHUP?1:-1);
+        parents.push(agg); });
+      parents.sort((a,b)=> a._ord-b._ord || (a.ONOFF<b.ONOFF?-1:1));
+
+      if(table){ table.destroy(); table=null; }
+      const statCols=SINGLES.map(name=>{ const wide=(name==="DREB"||name==="OREB");
+        return { title:name, field:name, hozAlign:"right", headerHozAlign:"right", width: wide?70:58, sorter:"number",
+          formatter:(cell)=>{ const d=cell.getRow().getData(); const v=cell.getValue();
+            if(v===null||v===undefined||v==="") return ""; return d._type==="agg"? Number(v).toFixed(1):String(Math.round(Number(v))); } }; });
+      table=new Tabulator("#oo_table",{
+        data:parents, layout:"fitData",
+        dataTree:true, dataTreeElementColumn:"ONOFF", dataTreeStartExpanded:false, dataTreeChildIndent:12,
+        dataTreeExpandElement:'<span class="tree-ctrl">&#9656;</span>', dataTreeCollapseElement:'<span class="tree-ctrl">&#9662;</span>',
+        pagination:true, paginationSize:20, paginationSizeSelector:[10,20,25,30,50], paginationCounter:"rows",
+        rowFormatter:(row)=>{ const d=row.getData(); row.getElement().classList.add(d._type==="agg"?"agg-row":"game-row"); },
+        columns:[
+          { title:"ON / OFF", field:"ONOFF", frozen:true, width:340, headerSort:false, formatter:(cell)=>{
+              const d=cell.getRow().getData();
+              if(d._type==="agg") return cell.getValue()+' <span class="gp-badge">('+d._gp+')</span>';
+              return '<span class="matchup-cell" title="'+B.escapeHtml(d.MATCHUP)+'">'+B.escapeHtml(B.fmtMatchupDate(d.MATCHUP))+'</span>'; } }
+        ].concat(statCols)
+      });
+    }
+    onLeague(defCode);
+    document.getElementById("oo_table").innerHTML='<div class="note">Pick a team, the ON player and the OFF player(s), then press <b>Run</b>.</div>';
+  }
+
+  // ===========================================================================
+  // shared tiny helpers
+  // ===========================================================================
+  function lineOpts(a,b){ const o=[]; for(let x=a;x<=b;x+=1) o.push({value:String(x),text:String(x)}); return o; }
+  function pctOpts(){ const o=[]; for(let i=1;i<=10;i++) o.push({value:String(i),text:i+"%"}); return o; }
+  function segBtns(vals, def){ return vals.map(v=>'<button type="button" data-v="'+v+'" class="'+(v===def?"active":"")+'">'+v+'</button>').join(""); }
+  function cardsRow(cards){ return '<div class="cards-row">'+cards.join("")+'</div>'; }
+  function card(label,value,sub,accent){ return '<div class="stat-card'+(accent?" accent":"")+'"><div class="label">'+label+'</div><div class="value">'+value+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'; }
+  function warnBanner(msg){ return msg? '<div class="warn-banner">\u26a0\ufe0f&nbsp; '+msg+'</div>':''; }
+  const WARN_PRICE = 3.0;   // flag only genuinely lopsided lines (a ~1.45 side no longer warns)
+  function lineWarn(pr){ const bad=(x)=>isNaN(x)||x>=WARN_PRICE; return (bad(pr.over)||bad(pr.under))
+    ? "Warning: this price is far from even money. Under normal circumstances this would be an alternate line rather than the main one - check the team's injury report and lineup news before using these odds." : ""; }
+  function iv(v){ return fin(v)? String(Math.round(Number(v))):""; }
+  function f1(v){ return isNaN(v)? "": Number(v).toFixed(1); }
+  function sum(a){ return a.reduce((s,x)=>s+(+x||0),0); }
+  </script>
 </body>
 </html>
