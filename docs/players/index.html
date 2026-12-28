@@ -1,1 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Players &middot; Basketball Stats</title>
+  <link rel="shortcut icon" href="https://i.ibb.co/5XhxQYSq/Chat-GPT-Image-Oct-19-2025-12-38-25-PM.png">
+  <link rel="stylesheet" href="../assets/vendor/tabulator.min.css">
+  <link rel="stylesheet" href="../assets/vendor/tom-select.min.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/vendor/tabulator.min.js" defer></script>
+  <script src="../assets/vendor/tom-select.complete.min.js" defer></script>
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
+</head>
+<body>
+  <main class="wrap page">
+    <div id="players-app"></div>
+  </main>
 
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const B = window.BBALL;
+    const mount = document.getElementById("players-app");
+    // Load the small manifest first (which leagues have data), then build the UI.
+    B.guard(mount, B.loadIndex(), function (ix) { buildPlayers(B, ix, mount); });
+  });
+
+  function buildPlayers(B, ix, mount) {
+    const available = (ix && ix.players) || [];
+    const leagues = B.LEAGUES.filter(function (l) { return available.indexOf(l.code) !== -1; });
+    if (!leagues.length) {
+      mount.innerHTML = '<div class="state-msg error">No player data found.</div>';
+      return;
+    }
+    const defCode = leagues.some(function (l) { return l.code === "EL"; })
+      ? "EL" : leagues[0].code;
+
+    // ---- layout ----
+    mount.innerHTML =
+      '<div class="tool-panel">' +
+        '<div class="field" style="flex:1 1 220px; min-width:200px;">' +
+          '<label>League</label><select id="pl_league"></select></div>' +
+        '<div class="field" style="flex:2 1 260px; min-width:220px;">' +
+          '<label>Player(s)</label><select id="pl_player" multiple></select></div>' +
+        '<div class="field" style="flex:2 1 240px; min-width:200px;">' +
+          '<label>Team(s)</label><select id="pl_team" multiple></select></div>' +
+        '<div class="field" style="flex:1 1 180px; min-width:160px;">' +
+          '<label>Search</label><input id="pl_search" class="form-control" placeholder="Search"></div>' +
+      '</div>' +
+      '<div id="players-table"></div>';
+
+    // ---- build a player-grouped tree from one league's rows ----
+    function buildTree(rows) {
+      const byPlayer = new Map();
+      for (const r of rows) {
+        if (!byPlayer.has(r.PLAYER)) byPlayer.set(r.PLAYER, []);
+        byPlayer.get(r.PLAYER).push(r);
+      }
+      const parents = [];
+      byPlayer.forEach(function (games, player) {
+        const teamsArr = Array.from(new Set(games.map(function (g) { return g.TEAM; })));
+        const agg = { _type: "agg", PLAYER: player, TEAM: teamsArr.join(" / "),
+                      MATCHUP: "", _teams: teamsArr };
+        B.STAT_COLS.forEach(function (c) { agg[c] = B.mean(games.map(function (g) { return g[c]; })); });
+        agg._children = games.map(function (g) {
+          const row = Object.assign({}, g);
+          row._type = "game"; row.PLAYER = "";
+          return row;
+        });
+        parents.push(agg);
+      });
+      return parents;
+    }
+
+    // ---- columns ----
+    function statCol(name) {
+      const wide = (name === "DREB" || name === "OREB");
+      return {
+        title: name, field: name, hozAlign: "center", headerHozAlign: "center",
+        width: wide ? 70 : 60, headerSort: name !== "MIN",
+        formatter: function (cell) {
+          const d = cell.getRow().getData(); const v = cell.getValue();
+          if (v === null || v === undefined || v === "") return "";
+          return d._type === "agg" ? Number(v).toFixed(1) : String(Math.round(Number(v)));
+        }
+      };
+    }
+    const columns = [
+      { title: "PLAYER", field: "PLAYER", frozen: true, width: 200, headerSort: true,
+        formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
+      { title: "TEAM", field: "TEAM", frozen: true, width: 170, headerSort: false,
+        formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
+      { title: "DATE", field: "MATCHUP", width: 95, headerSort: false,
+        formatter: function (cell) {
+          const v = cell.getValue(); if (!v) return "";
+          return '<span class="matchup-cell" title="' + B.escapeHtml(v) + '">' +
+                 B.escapeHtml(B.fmtMatchupDate(v)) + "</span>";
+        } }
+    ].concat(B.STAT_COLS.map(statCol));
+
+    // ---- table ----
+    let fullTree = [];
+    const table = new Tabulator("#players-table", {
+      data: [], columns: columns, layout: "fitData",
+      dataTree: true, dataTreeElementColumn: "PLAYER",
+      dataTreeStartExpanded: false, dataTreeChildIndent: 12,
+      pagination: true, paginationSize: 10,
+      paginationSizeSelector: [5, 10, 15, 20, 25, 30, 35],
+      paginationCounter: "rows",
+      initialSort: [{ column: "PLAYER", dir: "asc" }],
+      placeholder: "No available data (players/teams) found",
+      rowFormatter: function (row) {
+        const d = row.getData();
+        row.getElement().classList.add(d._type === "agg" ? "agg-row" : "game-row");
+      }
+    });
+
+    // ---- pickers ----
+    const leagueTS = new TomSelect("#pl_league", {
+      maxItems: 1, options: leagues.map(function (l) {
+        return { value: l.code, text: l.label, icon: l.icon };
+      }),
+      items: [defCode], hideSelected: false,
+      render: {
+        option: function (d, esc) {
+          return '<div class="lg-opt"><img src="' + d.icon + '"><span>' + esc(d.text) + "</span></div>";
+        },
+        item: function (d, esc) {
+          return '<div class="lg-opt"><img src="' + d.icon + '"><span>' + esc(d.text) + "</span></div>";
+        }
+      },
+      onChange: function (v) { if (v) setLeague(v); }
+    });
+    const playerTS = new TomSelect("#pl_player", {
+      plugins: ["remove_button"], placeholder: "Player(s)", maxOptions: 2000, onChange: applyFilter
+    });
+    const teamTS = new TomSelect("#pl_team", {
+      plugins: ["remove_button"], placeholder: "Team(s)", maxOptions: 2000, onChange: applyFilter
+    });
+    const searchEl = document.getElementById("pl_search");
+    searchEl.addEventListener("input", applyFilter);
+
+    // ---- load one league's data (async) and refresh table + pickers ----
+    function setLeague(code) {
+      table.alert("Loading " + code + " …");
+      B.loadPlayers(code).then(function (rows) {
+        fullTree = buildTree(rows);
+        const players = Array.from(new Set(rows.map(function (r) { return r.PLAYER; }))).sort();
+        const teams = Array.from(new Set(rows.map(function (r) { return r.TEAM; }))).sort();
+        playerTS.clear(true); playerTS.clearOptions();
+        playerTS.addOptions(players.map(function (p) { return { value: p, text: p }; }));
+        teamTS.clear(true); teamTS.clearOptions();
+        teamTS.addOptions(teams.map(function (t) { return { value: t, text: t }; }));
+        searchEl.value = "";
+        table.clearAlert();
+        table.setData(fullTree);
+      }).catch(function (e) {
+        table.alert("Could not load " + code + " data.");
+        console.error(e);
+      });
+    }
+
+    function applyFilter() {
+      const selP = playerTS.getValue(); const selT = teamTS.getValue();
+      const q = searchEl.value.trim().toLowerCase();
+      let rows = fullTree;
+      if (selP.length) rows = rows.filter(function (r) { return selP.indexOf(r.PLAYER) !== -1; });
+      if (selT.length) rows = rows.filter(function (r) {
+        return r._teams.some(function (t) { return selT.indexOf(t) !== -1; });
+      });
+      if (q) rows = rows.filter(function (r) {
+        return r.PLAYER.toLowerCase().indexOf(q) !== -1 ||
+               (r.TEAM || "").toLowerCase().indexOf(q) !== -1;
+      });
+      table.setData(rows);
+    }
+
+    if (table.initialized) setLeague(defCode);
+    else table.on("tableBuilt", function () { setLeague(defCode); });
+  }
+  </script>
+</body>
+</html>
