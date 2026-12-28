@@ -76,7 +76,7 @@
     function statCol(name) {
       const wide = (name === "DREB" || name === "OREB");
       return {
-        title: name, field: name, hozAlign: "center", headerHozAlign: "center",
+        title: name, field: name, hozAlign: "right", headerHozAlign: "right",
         width: wide ? 70 : 60, headerSort: name !== "MIN", sorter: "number",
         formatter: function (cell) {
           const d = cell.getRow().getData(); const v = cell.getValue();
