@@ -1,1 +1,221 @@
+/* ============================================================================
+   Basketball Stats - shared stylesheet ("Paperwhite Float")
+   Ported from the Shiny app's CSS so the static site keeps the same look:
+   floating white navbar, indigo pills, rounded cards, Roboto throughout.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap");
 
+:root{
+  --accent:#4b57c9;
+  --accent-dark:#3a44a0;
+  --bg:#eef1f7;
+  --card:#fff;
+  --line:#d5dbec;     /* input borders / hairlines (was implicit in the Shiny theme) */
+  --muted:#5b6478;    /* labels / secondary text */
+  --ink:#1d2340;      /* primary text */
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Roboto',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+}
+
+a{ color:#404b8d; }
+h4{ color:var(--accent-dark); font-weight:700; }
+h5{ color:var(--accent-dark); font-weight:600; margin:18px 0 6px; }
+
+/* Centered content column reused by header, pages and footer */
+.wrap{ max-width:1100px; margin:0 auto; padding:0 18px; }
+
+/* ----------------------------------------------------------------------------
+   Floating white navbar
+   -------------------------------------------------------------------------- */
+.site-header{
+  background:#fff; border:none;
+  box-shadow:0 4px 18px rgba(58,68,160,.14);
+  position:sticky; top:0; z-index:1050;
+}
+.site-header .wrap{
+  display:flex; align-items:center; gap:18px;
+  min-height:58px; flex-wrap:wrap;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--accent-dark);
+  font-weight:700; letter-spacing:.3px; font-size:17px;
+}
+.brand img{ height:30px; width:30px; border-radius:8px; object-fit:contain; }
+.brand strong{ color:var(--accent-dark); }
+
+.nav-links{ display:flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
+.nav-link{
+  color:var(--muted); font-weight:500; text-decoration:none;
+  border-radius:999px; padding:6px 16px; line-height:1.6;
+  transition:box-shadow .15s ease, background .15s ease, color .15s ease;
+}
+.nav-link:hover{
+  color:var(--accent-dark);
+  box-shadow:0 2px 8px rgba(58,68,160,.2);
+}
+.nav-link.active,
+.nav-link.active:hover{
+  background:var(--accent); color:#fff;
+  box-shadow:0 4px 12px rgba(75,87,201,.4);
+}
+
+/* ----------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+.page{ padding:20px 0 40px; }
+.page-title{ color:var(--accent-dark); font-weight:700; margin:4px 0 14px; }
+
+/* Generic white rounded card */
+.card{
+  background:var(--card); border:none; border-radius:16px; padding:20px 24px;
+  box-shadow:0 8px 26px rgba(58,68,160,.14);
+}
+
+/* ----------------------------------------------------------------------------
+   Sub-tabs: floating segmented control (Tools, Stats Leaders)
+   -------------------------------------------------------------------------- */
+.subtabs{
+  display:inline-flex; gap:2px; padding:4px; margin:0 0 14px;
+  background:#fff; border-radius:999px;
+  box-shadow:0 2px 10px rgba(58,68,160,.12);
+}
+.subtab{
+  border:none; border-radius:999px; color:var(--muted);
+  background:transparent; cursor:pointer;
+  padding:5px 14px; font-size:14px; text-decoration:none;
+}
+.subtab:hover{ background:#dfe3f7; }
+.subtab.active,.subtab.active:hover{
+  background:var(--accent); color:#fff; font-weight:600;
+  box-shadow:0 2px 8px rgba(75,87,201,.45);
+}
+
+/* ----------------------------------------------------------------------------
+   Form controls
+   -------------------------------------------------------------------------- */
+label,.control-label{ color:var(--muted); font-weight:500; display:block; margin:0 0 4px; font-size:13px; }
+.form-control,select.form-control,input.form-control{
+  height:40px; width:100%;
+  border-radius:10px; border:1px solid var(--line);
+  box-shadow:0 1px 4px rgba(58,68,160,.08);
+  background:#fff; color:#333; padding:6px 10px;
+  font-family:'Roboto',sans-serif; font-size:14px;
+}
+.form-control:focus{
+  outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(75,87,201,.15);
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  border-radius:999px; padding:8px 18px; font-weight:600; font-size:14px;
+  border:1px solid var(--accent); background:#fff; color:var(--accent);
+  box-shadow:0 1px 4px rgba(58,68,160,.12);
+  transition:background .15s ease, box-shadow .15s ease, color .15s ease;
+}
+.btn:hover{ background:var(--accent); color:#fff; }
+.btn-primary{
+  background:var(--accent); color:#fff; border:none;
+  box-shadow:0 4px 12px rgba(75,87,201,.4); letter-spacing:.3px;
+}
+.btn-primary:hover{ background:var(--accent-dark); box-shadow:0 6px 16px rgba(58,68,160,.45); }
+
+/* League option: flag/logo + name (selectors and legends) */
+.lg-opt{ display:inline-flex; align-items:center; gap:8px; }
+.lg-opt img{ width:18px; height:18px; flex:0 0 18px; object-fit:contain; border-radius:2px; }
+
+/* ----------------------------------------------------------------------------
+   Tools control panel: wrapping flex row of selectors, bottom-aligned
+   -------------------------------------------------------------------------- */
+.tool-panel{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+  background:#fff; border-radius:16px; padding:14px 18px;
+  box-shadow:0 8px 26px rgba(58,68,160,.10); margin-bottom:18px;
+}
+.tool-panel .field{ display:flex; flex-direction:column; }
+.tool-panel .field.grow{ flex:1 1 220px; min-width:200px; max-width:420px; }
+
+/* ----------------------------------------------------------------------------
+   KPI / headline cards (Trend tool)
+   -------------------------------------------------------------------------- */
+.cards-row{ display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 2px; max-width:860px; }
+.stat-card{
+  flex:1 1 150px; min-width:150px;
+  background:#f1f3fa; border-radius:14px; padding:13px 18px;
+}
+.stat-card.accent{ background:#d2d8f9; }
+.stat-card .label{ font-size:12.5px; color:var(--muted); }
+.stat-card.accent .label{ color:var(--accent-dark); }
+.stat-card .value{ font-size:23px; font-weight:700; color:var(--ink); margin-top:1px; }
+.stat-card .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+.stat-card.accent .sub{ color:var(--accent-dark); }
+
+/* Amber warning banner */
+.warn-banner{
+  max-width:860px; background:#fdf3e3; border:1px solid #e8c37a;
+  border-radius:12px; padding:9px 14px; margin-top:10px;
+  font-size:13px; line-height:1.4; color:#8a5a00; font-weight:600;
+}
+
+/* Italic note line (WNBA / model notes) */
+.note{ color:var(--accent-dark); font-size:13px; font-style:italic; }
+
+/* ----------------------------------------------------------------------------
+   View switcher (Trend: Chart / Price ladder / Game log / Season vs recent)
+   -------------------------------------------------------------------------- */
+.view-switch{
+  display:inline-flex; gap:2px; padding:4px; margin:14px 0 10px;
+  background:#fff; border-radius:999px;
+  box-shadow:0 2px 10px rgba(58,68,160,.12);
+}
+.view-switch button{
+  border:none; border-radius:999px; color:var(--muted); background:transparent;
+  cursor:pointer; font-size:13px; padding:5px 16px;
+}
+.view-switch button:hover{ background:#dfe3f7; }
+.view-switch button.active,.view-switch button.active:hover{
+  background:var(--accent); color:#fff; font-weight:600;
+}
+
+/* ----------------------------------------------------------------------------
+   Table container (tables rendered by the page scripts live inside this)
+   -------------------------------------------------------------------------- */
+.table-card{
+  background:var(--card); border:none; border-radius:16px; padding:8px;
+  box-shadow:0 8px 26px rgba(58,68,160,.14);
+  max-width:100%; overflow-x:auto;
+}
+
+/* Date cell with hover-reveal of the full matchup (mirrors matchup_cell) */
+.matchup-cell{ cursor:help; border-bottom:1px dotted #9aa1c4; }
+
+/* Loading / error states */
+.state-msg{ color:var(--muted); padding:18px 2px; font-size:14px; }
+.state-msg.error{ color:#b00020; font-weight:600; }
+
+/* ----------------------------------------------------------------------------
+   Footer credit
+   -------------------------------------------------------------------------- */
+.app-credit{
+  text-align:center; color:var(--muted); font-size:12px;
+  padding:20px 0 26px; margin-top:26px; border-top:1px solid var(--line);
+}
+.app-credit a{ color:var(--accent); font-weight:600; text-decoration:none; }
+.app-credit a:hover{ text-decoration:underline; }
+.app-updated{ margin-top:4px; opacity:.75; }
+
+/* Small helpers */
+.spin{ display:inline-block; width:22px; height:22px; border:3px solid #dfe3f7;
+  border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
