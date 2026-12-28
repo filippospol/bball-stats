@@ -50,7 +50,7 @@
     footer.className = "app-credit";
     footer.innerHTML =
       '<div>Application developed by ' +
-      '<a href="https://filippospol.github.io/R-bball-projects/" target="_blank" rel="noopener">' +
+      '<a href="https://filippospol.github.io/bball-projects/" target="_blank" rel="noopener">' +
       "Filippos Polyzos</a></div>" +
       '<div class="app-updated" id="data-updated"></div>';
     return footer;
