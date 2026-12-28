@@ -40,8 +40,9 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
+# NOTE: docs/ is the published GitHub Pages site (static web app + the
+# docs/data/*.json built by data/bball-stats-build-data.R). It MUST be tracked,
+# so the pkgdown 'docs/' ignore line was removed. Do not re-add it.
 
 # translation temp files
 po/*~
