@@ -262,3 +262,27 @@ label,.control-label{ color:var(--muted); font-weight:500; display:block; margin
 .ts-dropdown .option.active{ background:#dfe3f7; color:var(--ink); }
 .ts-control .item{ background:#eef1f7; border-radius:6px; }
 .ts-dropdown .lg-opt img,.ts-control .lg-opt img{ width:18px; height:18px; }
+
+/* --- Players tree: chevron expander + games-count badge --- */
+.tabulator .tabulator-data-tree-control{
+  border:none !important; background:transparent !important;
+  width:16px; height:16px; margin-right:4px; display:inline-flex;
+  align-items:center; justify-content:center;
+}
+/* hide Tabulator's default +/- drawing if it ever renders */
+.tabulator .tabulator-data-tree-control-expand,
+.tabulator .tabulator-data-tree-control-collapse{ background:transparent !important; border:none !important; }
+.tabulator .tabulator-data-tree-control-expand:after,
+.tabulator .tabulator-data-tree-control-collapse:after,
+.tabulator .tabulator-data-tree-control-collapse:before{ content:none !important; display:none !important; }
+.tree-ctrl{ color:#3a44a0; font-size:11px; line-height:1; display:inline-block;
+  width:14px; text-align:center; cursor:pointer; }
+.gp-badge{ color:#3a44a0; font-weight:600; opacity:.75; font-size:11px; }
+
+/* --- Make the table scrollbars clearly visible (esp. the horizontal one) --- */
+.tabulator .tabulator-tableholder{ overflow-x:auto; }
+.tabulator .tabulator-tableholder::-webkit-scrollbar{ height:11px; width:11px; }
+.tabulator .tabulator-tableholder::-webkit-scrollbar-track{ background:#eef1f7; border-radius:6px; }
+.tabulator .tabulator-tableholder::-webkit-scrollbar-thumb{ background:#b9c0e8; border-radius:6px; }
+.tabulator .tabulator-tableholder::-webkit-scrollbar-thumb:hover{ background:#9aa6ef; }
+.tabulator .tabulator-tableholder{ scrollbar-color:#b9c0e8 #eef1f7; } /* Firefox */
