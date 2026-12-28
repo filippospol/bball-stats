@@ -20,7 +20,7 @@ The Tools tab is where most of the work went. Trend looks at how often a player 
 
 The data comes from a handful of R scrapers that run every night on GitHub Actions. They pull the latest box scores from each league's official site, rebuild one bundled data file, and the app picks it up on the next load.
 
-🔗 **Live app:** https://novibet-apps.shinyapps.io/bball-stats/
+🔗 **Live app:** https://filippospol.github.io/bball-stats
 
 ## License
 
