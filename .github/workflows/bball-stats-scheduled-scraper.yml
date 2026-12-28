@@ -1,4 +1,4 @@
-name: Daily Data Update (EL-EC + Domestic)
+name: Daily Data Update
 
 on:
   schedule:
