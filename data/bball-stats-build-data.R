@@ -1,9 +1,10 @@
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 #
-# Builds data/app-data.rds : a single precomputed bundle of every
-# object the Shiny app builds at startup, so the app loads one file instead of
-# fetching ~20 CSVs and re-running all the transforms on every cold start.
+# Builds docs/data/bball-stats-app-data.json : a single precomputed bundle of
+# every object the web app needs, so each page loads one file instead of
+# fetching ~20 CSVs and re-running all the transforms in the browser.
+# (The old .rds bundle for the Shiny app is kept below but commented out.)
 #
 # Run after the scrapers, from the repo root:  Rscript data/bball-stats-build-data.R
 # Reads the CSVs that are already on disk (local paths, not the GitHub URL).
@@ -20,6 +21,7 @@ suppressPackageStartupMessages({
   library(tibble)
   library(stringr)
   library(stringi)
+  library(jsonlite)
 })
 
 # Quiet reader (mirrors the app's wrapper):
@@ -27,7 +29,14 @@ vroom = function(...) suppressWarnings(suppressMessages(vroom::vroom(...)))
 
 # Where the CSVs live locally (repo root is the working dir in CI):
 data_path = "data/"
-out_path  = paste0(data_path, "bball-stats-app-data.rds")
+
+# RDS output (disabled - the Shiny app is being replaced by the static web app):
+# out_path  = paste0(data_path, "bball-stats-app-data.rds")
+
+# JSON output for the static web app. GitHub Pages serves docs/, so the pages
+# fetch this with a relative path (./data/bball-stats-app-data.json).
+out_dir  = "docs/data/"
+out_json = paste0(out_dir, "bball-stats-app-data.json")
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -300,9 +309,20 @@ app_data = list(
   )
 )
 
-saveRDS(app_data, out_path)   # default gzip; use compress="xz" for a smaller blob
+# --- RDS bundle (disabled; kept for reference / to revive the Shiny app) -------
+# saveRDS(app_data, out_path)   # default gzip; use compress="xz" for a smaller blob
 
-message("Wrote ", out_path)
+# --- JSON bundle for the static web app ---------------------------------------
+# Mirrors the app_data list above. Each tibble serializes as an array of row
+# objects (dataframe = "rows"); the named per-league lists (playersTab, teams)
+# become JSON objects keyed by league code; NA -> null; auto_unbox keeps scalars
+# (meta$built_at, total_player_rows) as plain values instead of 1-element arrays;
+# digits = NA keeps full numeric precision (season averages, computed combos).
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+write_json(app_data, out_json, dataframe = "rows", auto_unbox = TRUE,
+           na = "null", digits = NA, pretty = FALSE)
+
+message("Wrote ", out_json)
 message("  players (per league): ", paste(names(app_data$meta$player_rows),
                                           app_data$meta$player_rows, sep="=", collapse="  "))
 message("  playersAll rows: ", app_data$meta$total_player_rows)
