@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basketball Stats</title>
+  <link rel="shortcut icon" href="https://i.ibb.co/5XhxQYSq/Chat-GPT-Image-Oct-19-2025-12-38-25-PM.png">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/nav.js" defer></script>
+</head>
+<body>
+  <main class="wrap page">
+    <div class="card" style="max-width:950px; line-height:1.65;">
+      <h4 style="margin-top:0;">About Basketball Stats</h4>
+      <p>Basketball Stats takes the box scores from games around the world and turns
+         them into clean, searchable tables and quick pricing tools - so you can put
+         player and team props together in seconds. It currently covers the Euroleague,
+         Eurocup, BCL, Europe Cup, GBL, ACB, Serie A, Pro A, BBL, TBSL, NBB, NBA and WNBA.</p>
 
+      <h5>Players</h5>
+      <p>Every game a player has had this season, in one table. Each player's row shows
+         their per-game averages; click it to open up the individual games behind those
+         averages. You can filter by one or more players or teams.</p>
+
+      <h5>Teams</h5>
+      <p>The same idea, for teams. The <strong>Team</strong> view shows what a team did;
+         the <strong>Opponent</strong> view shows what it let the other side do. (NBA and
+         WNBA show season averages rather than game-by-game.)</p>
+
+      <h5>Stats Leaders</h5>
+      <p>Season leaderboards - one for the NBA, one for the European and domestic
+         leagues. Sort by any column or filter by team to see who leads in each stat.</p>
+
+      <h5>Tools</h5>
+      <p><strong>Trend</strong> suggests Over/Under odds for a player stat - points, threes,
+         rebounds and so on - from how often that player has cleared the line.
+         <strong>Team Trend</strong> does the same for a team, either what it scores or what
+         it gives up. <strong>On/Off</strong> shows how a player's numbers change when a
+         chosen teammate is on the floor versus sitting out.</p>
+      <p><strong>The price ladder.</strong> In the Trend tool you don't just price one line -
+         you get a whole ladder of lines around the player's recent average, with the
+         most likely main line highlighted, so you can read the full market at a glance.
+         As well as the usual stats you can price combos (points + rebounds + assists and
+         the like), steals + blocks, and double- or triple-doubles.</p>
+
+      <h5>How the odds are worked out</h5>
+      <p><strong>1. How likely is it?</strong> The app looks at how often the player has
+         beaten the line, both over their recent games and over the whole season, and
+         blends the two. The more recent games you ask for, the more weight recent form
+         gets; choose 'All' and it simply uses the season.</p>
+      <p><strong>2. A couple of nudges (players only).</strong> It then adjusts the number
+         slightly for minutes - whether the player is on court more or less than usual
+         lately - and, if you pick an opponent, for how easy or tough that opponent is
+         for the stat you're pricing.</p>
+      <p><strong>3. Turning it into odds.</strong> Finally it adds the margin you choose (the
+         overround), so the Over and Under prices together come to a little over 100%,
+         just like a real book.</p>
+      <p><strong>Empirical or Model?</strong> <strong>Empirical</strong> simply counts how
+         often it actually happened. <strong>Model</strong> smooths that out by fitting a
+         typical scoring pattern to the player, which gives steadier prices when there
+         are only a handful of games to go on. Use whichever you trust more for the
+         situation - the one in use is shown next to the result.</p>
+
+      <h5>Good to know</h5>
+      <p>A bet that has never happened in the games on record shows a dash instead of a
+         huge price, and all prices stay within a sensible 1.01 to 15.00 range. Nothing
+         updates until you press <strong>Run</strong>, so the probability and the prices
+         always describe the same set of games. Early in the season, when there is little
+         to go on, the tool flags it and suggests leaning on the full season rather than
+         a short recent run.</p>
+
+      <div style="background:#dfe3f7; border-left:4px solid #4b57c9; border-radius:8px;
+                  padding:12px 16px; margin-top:16px; color:#3a44a0; font-weight:600;">
+        These are reference prices built from past box scores only. They know nothing
+        about injuries, rest, line-ups, pace or how the market is moving - always
+        apply trading judgement on top.
+      </div>
+    </div>
+  </main>
+</body>
+</html>
