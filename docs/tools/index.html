@@ -631,7 +631,7 @@
 
       if(table){ table.destroy(); table=null; }
       const statCols=SINGLES.map(name=>{ const wide=(name==="DREB"||name==="OREB");
-        return { title:name, field:name, hozAlign:"center", headerHozAlign:"center", width: wide?70:58, sorter:"number",
+        return { title:name, field:name, hozAlign:"right", headerHozAlign:"right", width: wide?70:58, sorter:"number",
           formatter:(cell)=>{ const d=cell.getRow().getData(); const v=cell.getValue();
             if(v===null||v===undefined||v==="") return ""; return d._type==="agg"? Number(v).toFixed(1):String(Math.round(Number(v))); } }; });
       table=new Tabulator("#oo_table",{
