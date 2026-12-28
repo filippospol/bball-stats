@@ -37,7 +37,7 @@ jobs:
 
       - name: Install R Libraries
         run: |
-          Rscript -e 'install.packages(c("dplyr", "readr", "stringr", "stringi", "hoopR", "wehoop", "purrr", "tidyr", "lubridate", "vroom"))'
+          Rscript -e 'install.packages(c("dplyr", "readr", "stringr", "stringi", "hoopR", "wehoop", "purrr", "tidyr", "lubridate", "vroom", "jsonlite"))'
 
       - name: (W)NBA Scraper
         id: scrape_usa
