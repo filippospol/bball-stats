@@ -1,1 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teams &middot; Basketball Stats</title>
+  <link rel="shortcut icon" href="https://i.ibb.co/5XhxQYSq/Chat-GPT-Image-Oct-19-2025-12-38-25-PM.png">
+  <link rel="stylesheet" href="../assets/vendor/tabulator.min.css">
+  <link rel="stylesheet" href="../assets/vendor/tom-select.min.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/vendor/tabulator.min.js" defer></script>
+  <script src="../assets/vendor/tom-select.complete.min.js" defer></script>
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
+</head>
+<body>
+  <main class="wrap page">
+    <div id="teams-app"></div>
+  </main>
 
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const B = window.BBALL;
+    const mount = document.getElementById("teams-app");
+    B.guard(mount, B.loadIndex(), function (ix) { buildTeams(B, ix, mount); });
+  });
+
+  function buildTeams(B, ix, mount) {
+    const domCodes = (ix && ix.teamsDomestic) || [];
+    const usCodes  = (ix && ix.teamsUS) || [];
+    const avail = new Set(domCodes.concat(usCodes));
+    const leagues = B.LEAGUES.filter(function (l) { return avail.has(l.code); });
+    if (!leagues.length) {
+      mount.innerHTML = '<div class="state-msg error">No team data found.</div>';
+      return;
+    }
+    const defCode = leagues.some(function (l) { return l.code === "EL"; }) ? "EL" : leagues[0].code;
+
+    const BOX = {
+      NBA:  "https://www.nba.com/stats/team/1610612750/boxscores-traditional?SeasonType=Regular%20Season",
+      WNBA: "https://stats.wnba.com/team/1611661319/boxscores-traditional/"
+    };
+
+    // ---- layout ----
+    mount.innerHTML =
+      '<div class="tool-panel">' +
+        '<div class="field" style="flex:1 1 200px; min-width:190px;">' +
+          '<label>League</label><select id="tm_league"></select></div>' +
+        '<div class="field" id="tm_view_field" style="flex:0 0 auto;">' +
+          '<label>View</label>' +
+          '<div class="view-switch" id="tm_view">' +
+            '<button type="button" data-side="Team" class="active">Team</button>' +
+            '<button type="button" data-side="Opponent">Opponent</button>' +
+          '</div></div>' +
+        '<div class="field" style="flex:2 1 240px; min-width:200px;">' +
+          '<label>Team(s)</label><select id="tm_team" multiple></select></div>' +
+        '<div class="field" style="flex:1 1 160px; min-width:150px;">' +
+          '<label>Search</label><input id="tm_search" class="form-control" placeholder="Search"></div>' +
+        '<div class="field" id="tm_box_field" style="flex:0 0 auto; display:none;">' +
+          '<label>&nbsp;</label><a id="tm_box" class="btn" target="_blank" rel="noopener">Teams boxscore</a></div>' +
+      '</div>' +
+      '<div id="teams-table"></div>';
+
+    // ---- state ----
+    let table = null, curRows = [], curIsUS = false, curSide = "Team";
+
+    // "2026-09-24, RED vs ZAL" -> "24 Sep 26 · RED vs ZAL"
+    function teamMatchup(v) {
+      const m = /^(\d{4}-\d{2}-\d{2})\s*,?\s*(.*)$/.exec(String(v || ""));
+      if (!m) return String(v || "");
+      const d = B.fmtMatchupDate(m[1]);
+      return m[2] ? d + " · " + m[2] : d;
+    }
+
+    // Opponent view: swap the stat values between the two rows of each game.
+    function reverseOpp(rows) {
+      const out = rows.map(function (r) { return Object.assign({}, r); });
+      const idx = new Map();
+      out.forEach(function (r, i) {
+        if (!idx.has(r.MATCHUP)) idx.set(r.MATCHUP, []);
+        idx.get(r.MATCHUP).push(i);
+      });
+      idx.forEach(function (pair) {
+        if (pair.length === 2) {
+          const a = pair[0], b = pair[1];
+          B.TEAM_STAT_COLS.forEach(function (c) {
+            const t = out[a][c]; out[a][c] = out[b][c]; out[b][c] = t;
+          });
+        }
+      });
+      return out;
+    }
+
+    // Group a league's game logs by TEAM -> averages parent + per-game children.
+    function buildTree(rows) {
+      const byTeam = new Map();
+      for (const r of rows) {
+        if (!byTeam.has(r.TEAM)) byTeam.set(r.TEAM, []);
+        byTeam.get(r.TEAM).push(r);
+      }
+      const parents = [];
+      byTeam.forEach(function (games, team) {
+        const agg = { _type: "agg", TEAM: team, MATCHUP: "", _gp: games.length };
+        B.TEAM_STAT_COLS.forEach(function (c) { agg[c] = B.mean(games.map(function (g) { return g[c]; })); });
+        agg._children = games.map(function (g) {
+          const row = Object.assign({}, g); row._type = "game"; row.TEAM = ""; return row;
+        });
+        parents.push(agg);
+      });
+      return parents;
+    }
+
+    function statCol(name) {
+      const wide = (name === "DREB" || name === "OREB");
+      return {
+        title: name, field: name, hozAlign: "center", headerHozAlign: "center",
+        width: wide ? 70 : 60, headerSort: true, sorter: "number",
+        formatter: function (cell) {
+          const d = cell.getRow().getData(); const v = cell.getValue();
+          if (v === null || v === undefined || v === "") return "";
+          if (curIsUS) return Number(v).toFixed(1);
+          return d._type === "agg" ? Number(v).toFixed(1) : String(Math.round(Number(v)));
+        }
+      };
+    }
+
+    function domesticColumns() {
+      return [
+        { title: "TEAM", field: "TEAM", frozen: true, width: 200, headerSort: true,
+          formatter: function (cell) {
+            const d = cell.getRow().getData();
+            if (d._type !== "agg") return "";
+            return B.escapeHtml(d.TEAM || "") + ' <span class="gp-badge">(' + d._gp + ')</span>';
+          } },
+        { title: "GAME", field: "MATCHUP", width: 165, headerSort: false,
+          formatter: function (cell) {
+            const v = cell.getValue(); if (!v) return "";
+            return '<span class="matchup-cell" title="' + B.escapeHtml(v) + '">' +
+                   B.escapeHtml(teamMatchup(v)) + "</span>";
+          } }
+      ].concat(B.TEAM_STAT_COLS.map(statCol));
+    }
+
+    function usColumns() {
+      return [
+        { title: "TEAM", field: "TEAM", frozen: true, width: 210, headerSort: true,
+          formatter: function (cell) { return B.escapeHtml(cell.getValue() || ""); } },
+        { title: "GP", field: "GP", width: 55, hozAlign: "center", headerHozAlign: "center", sorter: "number" }
+      ].concat(B.TEAM_STAT_COLS.map(statCol));
+    }
+
+    // Base dataset for the current league/side.
+    function baseData() {
+      if (curIsUS) return curRows.slice();
+      const src = curSide === "Opponent" ? reverseOpp(curRows) : curRows;
+      return buildTree(src);
+    }
+
+    function applyFilter() {
+      if (!table) return;
+      const selT = teamTS.getValue();
+      const q = document.getElementById("tm_search").value.trim().toLowerCase();
+      let rows = baseData();
+      if (selT.length) rows = rows.filter(function (r) { return selT.indexOf(r.TEAM) !== -1; });
+      if (q) rows = rows.filter(function (r) { return (r.TEAM || "").toLowerCase().indexOf(q) !== -1; });
+      table.setData(rows);
+    }
+
+    function makeTable() {
+      if (table) { table.destroy(); table = null; }
+      const common = {
+        data: [], layout: "fitData",
+        pagination: true, paginationSize: 20,
+        paginationSizeSelector: [10, 20, 25, 30, 50, 100], paginationCounter: "rows",
+        placeholder: "No available data (players/teams) found"
+      };
+      if (curIsUS) {
+        table = new Tabulator("#teams-table", Object.assign({}, common, {
+          columns: usColumns(), initialSort: [{ column: "PTS", dir: "desc" }]
+        }));
+      } else {
+        table = new Tabulator("#teams-table", Object.assign({}, common, {
+          columns: domesticColumns(),
+          dataTree: true, dataTreeElementColumn: "TEAM",
+          dataTreeStartExpanded: false, dataTreeChildIndent: 12,
+          dataTreeExpandElement: '<span class="tree-ctrl">&#9656;</span>',
+          dataTreeCollapseElement: '<span class="tree-ctrl">&#9662;</span>',
+          initialSort: [{ column: "TEAM", dir: "asc" }],
+          rowFormatter: function (row) {
+            const d = row.getData();
+            row.getElement().classList.add(d._type === "agg" ? "agg-row" : "game-row");
+          }
+        }));
+      }
+      table.on("tableBuilt", applyFilter);
+    }
+
+    // ---- pickers / controls ----
+    const leagueTS = new TomSelect("#tm_league", {
+      maxItems: 1, options: leagues.map(function (l) { return { value: l.code, text: l.label, icon: l.icon }; }),
+      items: [defCode], hideSelected: false,
+      render: {
+        option: function (d, esc) { return '<div class="lg-opt"><img src="' + d.icon + '"><span>' + esc(d.text) + "</span></div>"; },
+        item:   function (d, esc) { return '<div class="lg-opt"><img src="' + d.icon + '"><span>' + esc(d.text) + "</span></div>"; }
+      },
+      onChange: function (v) { if (v) renderLeague(v); }
+    });
+    leagueTS.setValue(defCode, true);
+
+    const teamTS = new TomSelect("#tm_team", {
+      plugins: ["remove_button"], placeholder: "Team(s)", maxOptions: 2000, onChange: applyFilter
+    });
+    document.getElementById("tm_search").addEventListener("input", applyFilter);
+
+    // View toggle (domestic only)
+    const viewWrap = document.getElementById("tm_view");
+    viewWrap.addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-side]"); if (!btn) return;
+      curSide = btn.getAttribute("data-side");
+      Array.prototype.forEach.call(viewWrap.querySelectorAll("button"), function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      applyFilter();
+    });
+
+    function renderLeague(code) {
+      curIsUS = B.isUS(code);
+      curSide = "Team";
+      // toggle controls
+      document.getElementById("tm_view_field").style.display = curIsUS ? "none" : "";
+      Array.prototype.forEach.call(viewWrap.querySelectorAll("button"), function (b) {
+        b.classList.toggle("active", b.getAttribute("data-side") === "Team");
+      });
+      const boxField = document.getElementById("tm_box_field");
+      if (curIsUS && BOX[code]) {
+        boxField.style.display = "";
+        document.getElementById("tm_box").href = BOX[code];
+      } else {
+        boxField.style.display = "none";
+      }
+      // load + render
+      if (table) table.alert && table.alert("Loading " + code + " …");
+      B.loadTeams(code).then(function (rows) {
+        curRows = rows;
+        const teams = Array.from(new Set(rows.map(function (r) { return r.TEAM; }))).sort();
+        teamTS.clear(true); teamTS.clearOptions();
+        teamTS.addOptions(teams.map(function (t) { return { value: t, text: t }; }));
+        document.getElementById("tm_search").value = "";
+        makeTable(); // (re)build for the right mode; applyFilter runs on tableBuilt
+      }).catch(function (e) {
+        mount.querySelector("#teams-table").innerHTML =
+          '<div class="state-msg error">Could not load ' + B.escapeHtml(code) + ' team data.</div>';
+        console.error(e);
+      });
+    }
+
+    renderLeague(defCode);
+  }
+  </script>
+</body>
+</html>
