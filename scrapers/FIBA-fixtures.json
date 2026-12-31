@@ -1968,12 +1968,20 @@
   "awayCode": "FRIB"
  },
  {
-  "gameId": "135644",
-  "date": "2027-01-06",
-  "home": "VET-CONCEPT Gladiators Trier",
-  "away": "Fitness First Wurzburg Baskets",
-  "homeCode": "TRIER",
-  "awayCode": "WUE"
+  "gameId": "135614",
+  "date": "2027-01-05",
+  "home": "Mykonos Betsson BC",
+  "away": "Esenler Erokspor",
+  "homeCode": "MYK",
+  "awayCode": "EROK"
+ },
+ {
+  "gameId": "135629",
+  "date": "2027-01-05",
+  "home": "SL Benfica",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "SLB",
+  "awayCode": "SLUC"
  },
  {
   "gameId": "135639",
@@ -2008,14 +2016,6 @@
   "awayCode": "ELAN"
  },
  {
-  "gameId": "135614",
-  "date": "2027-01-06",
-  "home": "Mykonos Betsson BC",
-  "away": "Esenler Erokspor",
-  "homeCode": "MYK",
-  "awayCode": "EROK"
- },
- {
   "gameId": "135628",
   "date": "2027-01-06",
   "home": "Trepca",
@@ -2024,12 +2024,36 @@
   "awayCode": "DZIK"
  },
  {
-  "gameId": "135629",
-  "date": "2027-01-06",
-  "home": "SL Benfica",
-  "away": "SLUC Nancy Basket",
-  "homeCode": "SLB",
-  "awayCode": "SLUC"
+  "gameId": "135644",
+  "date": "2027-01-07",
+  "home": "VET-CONCEPT Gladiators Trier",
+  "away": "Fitness First Wurzburg Baskets",
+  "homeCode": "TRIER",
+  "awayCode": "WUE"
+ },
+ {
+  "gameId": "135638",
+  "date": "2027-01-12",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "VEF Riga",
+  "homeCode": "WUE",
+  "awayCode": "RIGA"
+ },
+ {
+  "gameId": "135617",
+  "date": "2027-01-12",
+  "home": "Elan Chalon",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "ELAN",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135634",
+  "date": "2027-01-12",
+  "home": "SLUC Nancy Basket",
+  "away": "Trepca",
+  "homeCode": "SLUC",
+  "awayCode": "TREPC"
  },
  {
   "gameId": "135640",
@@ -2038,14 +2062,6 @@
   "away": "VET-CONCEPT Gladiators Trier",
   "homeCode": "KOL",
   "awayCode": "TRIER"
- },
- {
-  "gameId": "135638",
-  "date": "2027-01-13",
-  "home": "Fitness First Wurzburg Baskets",
-  "away": "VEF Riga",
-  "homeCode": "WUE",
-  "awayCode": "RIGA"
  },
  {
   "gameId": "135604",
@@ -2072,28 +2088,20 @@
   "awayCode": "GIR"
  },
  {
-  "gameId": "135617",
-  "date": "2027-01-13",
-  "home": "Elan Chalon",
-  "away": "Mykonos Betsson BC",
-  "homeCode": "ELAN",
-  "awayCode": "MYK"
- },
- {
-  "gameId": "135634",
-  "date": "2027-01-13",
-  "home": "SLUC Nancy Basket",
-  "away": "Trepca",
-  "homeCode": "SLUC",
-  "awayCode": "TREPC"
- },
- {
   "gameId": "135626",
   "date": "2027-01-13",
   "home": "Dziki Warszawa",
   "away": "SL Benfica",
   "homeCode": "DZIK",
   "awayCode": "SLB"
+ },
+ {
+  "gameId": "135618",
+  "date": "2027-01-19",
+  "home": "FIATC Girona",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "GIR",
+  "awayCode": "MYK"
  },
  {
   "gameId": "135645",
@@ -2128,14 +2136,6 @@
   "awayCode": "KRFZ"
  },
  {
-  "gameId": "135618",
-  "date": "2027-01-20",
-  "home": "FIATC Girona",
-  "away": "Mykonos Betsson BC",
-  "homeCode": "GIR",
-  "awayCode": "MYK"
- },
- {
   "gameId": "135622",
   "date": "2027-01-20",
   "home": "Esenler Erokspor",
@@ -2154,10 +2154,26 @@
  {
   "gameId": "135630",
   "date": "2027-01-20",
+  "home": "Dziki Warszawa",
+  "away": "SLUC Nancy Basket",
+  "homeCode": "DZIK",
+  "awayCode": "SLUC"
+ },
+ {
+  "gameId": "135623",
+  "date": "2027-01-26",
+  "home": "Esenler Erokspor",
+  "away": "Mykonos Betsson BC",
+  "homeCode": "EROK",
+  "awayCode": "MYK"
+ },
+ {
+  "gameId": "135627",
+  "date": "2027-01-26",
   "home": "SLUC Nancy Basket",
-  "away": "Dziki Warszawa",
+  "away": "SL Benfica",
   "homeCode": "SLUC",
-  "awayCode": "DZIK"
+  "awayCode": "SLB"
  },
  {
   "gameId": "135646",
@@ -2192,14 +2208,6 @@
   "awayCode": "BCO"
  },
  {
-  "gameId": "135623",
-  "date": "2027-01-27",
-  "home": "Esenler Erokspor",
-  "away": "Mykonos Betsson BC",
-  "homeCode": "EROK",
-  "awayCode": "MYK"
- },
- {
   "gameId": "135616",
   "date": "2027-01-27",
   "home": "Elan Chalon",
@@ -2208,20 +2216,20 @@
   "awayCode": "GIR"
  },
  {
-  "gameId": "135627",
-  "date": "2027-01-27",
-  "home": "SLUC Nancy Basket",
-  "away": "SL Benfica",
-  "homeCode": "SLUC",
-  "awayCode": "SLB"
- },
- {
   "gameId": "135637",
   "date": "2027-01-27",
   "home": "Dziki Warszawa",
   "away": "Trepca",
   "homeCode": "DZIK",
   "awayCode": "TREPC"
+ },
+ {
+  "gameId": "135605",
+  "date": "2027-02-02",
+  "home": "Coretec Oostende",
+  "away": "King Szczecin",
+  "homeCode": "BCO",
+  "awayCode": "KING"
  },
  {
   "gameId": "135641",
@@ -2238,14 +2246,6 @@
   "away": "Fitness First Wurzburg Baskets",
   "homeCode": "RIGA",
   "awayCode": "WUE"
- },
- {
-  "gameId": "135605",
-  "date": "2027-02-03",
-  "home": "Coretec Oostende",
-  "away": "King Szczecin",
-  "homeCode": "BCO",
-  "awayCode": "KING"
  },
  {
   "gameId": "135613",
@@ -2288,20 +2288,28 @@
   "awayCode": "DZIK"
  },
  {
+  "gameId": "135643",
+  "date": "2027-02-09",
+  "home": "Fitness First Wurzburg Baskets",
+  "away": "Kolossos H Hotels BC",
+  "homeCode": "WUE",
+  "awayCode": "KOL"
+ },
+ {
+  "gameId": "135633",
+  "date": "2027-02-09",
+  "home": "SLUC Nancy Basket",
+  "away": "Dziki Warszawa",
+  "homeCode": "SLUC",
+  "awayCode": "DZIK"
+ },
+ {
   "gameId": "135648",
   "date": "2027-02-10",
   "home": "VEF Riga",
   "away": "VET-CONCEPT Gladiators Trier",
   "homeCode": "RIGA",
   "awayCode": "TRIER"
- },
- {
-  "gameId": "135643",
-  "date": "2027-02-10",
-  "home": "Fitness First Wurzburg Baskets",
-  "away": "Kolossos H Hotels BC",
-  "homeCode": "WUE",
-  "awayCode": "KOL"
  },
  {
   "gameId": "135609",
@@ -2342,13 +2350,5 @@
   "away": "Trepca",
   "homeCode": "SLB",
   "awayCode": "TREPC"
- },
- {
-  "gameId": "135633",
-  "date": "2027-02-10",
-  "home": "Dziki Warszawa",
-  "away": "SLUC Nancy Basket",
-  "homeCode": "DZIK",
-  "awayCode": "SLUC"
  }
 ]
